@@ -35,7 +35,7 @@
   video.addEventListener('error', finish, {once: true})
   startupTimer = setTimeout(finish, 10000)
   maximumTimer = setTimeout(finish, 45000)
-  video.src = 'intro/madrid-courts.mp4'
+  video.src = 'intro/madrid-courts.mp4?v=2'
   try {
     video.play()?.catch(finish)
   } catch {
