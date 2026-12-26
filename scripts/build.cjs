@@ -10,7 +10,7 @@ for (const name of fs.readdirSync(source)) {
     fs.copyFileSync(path.join(source, name), path.join(dest, name))
   }
 }
-for (const name of ['vendor', 'fonts', 'hd', 'mini', 'vistas', 'entorno', 'original-webp', 'map-tiles']) {
+for (const name of ['vendor', 'fonts', 'hd', 'mini', 'vistas', 'entorno', 'original-webp', 'map-tiles', 'intro']) {
   fs.cpSync(path.join(source, name), path.join(dest, name), {recursive: true})
 }
 const atlas = path.join(dest, 'atlas-data')

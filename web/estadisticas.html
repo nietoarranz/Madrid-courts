@@ -17,6 +17,7 @@
       <a href="mapa-fotos.html">Map</a>
       <a href="estadisticas.html" aria-current="page">Stats</a>
     </nav>
+    <button class="mobile-menu-toggle" type="button" data-menu-toggle aria-controls="mobile-panel" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg></button>
   </header>
   <main class="atlas">
     <section class="intro">
@@ -81,7 +82,7 @@
     <footer><p>Madrid Courts catalogue. Court geometries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Administrative boundaries © Madrid City Council, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Population figures © <a href="https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio">Madrid City Council</a>, CC BY 4.0. Orthophotos © Madrid City Council and the Community of Madrid · <a href="https://pnoa.ign.es/">PNOA / IGN</a>.</p>
       <p>Each record represents one court or pitch. For multi-sport courts, the first listed sport is used for statistical classification. Records without valid coordinates are excluded from geographical analyses. <a href="atlas-data/README.md">Sources and methodology</a></p></footer>
   </main>
-  <div class="app-footer stats-footer"><div class="footer-end"><button class="gallery-control" type="button" data-about>About</button><button class="gallery-control" type="button" data-language>EN</button></div></div>
+  <div class="app-footer stats-footer" id="mobile-panel"><div class="footer-end"><button class="gallery-control" type="button" data-about>About</button><button class="gallery-control" type="button" data-language>EN</button></div></div>
   <script src="datos.js"></script><script src="atributos.js"></script><script src="ajustes-publicados.js"></script>
   <script src="catalogo.js"></script><script src="explorar.js"></script><script src="i18n.js"></script><script src="copy.js"></script>
   <script src="atlas-data.js"></script><script src="stats-i18n.js"></script><script src="atlas.js"></script>

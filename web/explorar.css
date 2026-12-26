@@ -127,3 +127,70 @@ button, a, select { -webkit-tap-highlight-color: transparent }
   .page-nav { flex-wrap:wrap }
   .footer-end { display:none }
 }
+
+.mobile-menu-toggle { display: none }
+@media (max-width: 600px) {
+  :root { --mobile-panel-width: min(72vw, 300px) }
+  body { overflow-x: clip }
+  .app-header {
+    flex-wrap: nowrap; gap: 12px;
+    padding-left: max(16px, env(safe-area-inset-left));
+    padding-right: max(16px, env(safe-area-inset-right));
+    font-size: 16px;
+  }
+  .app-header .wordmark, .app-header .page-nav a { min-height: 32px }
+  .app-header .page-nav {
+    flex-wrap: nowrap; gap: 12px; margin-left: auto; margin-right: 44px;
+    transition: margin-right 280ms ease;
+  }
+  .mobile-menu-open .app-header .page-nav { margin-right: 0 }
+  .mobile-menu-toggle {
+    display: inline-flex; align-items: center; justify-content: center;
+    position: fixed; z-index: 20;
+    top: calc(20px + env(safe-area-inset-top));
+    right: max(16px, env(safe-area-inset-right));
+    width: 32px; height: 32px;
+    border: 0; padding: 4px; background: transparent; color: var(--ink); cursor: pointer;
+  }
+  .mobile-menu-toggle svg { width: 24px; height: 24px; overflow: visible }
+  .mobile-menu-toggle line {
+    stroke: currentColor; stroke-width: 3.4; stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+    transform-box: view-box; transform-origin: center;
+    transition: transform 280ms ease, opacity 180ms ease, stroke-width 280ms ease;
+  }
+  .mobile-menu-toggle line:nth-child(1) { transform: translateX(-7px) scaleX(.01) }
+  .mobile-menu-toggle line:nth-child(2) { transform: scaleX(.01) }
+  .mobile-menu-toggle line:nth-child(3) { transform: translateX(7px) scaleX(.01) }
+  .mobile-menu-toggle[aria-expanded="true"] line { stroke-width: 1.6 }
+  .mobile-menu-toggle[aria-expanded="true"] line:nth-child(1) { transform: rotate(45deg) }
+  .mobile-menu-toggle[aria-expanded="true"] line:nth-child(2) { opacity: 0 }
+  .mobile-menu-toggle[aria-expanded="true"] line:nth-child(3) { transform: rotate(-45deg) }
+  #gallery-root > .app-header, #gallery-root > main,
+  #map-root > .app-header, #map-root > main, #map-root > .map-error,
+  .stats-page > .app-header, .stats-page > .atlas, .stats-page > .atlas + * {
+    transition: transform 280ms ease;
+  }
+  .mobile-menu-open #gallery-root > .app-header, .mobile-menu-open #gallery-root > main,
+  .mobile-menu-open #map-root > .app-header, .mobile-menu-open #map-root > main,
+  .mobile-menu-open #map-root > .map-error,
+  .mobile-menu-open.stats-page > .app-header, .mobile-menu-open.stats-page > .atlas {
+    transform: translateX(calc(-1 * var(--mobile-panel-width)));
+  }
+  .app-footer {
+    position: fixed; z-index: 10; top: 0; right: 0; bottom: 0;
+    width: var(--mobile-panel-width); height: 100vh; height: 100dvh;
+    display: flex; flex-direction: column; flex-wrap: nowrap;
+    align-items: stretch; justify-content: space-between; gap: 24px;
+    padding: calc(80px + env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) calc(20px + env(safe-area-inset-bottom)) 12px;
+    transform: translateX(100%); visibility: hidden;
+    transition: transform 280ms ease, visibility 280ms;
+  }
+  .mobile-menu-open .app-footer { transform: translateX(0); visibility: visible }
+  .app-footer .gallery-controls, .app-footer .footer-end {
+    display: flex; flex-direction: column; align-items: flex-end; gap: 12px;
+    text-align: right;
+  }
+  .app-footer .footer-end { margin-top: auto }
+  .app-footer .text-control { white-space: normal; justify-content: flex-end; text-align: right }
+}

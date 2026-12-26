@@ -1,7 +1,7 @@
 /* Shared editorial language state. Catalogue values are always kept as identifiers. */
 (() => {
   const en = {
-    views:'Views', stats:'Stats', map:'Map', grid:'Grid', about:'About', close:'Close',
+    views:'Views', stats:'Stats', map:'Map', grid:'Grid', about:'About', close:'Close', menu:'Menu',
     switch:'Switch language to Spanish', sortColor:'Order by Colour', sortRarity:'Order by Rarity',
     sport:'Sport', colour:'Colour', district:'District', neighbourhood:'Neighbourhood', group:'Group by',
     allSports:'All sports', allColours:'All colours', clear:'Clear filters', loading:'Loading…',
@@ -21,7 +21,7 @@
     mapError:'The map style could not be loaded. You can try again.'
   }
   const es = {
-    views:'Vistas', stats:'Estadísticas', map:'Mapa', grid:'Cuadrícula', about:'Acerca de', close:'Cerrar',
+    views:'Vistas', stats:'Estadísticas', map:'Mapa', grid:'Cuadrícula', about:'Acerca de', close:'Cerrar', menu:'Menú',
     switch:'Cambiar idioma a inglés', sortColor:'Ordenar por color', sortRarity:'Ordenar por rareza',
     sport:'Deporte', colour:'Color', district:'Distrito', neighbourhood:'Barrio', group:'Agrupar por',
     allSports:'Todos los deportes', allColours:'Todos los colores', clear:'Restablecer filtros', loading:'Cargando…',
