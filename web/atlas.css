@@ -45,7 +45,6 @@
 .legend { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:10px }
 .legend a,.legend span.legend-item { display:inline-flex; align-items:center; gap:6px; padding:3px 0; font:400 12px/1.4 var(--font-body); color:var(--support-ink); text-decoration:none }
 .legend b { font-weight:500 }
-.legend a:hover,.text-link:hover,.rank-row:hover .rank-name { color:var(--ink); text-decoration:underline }
 .swatch { display:inline-block; flex:0 0 11px; width:11px; height:11px; border:1px solid #0002 }
 .rank-row { display:grid; grid-template-columns:minmax(85px,1fr) minmax(50px,2fr) auto; gap:10px; align-items:center; padding:7px 0; text-decoration:none }
 .rank-name,.stack-label { font:400 13px/1.4 var(--font-body); color:var(--ink) }
@@ -53,8 +52,7 @@
 .rungs { width:100%; height:24px; display:block }
 .stack-row { display:grid; grid-template-columns:minmax(90px,1fr) minmax(0,4fr); gap:14px; align-items:center; padding:6px 0 }
 .stack-bar { display:flex; height:20px; background:#eee }
-.stack-bar a { display:block; min-width:0; border-right:1px solid white }
-.stack-bar a:hover,.stack-bar a:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; z-index:1 }
+.stack-bar span { display:block; min-width:0; border-right:1px solid white }
 .scroll-chart { overflow-x:auto; padding-bottom:6px }
 .matrix-table { border-collapse:collapse; width:100%; font:400 12px/1.4 var(--font-body); text-align:center }
 .matrix-table th { font-weight:normal; padding:6px 4px }

@@ -11,7 +11,7 @@
   const pct = n => D.percent(total ? n/total : 0)
   const $ = id => document.getElementById(id)
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
-  const link = (filters, content, title = '') => '<a href="'+esc(D.archive({...filters, ...(filters.sport ? {primary:'1'} : {})}))+'" title="'+esc(title)+'">'+content+'</a>'
+  const legendItem = (content, title = '') => '<span class="legend-item" title="'+esc(title)+'">'+content+'</span>'
   const swatch = hex => '<i class="swatch" aria-hidden="true" style="background:'+ (D.hexRGB(hex) ? hex : 'transparent') +'"></i>'
   const colorHex = new Map(colors.map(g => [g.name,g.hex]))
   const shades = ['#222222','#666666','#888888','#444444','#a1a1a1','#333333','#757575']
@@ -48,10 +48,9 @@
   function renderDots() {
     dotGroups = D.group(rows,group)
     if (group === 'color') dotGroups = colors
-    $('dot-legend').innerHTML = dotGroups.map(g => link({[group]:g.name},
-      swatch(shade(group,g.name))+' '+esc(display(g.name))+' <b>'+fmt(g.count)+'</b> · '+pct(g.count),
-      I.lang==='es-ES'?'Explorar '+display(g.name)+' en el catálogo':'Explore '+display(g.name)+' in the catalogue')).join('')
-    $('dots').setAttribute('aria-label',I.lang==='es-ES' ? 'Censo de '+displayCount(total)+' por '+({sport:'deporte',color:'color',district:'distrito'}[group])+'. Explora los grupos en la leyenda.' : 'Census of '+displayCount(total)+' grouped by '+({sport:'sport',color:'colour',district:'district'}[group])+'. Explore groups using the legend.')
+    $('dot-legend').innerHTML = dotGroups.map(g => legendItem(
+      swatch(shade(group,g.name))+' '+esc(display(g.name))+' <b>'+fmt(g.count)+'</b> · '+pct(g.count))).join('')
+    $('dots').setAttribute('aria-label',I.lang==='es-ES' ? 'Censo de '+displayCount(total)+' por '+({sport:'deporte',color:'color',district:'distrito'}[group])+'. Grupos indicados en la leyenda.' : 'Census of '+displayCount(total)+' grouped by '+({sport:'sport',color:'colour',district:'district'}[group])+'. Groups are listed in the legend.')
     drawDots()
   }
   function hitDot(e) {
@@ -65,9 +64,8 @@
   }
   $('dots').addEventListener('pointermove',e => {
     const g=hitDot(e); $('dots').title=g ? display(g.name)+' · '+fmt(g.count)+' · '+pct(g.count) : ''
-    $('dots').style.cursor=g ? 'pointer' : 'default'
   })
-  $('dots').addEventListener('click',e => { const g=hitDot(e); if(g) location.href=D.archive({[group]:g.name,...(group==='sport'?{primary:'1'}:{})}) })
+
   $('group-controls').addEventListener('click',e => {
     const key=e.target.dataset.group
     if (!key || e.target.disabled) return
@@ -87,8 +85,7 @@
     return '<svg class="rungs" viewBox="0 0 720 24" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>'
   }
   function rankRow(name,value,max,label,filters) {
-    return link(filters,'<span class="rank-name">'+esc(display(name))+'</span>'+rungs(value,max)+'<span class="rank-value">'+esc(label)+'</span>')
-      .replace('<a ','<a class="rank-row" ')
+    return '<div class="rank-row">'+'<span class="rank-name">'+esc(display(name))+'</span>'+rungs(value,max)+'<span class="rank-value">'+esc(label)+'</span></div>'
   }
   function renderSportRank() {
   $('sport-rank').innerHTML = sports.map(g => rankRow(g.name,g.count,sports[0]?.count || 0,fmt(g.count)+' · '+pct(g.count),{sport:g.name})).join('')
@@ -109,7 +106,7 @@
     }
   }
   function renderColorLegend() {
-  $('color-legend').innerHTML = colors.map(g => link({color:g.name},
+  $('color-legend').innerHTML = colors.map(g => legendItem(
     swatch(g.hex)+' '+esc(display(g.name))+(I.lang==='es-ES'?' · HEX medio ':' · Mean HEX ')+esc(g.hex || tr('noData'))+' · '+fmt(g.count)+' · '+pct(g.count),
     I.lang==='es-ES'?'Tono medio de la categoría registrada':'Mean tone of the recorded category')).join('')
   }
@@ -126,8 +123,7 @@
       if (!n) return ''
       const title=display(g.name)+' · '+fmt(n)+' · '+D.percent(n/sum)
       const style='width:'+(100*n/sum)+'%;background:'+shade(key,g.name)
-      return sport ? '<a href="'+esc(D.archive({sport,color:g.name,primary:'1'}))+'" style="'+style+'" title="'+esc(title)+'" aria-label="'+esc(display(sport)+' · '+title)+'"></a>' :
-        '<span style="'+style+'" title="'+esc(title)+'"></span>'
+      return '<span style="'+style+'" title="'+esc(title)+'" data-readout="'+esc((sport ? display(sport)+' · ' : '')+title)+'"></span>'
     }).join('')+'</div>'
   }
   function renderStacked() {
@@ -138,24 +134,11 @@
   }
   renderStacked()
 
-  let touchedSegment=null
-  for (const event of ['pointerover','focusin']) $('stacked').addEventListener(event,e=>{
-    const a=e.target.closest('a')
-    if(a) $('stack-readout').textContent=a.getAttribute('aria-label')
-  })
-  $('stacked').addEventListener('pointerdown',e=>{if(e.pointerType==='touch') touchedSegment=e.target.closest('a')})
-  $('stacked').addEventListener('click',e=>{
-    const a=e.target.closest('a')
-    if(a && touchedSegment===a && a.dataset.preview!=='true') {
-      e.preventDefault()
-      for(const other of $('stacked').querySelectorAll('[data-preview]')) delete other.dataset.preview
-      a.dataset.preview='true'
-      $('stack-readout').textContent=a.getAttribute('aria-label')
-    }
-    touchedSegment=null
+  $('stacked').addEventListener('pointerover',e=>{
+    if(e.target.dataset.readout) $('stack-readout').textContent=e.target.dataset.readout
   })
   function renderStackLegend() {
-  $('stack-legend').innerHTML=colors.map(g=>link({color:g.name},swatch(g.hex)+' '+esc(display(g.name)))).join('')
+  $('stack-legend').innerHTML=colors.map(g=>legendItem(swatch(g.hex)+' '+esc(display(g.name)))).join('')
   }
   renderStackLegend()
 
@@ -164,7 +147,7 @@
   $('matrix').innerHTML='<table class="matrix-table"><thead><tr><th>'+tr('sport')+'</th>'+colors.map(c=>'<th scope="col">'+swatch(c.hex)+'<br>'+esc(display(c.name))+'</th>').join('')+'</tr></thead><tbody>'+
     sports.map(s=>'<tr><th scope="row">'+esc(display(s.name))+'</th>'+colors.map(c=>{
       const n=count(s.name,c.name), label=display(s.name)+' · '+display(c.name)+' · '+fmt(n)+' · '+pct(n)
-      return '<td>'+(n ? '<a class="bubble-link" href="'+esc(D.archive({sport:s.name,color:c.name,primary:'1'}))+'" title="'+esc(label)+'" aria-label="'+esc(label)+'"><i class="bubble" style="width:'+(36*Math.sqrt(n/maxCombo))+'px;height:'+(36*Math.sqrt(n/maxCombo))+'px"></i></a>' : '')+'</td>'
+      return '<td>'+(n ? '<span class="bubble-link" title="'+esc(label)+'"><i class="bubble" style="width:'+(36*Math.sqrt(n/maxCombo))+'px;height:'+(36*Math.sqrt(n/maxCombo))+'px"></i></span>' : '')+'</td>'
     }).join('')+'</tr>').join('')+'</tbody></table>'
 
   }
@@ -197,7 +180,7 @@
   function renderRare() {
   $('rare').innerHTML=rare.map(g=>{
     const p=g.items[0].photo
-    return '<article class="rare-cell"><a href="'+esc(D.archive({court:p.n}))+'"><img loading="lazy" decoding="async" src="mini/'+encodeURIComponent(p.n)+'.webp" alt="'+(I.lang==='es-ES'?'Vista aérea de ':'Aerial view of ')+esc(display(g.sport))+' · '+esc(display(g.color))+'"><h4>'+esc(display(g.sport))+' / '+esc(display(g.color))+'</h4><p>'+displayCount(g.count)+(I.lang==='es-ES'?'<br>En toda la colección: ':'<br>Across the collection: ')+pct(g.count)+(I.lang==='es-ES'?'<br>Dentro de este deporte: ':'<br>Within this sport: ')+D.percent(g.count/sportCounts.get(g.sport))+'</p></a>'+link({sport:g.sport,color:g.color,primary:'1'},I.lang==='es-ES'?'Explorar combinación ↗':'Explore combination ↗')+'</article>'
+    return '<article class="rare-cell"><img loading="lazy" decoding="async" src="mini/'+encodeURIComponent(p.n)+'.webp" alt="'+(I.lang==='es-ES'?'Vista aérea de ':'Aerial view of ')+esc(display(g.sport))+' · '+esc(display(g.color))+'"><h4>'+esc(display(g.sport))+' / '+esc(display(g.color))+'</h4><p>'+displayCount(g.count)+(I.lang==='es-ES'?'<br>En toda la colección: ':'<br>Across the collection: ')+pct(g.count)+(I.lang==='es-ES'?'<br>Dentro de este deporte: ':'<br>Within this sport: ')+D.percent(g.count/sportCounts.get(g.sport))+'</p></article>'
   }).join('')
   }
   renderRare()
@@ -225,7 +208,7 @@
       const parts=keys.map(k=>({name:k.name,count:d.items.filter(r=>r[distribution]===k.name).length}))
       return '<article class="small-cell"><h4>'+esc(display(d.name))+'</h4>'+stackedBar(parts,distribution,keys,null)+'<p>'+displayCount(d.count)+'</p></article>'
     }).join('')
-    $('district-key').innerHTML=keys.map(k=>link({[distribution]:k.name},swatch(shade(distribution,k.name))+' '+esc(display(k.name)))).join('')
+    $('district-key').innerHTML=keys.map(k=>legendItem(swatch(shade(distribution,k.name))+' '+esc(display(k.name)))).join('')
   }
   function renderNeighborhoods() {
     const district=$('neighborhood-district').value
@@ -385,7 +368,6 @@
       img.alt=(I.lang==='es-ES'?'Vista aérea de ':'Aerial view of ')+display(g.sport)+' · '+display(g.color)
       article.querySelector('h4').textContent=display(g.sport)+' / '+display(g.color)
       article.querySelector('p').innerHTML=displayCount(g.count)+'<br>'+(I.lang==='es-ES'?'En toda la colección: ':'Across the collection: ')+pct(g.count)+'<br>'+(I.lang==='es-ES'?'Dentro de este deporte: ':'Within this sport: ')+D.percent(g.count/sportCounts.get(g.sport))
-      article.lastElementChild.textContent=I.lang==='es-ES'?'Explorar combinación ↗':'Explore combination ↗'
     })
     for (const select of [$('distance-sport'),orientationSelect,compositeSelect]) {
       for (const option of select.options) {
