@@ -131,6 +131,8 @@ button, a, select { -webkit-tap-highlight-color: transparent }
 .mobile-menu-toggle { display: none }
 @media (max-width: 600px) {
   :root { --mobile-panel-width: min(72vw, 300px) }
+  /* Let the gallery and map fill the large viewport as browser toolbars retract. */
+  #gallery-root, #map-root { height: 100vh; height: 100dvh; height: 100lvh }
   body { overflow-x: clip }
   .app-header {
     flex-wrap: nowrap; gap: 12px;
