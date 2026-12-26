@@ -1,0 +1,101 @@
+/* Statistics shares the gallery's paper, type and navigation. */
+.stats-page { height:auto; min-height:100vh; display:flex; flex-direction:column; --support-ink:#555 }
+.stats-page .app-header { position:sticky; top:0; z-index:5; border-bottom:1px solid #ededed }
+.atlas {
+  width:100%; margin:0; padding:0 max(clamp(16px,5vw,60px),env(safe-area-inset-right)) 32px max(clamp(16px,5vw,60px),env(safe-area-inset-left));
+  font-family:var(--font-display); color:var(--ink); background:#fff;
+}
+.atlas h1,.atlas h2,.atlas h3,.atlas h4,.atlas p { margin:0 }
+.atlas h1,.atlas h2,.atlas h3,.atlas h4 { font-weight:normal }
+.atlas .rank-value,.atlas .matrix-table,.atlas .legend,.atlas .micro,.atlas .histogram text {
+  font-variant-numeric:tabular-nums;
+}
+.atlas .micro { font-size:13px }
+.atlas figcaption { font:400 12px/1.5 var(--font-body) }
+.switches button:focus-visible,.atlas select:focus-visible { outline-offset:3px }
+.intro { padding:clamp(34px,5vw,88px) 0 12px }
+.intro-grid { display:grid; grid-template-columns:1fr auto; align-items:end; gap:24px }
+.intro h1 { font-size:clamp(46px,6.8vw,116px); line-height:.94; letter-spacing:-.035em }
+.intro p { margin-top:12px; font:400 16px/1.5 var(--font-body); color:var(--support-ink) }
+.census-number { display:flex; flex-direction:column; align-items:flex-end }
+.census-number span { font-size:clamp(48px,7vw,116px); line-height:.9; font-variant-numeric:lining-nums tabular-nums }
+.census-number small { margin-top:8px; font:400 15px/1.5 var(--font-body); color:var(--support-ink) }
+.figure { min-width:0; padding:clamp(22px,3vw,48px) 0 }
+.figure-head { margin-bottom:16px }
+.eyebrow,.micro,.chapter-index { font:400 12px/1.4 var(--font-body); color:var(--support-ink); letter-spacing:normal; text-transform:none }
+.figure-head .eyebrow { margin-bottom:6px }
+.figure h2,.figure h3 { font-size:clamp(30px,3.2vw,56px); line-height:1.04; letter-spacing:-.025em }
+.figure-head p,.chapter p { font:400 15px/1.5 var(--font-body); color:var(--support-ink); max-width:750px; margin-top:8px }
+.chapter { padding:clamp(38px,5vw,80px) 0 0; border-top:1px solid #ddd }
+.chapter-index { margin-bottom:5px }
+.chapter h2 { font-size:clamp(38px,5vw,82px); line-height:1; letter-spacing:-.035em }
+.figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,80px) }
+.chart-toolbar { display:flex; align-items:center; flex-wrap:wrap; gap:12px; margin:12px 0 18px }
+.chart-unit { margin-left:auto }
+.switches { display:flex; flex-wrap:wrap; gap:12px }
+.switches button,.atlas select {
+  border:0; border-radius:0; background:transparent; color:var(--support-ink);
+  font:400 13px/1.4 var(--font-body); padding:8px 0; min-height:36px; cursor:pointer;
+}
+.switches button[aria-pressed=true],.atlas select { color:var(--ink) }
+.switches button:disabled { opacity:.45; cursor:default }
+.atlas select { border-bottom:1px solid #ccc; max-width:100% }
+.canvas-wrap { padding:8px 0 }
+.atlas canvas { display:block; width:100% }
+.legend { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:10px }
+.legend a,.legend span.legend-item { display:inline-flex; align-items:center; gap:6px; padding:3px 0; font:400 12px/1.4 var(--font-body); color:var(--support-ink); text-decoration:none }
+.legend b { font-weight:500 }
+.legend a:hover,.text-link:hover,.rank-row:hover .rank-name { color:var(--ink); text-decoration:underline }
+.swatch { display:inline-block; flex:0 0 11px; width:11px; height:11px; border:1px solid #0002 }
+.rank-row { display:grid; grid-template-columns:minmax(85px,1fr) minmax(50px,2fr) auto; gap:10px; align-items:center; padding:7px 0; text-decoration:none }
+.rank-name,.stack-label { font:400 13px/1.4 var(--font-body); color:var(--ink) }
+.rank-value { text-align:right; font:400 13px/1.4 var(--font-body); color:var(--support-ink); white-space:nowrap }
+.rungs { width:100%; height:24px; display:block }
+.stack-row { display:grid; grid-template-columns:minmax(90px,1fr) minmax(0,4fr); gap:14px; align-items:center; padding:6px 0 }
+.stack-bar { display:flex; height:20px; background:#eee }
+.stack-bar a { display:block; min-width:0; border-right:1px solid white }
+.stack-bar a:hover,.stack-bar a:focus-visible { outline:2px solid var(--ink); outline-offset:-2px; z-index:1 }
+.scroll-chart { overflow-x:auto; padding-bottom:6px }
+.matrix-table { border-collapse:collapse; width:100%; font:400 12px/1.4 var(--font-body); text-align:center }
+.matrix-table th { font-weight:normal; padding:6px 4px }
+.matrix-table th:first-child { text-align:left }
+.matrix-table td { border-top:1px solid #e5e5e5; padding:0 }
+.bubble-link { display:flex; align-items:center; justify-content:center; min-width:44px; height:42px; text-decoration:none }
+.bubble { display:block; background:var(--ink); border-radius:50% }
+.small-grid,.map-grid,.rare-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:20px }
+.small-cell,.map-cell,.rare-cell { padding-top:8px }
+.small-cell h4,.map-cell h4,.rare-cell h4 { margin:0 0 6px; font:normal 22px/1.15 var(--serif) }
+.small-cell .stack-bar { height:12px }
+.small-cell p,.map-cell p,.rare-cell p { font:400 12px/1.5 var(--font-body); color:var(--support-ink); margin-top:5px }
+.map-cell svg { width:100%; display:block; background:white }
+.rare-grid { grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr)) }
+.rare-cell a { text-decoration:none }
+.rare-cell img { width:100%; aspect-ratio:4/3; object-fit:cover; display:block; margin-bottom:8px }
+.rare-cell > a:last-child,.text-link { display:inline-block; margin-top:8px; font:400 13px/1.4 var(--font-body); text-decoration:underline }
+.histogram { display:block; width:100%; min-width:420px; height:auto }
+.histogram text,.compass text { font:400 13px var(--font-body); fill:var(--ink) }
+.compass { width:min(340px,100%); display:block }
+#geometry-summary,#stack-readout,#geo-status { margin:8px 0; color:var(--muted) }
+.composite { margin:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px }
+.composite img { display:block; height:min(360px,65vw); width:auto; max-width:100%; object-fit:contain; background:white }
+.composite figcaption,.atlas footer { color:var(--support-ink) }
+.atlas footer { padding:24px 0 0; border-top:1px solid #ddd; font:400 13px/1.6 var(--font-body); }
+.atlas footer p+p { margin-top:6px }
+.stats-footer { justify-content:flex-end; border-top:1px solid #ededed }
+.visually-hidden { position:absolute; width:1px; height:1px; padding:0; margin:-1px!important; overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0 }
+@media(max-width:800px) {
+  .figure-pair { grid-template-columns:1fr; gap:0 }
+  .intro-grid { grid-template-columns:1fr; gap:16px }
+  .census-number { align-items:flex-start }
+  .chart-unit { margin-left:0 }
+}
+@media(max-width:480px) {
+  .rank-row { gap:6px; grid-template-columns:minmax(70px,1fr) minmax(40px,1.3fr) auto }
+  .stack-row { gap:8px }
+  .switches button,.atlas select { min-height:44px }
+  .matrix-table { min-width:420px }
+}
+@media(min-width:561px) and (max-width:800px) {
+  .intro-grid { grid-template-columns:1fr auto; gap:20px }
+  .census-number { align-items:flex-end }
+}

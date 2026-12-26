@@ -1,0 +1,15 @@
+.DS_Store
+node_modules/
+dist/
+*.log
+.env
+.env.*
+!.env.example
+/Madrid-4622/
+/Madrid-887/
+/fotos-municipales/
+/mosaico/
+/pnoa/
+/export.geojson
+/web/original/
+/web/fotos/

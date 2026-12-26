@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Administration · Madrid Courts</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="datos.js"></script>
+  <script defer src="atributos.js"></script>
+  <script defer src="ajustes-publicados.js"></script>
+  <script defer src="catalogo.js"></script>
+  <script defer src="copy.js"></script>
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="index.html"><span class="ball" aria-hidden="true"></span>Madrid Courts</a>
+    <a class="button" href="index.html">View gallery ↗</a>
+  </header>
+  <main>
+    <div class="page-heading">
+      <div>
+        <h1>Administration</h1>
+        <p>Edit catalogue records and choose which appear in the gallery and map.</p>
+      </div>
+      <div class="publish">
+        <button id="export" class="primary" type="button">Download settings ↓</button>
+        <p>Changes are saved in this browser. To publish them, replace <code>ajustes-publicados.js</code> on the site.</p>
+      </div>
+    </div>
+    <div class="workspace">
+      <aside aria-labelledby="category-title">
+        <h2 id="category-title">Categories</h2>
+        <p>Deselect a type to hide its records.</p>
+        <div id="categories"></div>
+      </aside>
+      <section class="library" aria-label="Records">
+        <nav class="tabs" aria-label="Record visibility">
+          <button type="button" data-view="all" aria-pressed="true">All <span></span></button>
+          <button type="button" data-view="hidden" aria-pressed="false">Hidden <span></span></button>
+          <button type="button" data-view="flagged" aria-pressed="false">To review <span></span></button>
+        </nav>
+        <form id="filters" class="filters" aria-label="Record filters">
+          <label>Court number <input id="number-filter" type="search" inputmode="numeric" placeholder="E.g. 001"></label>
+          <button id="clear" type="reset">Clear filters</button>
+        </form>
+        <label class="check visibility-toggle"><input id="hide-hidden" type="checkbox" role="switch"> Hide hidden entries</label>
+        <label id="review-filter" class="check" hidden><input id="review-hidden" type="checkbox"> Hidden records only</label>
+        <div class="result-bar">
+          <output id="count" aria-live="polite"></output>
+          <div class="pagination">
+            <button type="button" id="prev" aria-label="Previous page">←</button>
+            <span id="page"></span>
+            <button type="button" id="next" aria-label="Next page">→</button>
+          </div>
+        </div>
+        <div class="bulk-actions">
+          <div>
+            <strong>Result visibility</strong>
+            <p id="bulk-summary" aria-live="polite"></p>
+          </div>
+          <div class="bulk-buttons">
+            <button type="button" id="hide-results">Hide results</button>
+            <button type="button" id="show-results">Show results</button>
+          </div>
+        </div>
+        <div class="selection-bar">
+          <span id="selection-count" aria-live="polite">0 selected</span>
+          <div class="bulk-buttons">
+            <button type="button" id="select-results">Select results</button>
+            <button type="button" id="clear-selection">Clear selection</button>
+            <button type="button" id="hide-selection" disabled>Hide selection</button>
+            <button type="button" id="bulk-edit" class="primary" disabled>Edit selection</button>
+          </div>
+        </div>
+        <ul id="captures" class="captures"></ul>
+        <p id="empty" class="empty" hidden>No records match these filters.</p>
+      </section>
+    </div>
+    <p id="status" role="status" class="toast" hidden></p>
+  </main>
+
+  <dialog id="bulk-editor" aria-labelledby="bulk-title">
+    <form id="bulk-form">
+      <h2 id="bulk-title">Edit selection</h2>
+      <p id="bulk-description"></p>
+      <div class="edit-fields bulk-fields">
+        <label>Attribute <select id="bulk-field" required></select></label>
+        <label>New value <input id="bulk-value" list="bulk-values" required></label>
+        <datalist id="bulk-values"></datalist>
+      </div>
+      <p id="bulk-help"></p>
+      <p id="bulk-error" role="alert" hidden></p>
+      <div class="editor-actions">
+        <button type="button" id="bulk-cancel">Cancel</button>
+        <button class="primary" type="submit">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="editor-title">
+    <form id="capture-form">
+      <div class="editor-header">
+        <h2 id="editor-title"></h2>
+        <button type="button" id="close" aria-label="Close editor">✕</button>
+      </div>
+      <div class="editor-body">
+        <img id="preview" alt="Aerial view of the record">
+        <div>
+          <div id="edit-fields" class="edit-fields"></div>
+          <details id="technical">
+            <summary>Image and outline data</summary>
+            <div id="technical-fields" class="edit-fields"></div>
+          </details>
+          <details id="source-details">
+            <summary>Record attributes</summary>
+            <div id="source-fields" class="edit-fields"></div>
+          </details>
+          <div class="visibility">
+            <label class="check"><input name="hidden" type="checkbox"> Hide this record</label>
+            <label>Reason for review <textarea name="reason" rows="2"></textarea></label>
+            <p id="editor-note"></p>
+          </div>
+        </div>
+      </div>
+      <div class="editor-actions">
+        <button id="restore" type="button">Use original values</button>
+        <div>
+          <button id="cancel" type="button">Cancel</button>
+          <button class="primary" type="submit">Save changes</button>
+        </div>
+      </div>
+      <p id="editor-error" role="alert" hidden></p>
+    </form>
+  </dialog>
+</body>
+</html>

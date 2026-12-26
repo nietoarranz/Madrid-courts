@@ -1,0 +1,110 @@
+[
+  {
+    "sport": "Baloncesto",
+    "count": 877,
+    "file": "00.webp",
+    "aspect": 0.556
+  },
+  {
+    "sport": "Balonmano",
+    "count": 50,
+    "file": "01.webp",
+    "aspect": 0.525
+  },
+  {
+    "sport": "Béisbol",
+    "count": 2,
+    "file": "02.webp",
+    "aspect": 0.706
+  },
+  {
+    "sport": "Croquet",
+    "count": 1,
+    "file": "03.webp",
+    "aspect": 0.604
+  },
+  {
+    "sport": "Frontón",
+    "count": 27,
+    "file": "04.webp",
+    "aspect": 0.383
+  },
+  {
+    "sport": "Fútbol",
+    "count": 677,
+    "file": "05.webp",
+    "aspect": 0.56
+  },
+  {
+    "sport": "Fútbol sala",
+    "count": 399,
+    "file": "06.webp",
+    "aspect": 0.513
+  },
+  {
+    "sport": "Hockey",
+    "count": 8,
+    "file": "07.webp",
+    "aspect": 0.507
+  },
+  {
+    "sport": "Hockey hierba",
+    "count": 3,
+    "file": "08.webp",
+    "aspect": 0.592
+  },
+  {
+    "sport": "Hockey sobre patines",
+    "count": 3,
+    "file": "09.webp",
+    "aspect": 0.518
+  },
+  {
+    "sport": "Kayak polo",
+    "count": 3,
+    "file": "10.webp",
+    "aspect": 0.645
+  },
+  {
+    "sport": "Multideporte",
+    "count": 225,
+    "file": "11.webp",
+    "aspect": 0.538
+  },
+  {
+    "sport": "Pickleball",
+    "count": 7,
+    "file": "12.webp",
+    "aspect": 0.527
+  },
+  {
+    "sport": "Pádel",
+    "count": 866,
+    "file": "13.webp",
+    "aspect": 0.505
+  },
+  {
+    "sport": "Rugby",
+    "count": 15,
+    "file": "14.webp",
+    "aspect": 0.616
+  },
+  {
+    "sport": "Tenis",
+    "count": 253,
+    "file": "15.webp",
+    "aspect": 0.462
+  },
+  {
+    "sport": "Voleibol",
+    "count": 49,
+    "file": "16.webp",
+    "aspect": 0.503
+  },
+  {
+    "sport": "Vóley playa",
+    "count": 11,
+    "file": "17.webp",
+    "aspect": 0.659
+  }
+]

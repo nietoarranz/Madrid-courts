@@ -1,0 +1,14 @@
+{
+  "name": "pistas-madrid",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.cjs",
+    "test": "node --test web/test-dictionaries.cjs web/atlas-data/test-atlas.cjs",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d dist --dotfiles --no-history"
+  },
+  "devDependencies": {
+    "gh-pages": "^6.3.0"
+  }
+}

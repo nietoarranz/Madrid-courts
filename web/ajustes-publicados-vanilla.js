@@ -1,0 +1,4 @@
+const publishedSettings = {
+  "hiddenCategories": [],
+  "captures": {}
+};
