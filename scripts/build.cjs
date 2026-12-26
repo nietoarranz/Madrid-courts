@@ -6,11 +6,11 @@ const dest = path.join(root, 'dist')
 fs.rmSync(dest, {recursive: true, force: true})
 fs.mkdirSync(dest, {recursive: true})
 for (const name of fs.readdirSync(source)) {
-  if (/\.(html|css|js)$/.test(name) && !name.startsWith('test-')) {
+  if (/\.(html|css|js)$/.test(name) && !name.startsWith('test-') && !name.startsWith('intro.')) {
     fs.copyFileSync(path.join(source, name), path.join(dest, name))
   }
 }
-for (const name of ['vendor', 'fonts', 'hd', 'mini', 'vistas', 'entorno', 'original-webp', 'map-tiles', 'intro']) {
+for (const name of ['vendor', 'fonts', 'hd', 'mini', 'vistas', 'entorno', 'original-webp', 'map-tiles']) {
   fs.cpSync(path.join(source, name), path.join(dest, name), {recursive: true})
 }
 const atlas = path.join(dest, 'atlas-data')

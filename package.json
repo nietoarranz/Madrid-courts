@@ -5,7 +5,8 @@
   "scripts": {
     "build": "node scripts/build.cjs",
     "test": "node --test web/test-dictionaries.cjs web/atlas-data/test-atlas.cjs",
-    "deploy": "gh workflow run deploy.yml --ref main"
+    "deploy": "gh workflow run deploy.yml --ref main",
+    "dev": "node scripts/serve.cjs"
   },
   "devDependencies": {
     "gh-pages": "^6.3.0"

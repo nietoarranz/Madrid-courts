@@ -5,26 +5,9 @@
   <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Grid · Madrid Courts</title>
-  <script>
-    // Decide before the first paint to avoid flashing the gallery.
-    (() => {
-      try {
-        if (new URLSearchParams(location.search).has('court') ||
-            matchMedia('(prefers-reduced-motion: reduce)').matches ||
-            localStorage.getItem('madrid-courts:intro-seen:v1')) return;
-        localStorage.setItem('madrid-courts:intro-seen:v1', '1');
-        document.documentElement.classList.add('intro-pending');
-      } catch {}
-    })();
-  </script>
   <link rel="stylesheet" href="explorar.css">
-  <link rel="stylesheet" href="intro.css?v=2">
 </head>
 <body>
-  <div id="site-intro" class="site-intro" aria-hidden="true">
-    <video id="site-intro-video" muted playsinline preload="none" disablepictureinpicture></video>
-  </div>
-  <script src="intro.js?v=2"></script>
   <div id="gallery-root"></div>
   <script src="datos.js"></script>
   <script src="atributos.js"></script>
