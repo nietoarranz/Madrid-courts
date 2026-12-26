@@ -1,0 +1,63 @@
+const assert=require('node:assert/strict')
+let playwright
+try { playwright=require(process.env.PLAYWRIGHT_PATH || 'playwright') }
+catch { playwright=require('/private/tmp/madrid-build/node_modules/playwright') }
+const {chromium}=playwright
+const {pathToFileURL}=require('node:url')
+const path=require('node:path')
+;(async()=>{
+ const browser=await chromium.launch({headless:true})
+ const context=await browser.newContext({viewport:{width:1280,height:800}})
+ const page=await context.newPage()
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ const url=name=>pathToFileURL(path.join(__dirname,name)).href
+ await page.goto(url('estadisticas.html'))
+ await page.waitForSelector('#sport-rank .rank-row')
+ assert.equal(await page.locator('html').getAttribute('lang'),'en-GB')
+ await page.locator('[data-group="color"]').click()
+ await page.locator('[data-language]').click()
+ assert.equal(await page.locator('html').getAttribute('lang'),'es-ES')
+ assert.equal(await page.locator('h1').textContent(),'Los colores del deporte en la ciudad.')
+ assert.equal(await page.locator('[data-group="color"]').getAttribute('aria-pressed'),'true')
+ await page.reload()
+ assert.equal(await page.locator('html').getAttribute('lang'),'es-ES')
+ await page.locator('#distance-sport').selectOption({index:1})
+ const chosen=await page.locator('#distance-sport').inputValue()
+ await page.locator('[data-language]').click()
+ assert.equal(await page.locator('#distance-sport').inputValue(),chosen)
+ await page.locator('[data-language]').click()
+ await page.goto(url('explorar.html'))
+ await page.waitForSelector('[data-language]')
+ await page.locator('select').first().selectOption({label:'Baloncesto'})
+ await page.locator('[data-language]').click()
+ assert.equal(await page.locator('html').getAttribute('lang'),'en-GB')
+ assert.equal(await page.locator('select').first().inputValue(),'Baloncesto')
+ await page.locator('[data-about]').click()
+ assert.equal(await page.locator('.about-dialog h2').textContent(),'About Madrid Courts')
+ await page.locator('[data-close]').click()
+ await page.goto(url('mapa-fotos.html'))
+ await page.waitForSelector('[data-language]')
+ await page.locator('[data-language]').click()
+ assert.equal(await page.locator('html').getAttribute('lang'),'es-ES')
+ await page.goto(url('index.html'))
+ await page.waitForSelector('#grid button')
+ if(await page.locator('html').getAttribute('lang')==='en-GB') await page.locator('[data-language]').click()
+ assert.equal(await page.locator('h1').textContent(),'Madrid desde el aire')
+ await page.locator('#grid button').first().click()
+ assert.equal(await page.locator('#detail').evaluate(el=>el.open),true)
+ await page.locator('#detail button[onclick]').click()
+ await page.locator('[data-language]').click()
+ assert.equal(await page.locator('h1').textContent(),'Madrid from above')
+ for(const width of [375,768,1280]){
+  await page.setViewportSize({width,height:800})
+  for(const name of ['estadisticas.html','explorar.html','mapa-fotos.html']){
+   await page.goto(url(name))
+   await page.waitForSelector('[data-language]')
+   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true,name+' '+width)
+  }
+ }
+ assert.deepEqual(errors,[])
+ await browser.close()
+ console.log('Localisation browser checks passed')
+})().catch(e=>{console.error(e);process.exit(1)})
