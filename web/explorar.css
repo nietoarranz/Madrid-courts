@@ -125,4 +125,5 @@ button, a, select { -webkit-tap-highlight-color: transparent }
 @media(max-width:600px) {
   .app-header { flex-wrap:wrap }
   .page-nav { flex-wrap:wrap }
+  .footer-end { display:none }
 }

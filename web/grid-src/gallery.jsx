@@ -27,7 +27,7 @@ function Gallery() {
   const lang=useLanguage()
   const t=window.courtsI18n.t
   const [query] = useState(() => new URLSearchParams(location.search))
-  const [order, setOrder] = useState(() => ['color','rarity'].includes(query.get('sort')) ? query.get('sort') : 'random')
+  const [order, setOrder] = useState(() => query.get('sort') === 'color' ? 'color' : 'random')
   const [sport, setSport] = useState(() => query.get('sport') || '')
   const [color, setColor] = useState(() => query.get('color') || '')
   const [district, setDistrict] = useState(() => query.get('district') || '')
@@ -64,19 +64,10 @@ function Gallery() {
     (!district || (locations?.get(photo.n)?.district || window.atlasData.unknown) === district && !!locations) &&
     (!neighborhood || locations?.get(photo.n)?.neighborhood === neighborhood)
   ), [random, sport, color, district, neighborhood, locations, primaryOnly])
-  const rarity = useMemo(() => {
-    const counts = new Map()
-    for (const p of random) {
-      const key = JSON.stringify([window.atlasData.primary(p),p.color])
-      counts.set(key,(counts.get(key)||0)+1)
-    }
-    return p => counts.get(JSON.stringify([window.atlasData.primary(p),p.color]))
-  }, [random])
   const photos = useMemo(() => order === 'color' ? [...filtered].sort((a, b) => {
     const x = colorPosition(a.hex), y = colorPosition(b.hex)
     return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || Number(a.n) - Number(b.n)
-  }) : order === 'rarity' ? [...filtered].sort((a,b) => rarity(a)-rarity(b) || Number(a.n)-Number(b.n)) : filtered,
-  [filtered, order, rarity])
+  }) : filtered, [filtered, order])
 
   useEffect(() => {
     const resize = () => setSize(getSize())
@@ -147,8 +138,6 @@ function Gallery() {
         onClick={() => setOrder(current => current === 'color' ? 'random' : 'color')}>
         {t('sortColor')}
       </button>
-      <button className="gallery-control" type="button" aria-pressed={order === 'rarity'}
-        onClick={() => setOrder(current => current === 'rarity' ? 'random' : 'rarity')}>{t('sortRarity')}</button>
       <TextSelect label="sport"  value={sport} onChange={setSport} options={[['',t('allSports')], ...sports.map(v => [v,window.courtsCopy.label(v)])]} />
       <TextSelect label="colour" value={color} onChange={setColor} options={[['',t('allColours')], ...colors.map(v => [v,window.courtsCopy.label(v)])]} />
       {(sport || color || district || neighborhood) && <button className="gallery-control" type="button"

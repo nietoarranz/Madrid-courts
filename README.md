@@ -1,4 +1,4 @@
-# Pistas Madrid
+# Madrid Courts
 
 A static atlas of Madrid sports courts, with a searchable archive, maps and statistics.
 
@@ -13,6 +13,10 @@ Run `npm test` for the data and localisation tests. Run `npm run build` to assem
 Run `npm run deploy` to trigger the GitHub Actions deployment from the remote `main` branch. Push your changes first. Pages must be configured to use GitHub Actions. The workflow reads the `MAPBOX_PUBLIC_TOKEN` repository secret and embeds the public token in the generated site.
 
 Restrict the public Mapbox token to the intended website origins in Mapbox settings. The editor stores changes in the browser's local storage.
+
+## Custom domain
+
+GitHub Pages is configured for `madridcourts.nietoarranz.com`. Create a DNS CNAME for `madridcourts` pointing to `nietoarranz.github.io`. Once DNS resolves, enable HTTPS enforcement in the repository’s Pages settings.
 
 ## Assets and sources
 
