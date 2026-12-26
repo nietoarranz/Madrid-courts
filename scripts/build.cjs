@@ -18,5 +18,13 @@ fs.mkdirSync(atlas)
 for (const name of ['geography.js', 'metadata.js', 'composites']) {
   fs.cpSync(path.join(source, 'atlas-data', name), path.join(atlas, name), {recursive: true})
 }
+const localEnv = path.join(root, '.env.local')
+const localToken = fs.existsSync(localEnv)
+  ? /^MAPBOX_PUBLIC_TOKEN=(.+)$/m.exec(fs.readFileSync(localEnv, 'utf8'))?.[1] : ''
+const token = process.env.MAPBOX_PUBLIC_TOKEN || localToken
+if (token) {
+  if (!token.startsWith('pk.')) throw new Error('Expected a public Mapbox token')
+  fs.writeFileSync(path.join(dest, 'mapbox-config.js'), 'window.MAPBOX_PUBLIC_TOKEN = '+JSON.stringify(token)+';\n')
+}
 fs.writeFileSync(path.join(dest, '.nojekyll'), '')
 console.log('Static site built in dist/')

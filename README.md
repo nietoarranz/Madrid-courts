@@ -4,15 +4,15 @@ A static atlas of Madrid sports courts, with a searchable archive, maps and stat
 
 ## Development
 
-Install Node.js and run `npm install`. Serve the site locally with `python3 -m http.server 8000 --directory web`, then open http://localhost:8000. The archive, explorer, map, statistics and editor are separate HTML pages.
+Install Node.js and run `npm install`. Set `MAPBOX_PUBLIC_TOKEN` in `.env.local` for the map, then run `npm run build` and serve with `python3 -m http.server 8000 --directory dist`, then open http://localhost:8000. The archive, explorer, map, statistics and editor are separate HTML pages.
 
 Run `npm test` for the data and localisation tests. Run `npm run build` to assemble the static site in `dist/`.
 
 ## GitHub Pages
 
-Run `npm run deploy` to build and publish `dist/` to the `gh-pages` branch. In the repository's Pages settings, select that branch and its root directory. The site uses relative URLs and works under the repository name.
+Run `npm run deploy` to trigger the GitHub Actions deployment from the remote `main` branch. Push your changes first. Pages must be configured to use GitHub Actions. The workflow reads the `MAPBOX_PUBLIC_TOKEN` repository secret and embeds the public token in the generated site.
 
-The map uses a public Mapbox token in `web/mapbox-config.js`. Restrict the token to the intended website origins in Mapbox settings. The editor stores changes in the browser's local storage.
+Restrict the public Mapbox token to the intended website origins in Mapbox settings. The editor stores changes in the browser's local storage.
 
 ## Assets and sources
 
