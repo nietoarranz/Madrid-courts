@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="theme-color" content="#ffffff">
+  <title>Stats · Madrid Courts</title>
+  <link rel="stylesheet" href="explorar.css">
+  <link rel="stylesheet" href="atlas.css">
+</head>
+<body class="stats-page">
+  <header class="app-header">
+    <a class="wordmark" href="explorar.html">Madrid Courts</a>
+    <nav class="page-nav" aria-label="Views">
+      <a href="explorar.html">Grid</a>
+      <a href="mapa-fotos.html">Map</a>
+      <a href="estadisticas.html" aria-current="page">Stats</a>
+    </nav>
+  </header>
+  <main class="atlas">
+    <section class="intro">
+      
+      <div class="intro-grid">
+        <div><h1>The colours of sport in the city.</h1><p>Madrid through its courts.</p></div>
+        <div class="census-number"><span id="total">—</span><small>Courts and pitches</small></div>
+      </div>
+    </section>
+    <section class="figure census" aria-labelledby="census-title">
+      <div class="figure-head">
+        <div class="eyebrow">Fig. 01</div>
+        <h2 id="census-title">The collection</h2>
+        </div>
+      <div class="chart-toolbar"><span class="micro">Group by</span>
+        <div class="switches" id="group-controls" aria-label="Group dots">
+          <button data-group="sport" aria-pressed="true">Sport</button>
+          <button data-group="color" aria-pressed="false">Colour</button>
+          <button data-group="district" aria-pressed="false" disabled>District</button>
+        </div><span class="micro chart-unit">Each dot represents one court.</span>
+      </div>
+      <div class="canvas-wrap"><canvas id="dots" role="img" aria-label="Courts grouped by sport"></canvas></div>
+      <div id="dot-legend" class="legend"></div>
+    </section>
+    <section class="chapter"><div class="chapter-index">Sports</div><h2>The games we play.</h2><p>A breakdown of Madrid's courts and pitches by sport.</p></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 02</div><h3>Sport by sport</h3></div><div id="sport-rank"></div></section>
+    <section class="chapter"><div class="chapter-index">Colour</div><h2>The colours of Madrid.</h2><p>A look at the city's sporting surfaces through colour.</p></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 03</div><h3>Madrid's colour palette</h3><p>Each line represents a court, grouped by colour.</p></div>
+      <canvas id="fingerprint" role="img" aria-label="Distribution of court colours"></canvas><div id="color-legend" class="legend"></div></section>
+    <div class="figure-pair"><section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 04</div><h3>What colour is each sport?</h3><p>Each bar shows the colour breakdown of a sport.</p></div><div id="stacked"></div><p id="stack-readout" class="micro" aria-live="polite">Select a segment to explore the courts.</p><div id="stack-legend" class="legend"></div></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 05</div><h3>Sport × colour</h3><p>The larger the circle, the more courts share that combination of sport and colour.</p><p>Select a circle to explore the courts.</p></div><div id="matrix" class="scroll-chart"></div></section></div>
+    <section class="chapter"><div class="chapter-index">Geography</div><h2>The shape of the city.</h2><p>How courts are distributed across Madrid, from its neighbourhoods to its outer edges.</p></section>
+    <p id="geo-status" class="micro" role="status">Loading city boundaries…</p>
+    <div class="figure-pair"><section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 06a</div><h3>Courts by district</h3></div>
+      <div class="chart-toolbar"><span class="micro">Measure</span><div class="switches" id="metric-controls">
+        <button data-metric="count" aria-pressed="true">Total</button><button data-metric="area" aria-pressed="false">Per km²</button>
+        <button data-metric="population" aria-pressed="false" disabled>Per 10,000 residents</button>
+      </div></div><div id="district-rank"></div></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 06b</div><h3>A closer look at Madrid</h3></div>
+      <div class="chart-toolbar"><label class="micro" for="neighborhood-district">District</label><select id="neighborhood-district"></select></div>
+      <div id="neighborhood-rank"></div></section>
+    </div><section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 07</div><h3>District profiles</h3></div>
+      <div class="chart-toolbar"><span class="micro">Group by</span><div class="switches" id="district-controls">
+        <button data-distribution="sport" aria-pressed="true">Sport</button><button data-distribution="color" aria-pressed="false">Colour</button>
+      </div></div><div id="district-small" class="small-grid"></div><div id="district-key" class="legend"></div></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 08</div><h3>From kilometre zero</h3><p>Straight-line distance from Puerta del Sol, grouped into one-kilometre intervals.</p></div>
+      <div class="chart-toolbar"><label class="micro" for="distance-sport">Sport</label><select id="distance-sport"></select></div><div id="distance-chart" class="scroll-chart"></div></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 09</div><h3>The geography of each sport</h3><p>Each map uses the same scale and extent, making it easier to compare where different sports are played.</p></div><div id="maps" class="map-grid"></div></section>
+    <section class="chapter"><div class="chapter-index">Discoveries</div><h2>Beyond the ordinary.</h2><p>A closer look at the shapes, colours and unexpected patterns within the collection.</p></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 10</div><h3>The average court</h3>
+      <p>Satellite images are aligned using OpenStreetMap court boundaries, scaled to a common size and blended into a single composite. Only unedited crops with a stable court axis and boundaries contained within the image are included.</p></div>
+      <div class="chart-toolbar"><label class="micro" for="composite-sport">Sport</label><select id="composite-sport"></select></div>
+      <figure class="composite"><img id="composite-image" loading="lazy" decoding="async" alt="Composite of aligned court images"><figcaption id="composite-caption" class="micro"></figcaption></figure>
+    </section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 11</div><h3>The unusual ones</h3><p>Some combinations of sport and colour are more unusual than others. These are among the least common in the collection.</p></div><div id="rare" class="rare-grid"></div>
+      <a class="text-link" href="explorar.html?sort=rarity">Explore the rarest courts</a></section>
+    <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 12</div><h3>Which way do courts face?</h3>
+      <p>Court orientation is measured along its longest axis. Opposite directions are treated as equivalent.</p></div>
+      <div class="chart-toolbar"><label class="micro" for="orientation-sport">Sport</label><select id="orientation-sport"></select></div>
+      <div id="orientation-chart"></div><p id="geometry-summary" class="micro"></p>
+      <div id="geometry-table" class="scroll-chart"></div></section>
+    <footer><p>Madrid Courts catalogue. Court geometries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Administrative boundaries © Madrid City Council, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Population figures © <a href="https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio">Madrid City Council</a>, CC BY 4.0. Orthophotos © Madrid City Council and the Community of Madrid · <a href="https://pnoa.ign.es/">PNOA / IGN</a>.</p>
+      <p>Each record represents one court or pitch. For multi-sport courts, the first listed sport is used for statistical classification. Records without valid coordinates are excluded from geographical analyses. <a href="atlas-data/README.md">Sources and methodology</a></p></footer>
+  </main>
+  <div class="app-footer stats-footer"><div class="footer-end"><button class="gallery-control" type="button" data-about>About</button><button class="gallery-control" type="button" data-language>EN</button></div></div>
+  <script src="datos.js"></script><script src="atributos.js"></script><script src="ajustes-publicados.js"></script>
+  <script src="catalogo.js"></script><script src="explorar.js"></script><script src="i18n.js"></script><script src="copy.js"></script>
+  <script src="atlas-data.js"></script><script src="stats-i18n.js"></script><script src="atlas.js"></script>
+  <script src="interface.js"></script>
+</body>
+</html>
