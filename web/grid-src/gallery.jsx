@@ -47,8 +47,8 @@ function Gallery() {
   const primaryOnly = query.get('primary') === '1'
   const getSize = () => {
     const width = window.innerWidth
-    const columns = width >= 1200 ? 8 : width >= 900 ? 6 : width >= 600 ? 5 : width >= 375 ? 3 : 2
-    return Math.min(290, Math.round(width / columns))
+    const columns = width >= 1200 ? 12 : width >= 900 ? 9 : width >= 600 ? 7 : width >= 375 ? 4 : 3
+    return Math.min(210, Math.round(width / columns))
   }
   const [size, setSize] = useState(getSize)
   const gridRef = useRef(null)

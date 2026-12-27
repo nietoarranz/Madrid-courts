@@ -17,7 +17,7 @@
     geoLoading:'Loading city boundaries…', mapLabel:'Court map', retry:'Try again',
     webgl:'Mapbox requires WebGL. Enable graphics acceleration to view the map.',
     geoFilters:'Geographical filters could not be loaded.', slowMap:'The map style is taking longer to load. You can try again.',
-    tokenError:'Mapbox could not access this map style. Check the public token and its URL restrictions.',
+    tokenError:'Mapbox could not access this map. Check that the public token is configured and allows this URL and style.',
     mapError:'The map style could not be loaded. You can try again.'
   }
   const es = {
@@ -37,7 +37,7 @@
     geoLoading:'Cargando los límites de la ciudad…', mapLabel:'Mapa de pistas', retry:'Reintentar',
     webgl:'Mapbox requiere WebGL. Activa la aceleración gráfica para ver el mapa.',
     geoFilters:'No se han podido cargar los filtros geográficos.', slowMap:'El estilo del mapa está tardando en cargar. Puedes volver a intentarlo.',
-    tokenError:'Mapbox no ha podido acceder al estilo del mapa. Comprueba el token público y sus restricciones de URL.',
+    tokenError:'Mapbox no ha podido acceder al mapa. Comprueba que el token público esté configurado y permita esta URL y este estilo.',
     mapError:'No se ha podido cargar el estilo del mapa. Puedes volver a intentarlo.'
   }
   const storageKey = 'madrid-courts:language'

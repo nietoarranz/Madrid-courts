@@ -1,5 +1,5 @@
 /* Statistics shares the gallery's paper, type and navigation. */
-.stats-page { height:auto; min-height:100vh; display:flex; flex-direction:column; --support-ink:#555 }
+.stats-page { height:auto; min-height:100vh; display:flex; flex-direction:column; --support-ink:#a8a8a8 }
 .stats-page .app-header { position:sticky; top:0; z-index:5; border-bottom:1px solid #ededed }
 .atlas {
   width:100%; margin:0; padding:0 max(clamp(16px,5vw,60px),env(safe-area-inset-right)) 32px max(clamp(16px,5vw,60px),env(safe-area-inset-left));
@@ -7,6 +7,8 @@
 }
 .atlas h1,.atlas h2,.atlas h3,.atlas h4,.atlas p { margin:0 }
 .atlas h1,.atlas h2,.atlas h3,.atlas h4 { font-weight:normal }
+.atlas h1,.atlas h2 { font-family:var(--serif) }
+.atlas h3 { font-family:var(--font-body) }
 .atlas .rank-value,.atlas .matrix-table,.atlas .legend,.atlas .micro,.atlas .histogram text {
   font-variant-numeric:tabular-nums;
 }
@@ -40,8 +42,27 @@
 .switches button[aria-pressed=true],.atlas select { color:var(--ink) }
 .switches button:disabled { opacity:.45; cursor:default }
 .atlas select { border-bottom:1px solid #ccc; max-width:100% }
-.canvas-wrap { padding:8px 0 }
+.canvas-wrap { position:relative }
+.census .figure-head { position:relative }
+.census .census-instruction { position:absolute; right:0; bottom:0; margin:0 }
+.census-filters { display:grid; grid-template-columns:1fr; gap:16px; margin-top:16px }
+@media(min-width:1000px) {
+  .census { display:grid; grid-template-columns:minmax(0,1fr) minmax(220px,25%); column-gap:clamp(24px,4vw,80px); align-items:start }
+  .census .figure-head { grid-column:1 / -1 }
+  .census .census-filters { margin-top:0 }
+}
+.census-filters h4 { font:400 13px/1.4 var(--font-body); margin-bottom:6px }
+.census-options { display:flex; flex-wrap:wrap; gap:4px 12px }
+.census-options button { border:0; background:transparent; color:var(--support-ink); padding:4px 0; font:400 13px/1.4 var(--font-body); cursor:pointer }
+.census-options button:hover,.census-options button[aria-pressed=true] { color:var(--ink); text-decoration:underline }
+@media(max-width:600px) {
+  .census .census-instruction { position:static; margin-top:8px }
+}
+.dot-highlight { position:absolute; z-index:11; border:1.5px solid var(--ink); border-radius:50%; pointer-events:none; transform:translate(-50%,-50%); background:transparent; box-shadow:0 0 0 2px #fff9 }
 .atlas canvas { display:block; width:100% }
+.palette-preview { position:fixed; z-index:10; width:min(240px,calc(100vw - 16px)); aspect-ratio:4/3; transform:translate(-50%,-50%); pointer-events:none }
+.palette-preview img { display:block; width:100%; height:100%; object-fit:contain }
+#fingerprint { touch-action:pan-y }
 .legend { display:flex; flex-wrap:wrap; gap:2px 18px; margin-top:10px }
 .legend a,.legend span.legend-item { display:inline-flex; align-items:center; gap:6px; padding:3px 0; font:400 12px/1.4 var(--font-body); color:var(--support-ink); text-decoration:none }
 .legend b { font-weight:500 }
@@ -50,15 +71,88 @@
 .rank-name,.stack-label { font:400 13px/1.4 var(--font-body); color:var(--ink) }
 .rank-value { text-align:right; font:400 13px/1.4 var(--font-body); color:var(--support-ink); white-space:nowrap }
 .rungs { width:100%; height:24px; display:block }
+:is(#sport-rank,.geo-rank) { overflow-x:auto; margin-inline:-8px; padding-inline:8px }
+#sport-rank .rank-row { width:100%; min-width:calc(var(--court-ticks-width) + 260px); grid-template-columns:minmax(140px,1fr) var(--court-ticks-width) 100px }
+#sport-rank .court-ticks { width:var(--court-ticks-width) }
+@media(max-width:600px) {
+  #sport-rank .rank-row { min-width:0; grid-template-columns:minmax(0,1fr) auto; gap:4px 8px }
+  #sport-rank .court-ticks { width:100%; height:18px; grid-column:1 / -1; grid-row:2 }
+  #sport-rank .rank-value { grid-column:2; grid-row:1 }
+  #district-rank .rank-row { grid-template-columns:minmax(0,1fr) auto; gap:4px 8px }
+  #district-rank .court-ticks { width:100%; height:18px; grid-column:1 / -1; grid-row:2 }
+  #district-rank .rank-value { grid-column:2; grid-row:1 }
+}
+.geo-rank .rank-row { width:100%; grid-template-columns:minmax(70px,1fr) minmax(0,1.5fr) 75px }
+.geo-rank .court-ticks { width:100% }
+.geo-rank .rank-name { overflow-wrap:anywhere }
+.geography-figures { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(24px,4vw,80px) }
+#district-rank [data-district] { cursor:pointer }
+#district-rank [aria-pressed="true"]::before { content:""; position:absolute; inset:0 -8px; z-index:-1; background:#eee; border:1px solid var(--ink) }
+.circle-columns { display:flex; flex-wrap:wrap; gap:8px; padding:6px 0 12px }
+.circle-column { flex:0 0 min(110px,100%); min-width:0; display:flex; flex-direction:column; align-items:center; text-align:center; font:400 12px/1.3 var(--font-body); padding:8px 4px; border:1px solid transparent }
+.circle-column[data-combo] { cursor:default }
+.circle-column[data-combo]:focus-visible,.circle-column[data-combo].touch-active { background:#eee; border-color:var(--ink) }
+@media (hover:hover) {
+  .circle-column[data-combo]:hover { background:#eee; border-color:var(--ink) }
+}
+.circle-space { width:100%; height:88px; display:flex; align-items:center; justify-content:center }
+.circle-space i { display:block; border-radius:50%; background:var(--ink) }
+.circle-column small { color:var(--support-ink); font-size:12px; margin-top:4px }
+@media(max-width:800px) {
+  .geography-figures { grid-template-columns:1fr; gap:0 }
+}
+:is(#sport-rank,.geo-rank) [data-combo] { position:relative; isolation:isolate }
+ :is(#sport-rank,.geo-rank) [data-combo]:focus-visible::before,
+:is(#sport-rank,.geo-rank) [data-combo].touch-active::before {
+  content:""; position:absolute; inset:0 -8px; z-index:-1; background:#eee; border:1px solid var(--ink)
+}
+@media (hover:hover) {
+  :is(#sport-rank,.geo-rank) [data-combo]:hover::before {
+    content:""; position:absolute; inset:0 -8px; z-index:-1; background:#eee; border:1px solid var(--ink)
+  }
+}
 .stack-row { display:grid; grid-template-columns:minmax(90px,1fr) minmax(0,4fr); gap:14px; align-items:center; padding:6px 0 }
 .stack-bar { display:flex; height:20px; background:#eee }
 .stack-bar span { display:block; min-width:0; border-right:1px solid white }
+#stacked .stack-bar [data-combo] { position:relative }
+#stacked .stack-bar [data-combo]::after { content:""; position:absolute; inset:-6px 0 }
+#stacked [data-combo],#matrix [data-combo] { transition:opacity 120ms ease }
+#stacked [data-combo]:focus-visible,#stacked [data-combo].touch-active {
+  position:relative; z-index:10; outline:2px solid var(--ink); outline-offset:1px
+}
+#matrix [data-combo]:focus-visible,#matrix [data-combo].touch-active { position:relative; z-index:10 }
+#matrix [data-combo]:focus-visible .bubble,#matrix [data-combo].touch-active .bubble {
+  outline:2px solid var(--ink); outline-offset:3px
+}
+@media (hover:hover) {
+  #stacked:has([data-combo]:hover) [data-combo]:not(:hover),
+  #matrix:has([data-combo]:hover) [data-combo]:not(:hover) { opacity:.4 }
+  #stacked [data-combo]:hover { position:relative; z-index:10; outline:2px solid var(--ink); outline-offset:1px }
+  #matrix [data-combo]:hover { position:relative; z-index:10 }
+  #matrix [data-combo]:hover .bubble { outline:2px solid var(--ink); outline-offset:3px }
+}
+@media (prefers-reduced-motion:reduce) {
+  #stacked [data-combo],#matrix [data-combo] { transition:none }
+}
+.stack-preview { position:fixed; z-index:9; pointer-events:none }
+.stack-preview[hidden] { display:none }
+.stack-preview canvas { display:block; width:100%; height:100% }
 .scroll-chart { overflow-x:auto; padding-bottom:6px }
 .matrix-table { border-collapse:collapse; width:100%; font:400 12px/1.4 var(--font-body); text-align:center }
 .matrix-table th { font-weight:normal; padding:6px 4px }
 .matrix-table th:first-child { text-align:left }
 .matrix-table td { border-top:1px solid #e5e5e5; padding:0 }
-.bubble-link { display:flex; align-items:center; justify-content:center; min-width:44px; height:42px; text-decoration:none }
+#matrix { container-type:inline-size; overflow:visible }
+#matrix .matrix-table { min-width:0 }
+@container (max-width:520px) {
+  #matrix .matrix-table { table-layout:fixed }
+  #matrix .matrix-table th:first-child { width:75px; overflow-wrap:anywhere }
+  #matrix .matrix-table thead th { vertical-align:bottom; padding:4px 1px }
+  #matrix .matrix-column-label { display:inline-block; writing-mode:vertical-rl; transform:rotate(180deg); white-space:nowrap; margin-top:5px }
+  #matrix .bubble-link { min-width:0; width:100%; height:48px }
+  #matrix .bubble { max-width:85%; height:auto!important; aspect-ratio:1 }
+}
+.bubble-link { display:flex; align-items:center; justify-content:center; min-width:44px; height:52px; text-decoration:none }
 .bubble { display:block; background:var(--ink); border-radius:50% }
 .small-grid,.map-grid,.rare-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr)); gap:20px }
 .small-cell,.map-cell,.rare-cell { padding-top:8px }

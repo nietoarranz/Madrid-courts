@@ -18,8 +18,11 @@
   const sportShade = new Map(sports.map((g,i) => [g.name,shades[i%shades.length]]))
   const shade = (key,name) => key === 'color' ? colorHex.get(name) || '#aaa' : sportShade.get(name) || '#777'
   $('total').textContent = fmt(total)
-  let group = 'sport', districts = [], neighborhoods = [], city = null
-  let dotGroups = [], dotLayout = null
+  let districts = [], neighborhoods = [], city = null
+  const selectedSports=new Set(), censusDistricts=new Set()
+  let dotLayout=null
+  const matchesCensus = row => (!selectedSports.size || selectedSports.has(row.sport)) &&
+    (!censusDistricts.size || censusDistricts.has(row.district))
 
   function canvasSize(canvas, width, height) {
     const dpr = Math.min(window.devicePixelRatio || 1, 2)
@@ -32,47 +35,79 @@
   function drawDots() {
     const canvas = $('dots'), width = Math.max(1,canvas.clientWidth)
     const step = width < 600 ? 7 : 10
-    const cols = Math.max(1,Math.floor((width-20)/step))
-    const height = Math.max(50,Math.ceil(total/cols)*step+20)
+    const cols = Math.max(1,Math.floor(width/step))
+    const radius = Math.min(step*.32,width/2)
+    const stepX = cols > 1 ? (width-2*radius)/(cols-1) : 0
+    const rowCount = Math.max(1,Math.ceil(total/cols))
+    const height = (rowCount-1)*step+2*radius
     const ctx = canvasSize(canvas,width,height)
     let i=0
-    dotLayout = { cols,step,width,groups:dotGroups }
-    for (const g of dotGroups) {
+    const points = []
+    dotLayout = { cols,step,stepX,radius,width,points }
+    for (const g of colors) {
       for (const row of g.items) {
-        const x=10+(i%cols)*step+step/2, y=10+Math.floor(i/cols)*step+step/2
-        ctx.fillStyle = group === 'color' && D.hexRGB(row.photo.hex) ? row.photo.hex : shade(group,g.name)
-        ctx.beginPath(); ctx.arc(x,y,step*.32,0,Math.PI*2); ctx.fill(); i++
+        const x=cols > 1 ? radius+(i%cols)*stepX : width/2, y=radius+Math.floor(i/cols)*step
+        points.push({row,x,y})
+        const matches=matchesCensus(row)
+        ctx.fillStyle = matches ? (D.hexRGB(row.photo.hex) ? row.photo.hex : g.hex || '#aaa') : '#dedede'
+        ctx.beginPath(); ctx.arc(x,y,radius,0,Math.PI*2); ctx.fill(); i++
       }
     }
   }
+  function renderCensusFilters() {
+    const buttons=(items,key,selected)=>items.map(name=>'<button type="button" data-census-'+key+'="'+esc(name)+'" aria-pressed="'+String(selected.has(name))+'">'+esc(display(name))+'</button>').join('')
+    $('census-sports').innerHTML=buttons(sports.map(s=>s.name),'sport',selectedSports)
+    $('census-districts').innerHTML=buttons(districts.map(d=>d.properties.NOMBRE).sort((a,b)=>a.localeCompare(b,'en-GB')),'district',censusDistricts)
+  }
   function renderDots() {
-    dotGroups = D.group(rows,group)
-    if (group === 'color') dotGroups = colors
-    $('dot-legend').innerHTML = dotGroups.map(g => legendItem(
-      swatch(shade(group,g.name))+' '+esc(display(g.name))+' <b>'+fmt(g.count)+'</b> · '+pct(g.count))).join('')
-    $('dots').setAttribute('aria-label',I.lang==='es-ES' ? 'Censo de '+displayCount(total)+' por '+({sport:'deporte',color:'color',district:'distrito'}[group])+'. Grupos indicados en la leyenda.' : 'Census of '+displayCount(total)+' grouped by '+({sport:'sport',color:'colour',district:'district'}[group])+'. Groups are listed in the legend.')
+    $('dots').setAttribute('aria-label',I.lang==='es-ES' ? 'Censo de '+displayCount(total)+' por color.' : 'Census of '+displayCount(total)+' by colour.')
     drawDots()
+    renderCensusFilters()
   }
   function hitDot(e) {
     if (!dotLayout) return null
-    const {cols,step,groups} = dotLayout, rect = $('dots').getBoundingClientRect()
-    const col = Math.floor((e.clientX-rect.left-10)/step), row = Math.floor((e.clientY-rect.top-10)/step)
-    if (col<0 || col>=cols || row<0) return null
-    let index=row*cols+col
-    for (const g of groups) { if (index<g.count) return g; index-=g.count }
-    return null
+    const {cols,step,stepX,radius,points} = dotLayout, rect = $('dots').getBoundingClientRect()
+    const col = stepX ? Math.max(0,Math.min(cols-1,Math.round((e.clientX-rect.left-radius)/stepX))) : 0
+    const row = Math.max(0,Math.round((e.clientY-rect.top-radius)/step))
+    const index=row*cols+col
+    if (index >= points.length) return col === (points.length-1)%cols+1 && row === Math.floor((points.length-1)/cols) ? points.at(-1) : null
+    return points[index] || null
   }
-  $('dots').addEventListener('pointermove',e => {
-    const g=hitDot(e); $('dots').title=g ? display(g.name)+' · '+fmt(g.count)+' · '+pct(g.count) : ''
+  const dotWrap = $('dots').parentElement, dotHighlight = $('dot-highlight')
+  function hideDotPreview() {
+    dotHighlight.hidden = true
+    hidePalettePreview()
+  }
+  dotWrap.addEventListener('pointermove',e => {
+    if (e.pointerType === 'touch') return
+    const point=hitDot(e)
+    if (!point || !matchesCensus(point.row)) { hideDotPreview(); return }
+    const canvasRect=$('dots').getBoundingClientRect(), wrapRect=dotWrap.getBoundingClientRect()
+    const size=dotLayout.step*.9
+    Object.assign(dotHighlight.style,{left:(canvasRect.left-wrapRect.left+point.x)+'px',
+      top:(canvasRect.top-wrapRect.top+point.y)+'px',width:size+'px',height:size+'px'})
+    dotHighlight.hidden=false
+    showPalettePreview(point.row,e.clientX,e.clientY)
   })
+  dotWrap.addEventListener('pointerleave',hideDotPreview)
+  window.addEventListener('scroll',hideDotPreview,{passive:true})
+  window.addEventListener('blur',hideDotPreview)
 
-  $('group-controls').addEventListener('click',e => {
-    const key=e.target.dataset.group
-    if (!key || e.target.disabled) return
-    group=key
-    for (const b of $('group-controls').children) b.setAttribute('aria-pressed',String(b.dataset.group===key))
-    renderDots()
-  })
+  function bindCensusFilter(id,key) {
+    $(id).addEventListener('click',e=>{
+      const button=e.target.closest('button')
+      if (!button) return
+      const value=button.getAttribute('data-census-'+key)
+      const selected=key==='sport' ? selectedSports : censusDistricts
+      if (selected.has(value)) selected.delete(value)
+      else selected.add(value)
+      button.setAttribute('aria-pressed',String(selected.has(value)))
+      hideDotPreview()
+      drawDots()
+    })
+  }
+  bindCensusFilter('census-sports','sport')
+  bindCensusFilter('census-districts','district')
   // Countable rungs follow Lieflat Lupi Basics F1, with a shared scale.
   function rungs(value,max) {
     const n=72, active=max ? value/max*n : 0
@@ -85,34 +120,107 @@
     return '<svg class="rungs" viewBox="0 0 720 24" preserveAspectRatio="none" aria-hidden="true">'+s+'</svg>'
   }
   function rankRow(name,value,max,label,filters) {
-    return '<div class="rank-row">'+'<span class="rank-name">'+esc(display(name))+'</span>'+rungs(value,max)+'<span class="rank-value">'+esc(label)+'</span></div>'
+    const marks = filters?.sport || filters?.ticks ? courtTicks(filters?.tickValue ?? value,filters?.tickMax ?? max,filters?.unit ?? 5) : rungs(value,max)
+    const previewIndex = filters?.sport ? combo.length+sports.findIndex(s=>s.name===filters.sport) : filters?.previewIndex ?? null
+    const attrs = previewIndex===null ? '' : ' tabindex="0" data-combo="'+previewIndex+'" aria-label="'+esc(display(name)+' · '+label)+'"'
+    const selection = filters?.district ? ' role="button" data-district="'+esc(filters.district)+'" aria-pressed="'+String(filters.district===selectedDistrict)+'"' : ''
+    return '<div class="rank-row"'+attrs+selection+'>'+'<span class="rank-name">'+esc(display(name))+'</span>'+marks+'<span class="rank-value">'+esc(label)+'</span></div>'
   }
+  function courtTicks(value,max,unit=5) {
+    const ticks = n => Array.from({length:Math.floor(n)},(_,i)=>'M'+(i*6+1.5)+' 3v18').join('')
+    const scale=Math.max(1,Math.ceil(max/unit))
+    return '<svg class="rungs court-ticks" viewBox="0 0 '+(scale*6)+' 24" preserveAspectRatio="none" aria-hidden="true">'+
+      '<path d="'+ticks(scale)+'" stroke="#ddd" stroke-width="3"/>'+
+      '<path d="'+ticks(Math.ceil(value/unit))+'" stroke="#222" stroke-width="3"/></svg>'
+  }
+  const mobileSportChart = window.matchMedia('(max-width:600px)')
+  mobileSportChart.addEventListener('change',renderSportRank)
   function renderSportRank() {
-  $('sport-rank').innerHTML = sports.map(g => rankRow(g.name,g.count,sports[0]?.count || 0,fmt(g.count)+' · '+pct(g.count),{sport:g.name})).join('')
+  const unit = mobileSportChart.matches ? 10 : 5
+  $('sport-tick-caption').textContent = I.lang==='es-ES'
+    ? 'Cada línea representa '+unit+' pistas.'
+    : 'Each line represents '+unit+' courts.'
+  $('sport-rank').style.setProperty('--court-ticks-width',Math.max(1,Math.ceil((sports[0]?.count || 0)/unit))*6+'px')
+  $('sport-rank').innerHTML = sports.map(g => rankRow(g.name,g.count,sports[0]?.count || 0,fmt(g.count)+' · '+pct(g.count),{sport:g.name,unit})).join('')
   }
-  renderSportRank()
 
+  let fingerprintRows = []
   function drawFingerprint() {
     const canvas=$('fingerprint'), width=Math.max(1,canvas.clientWidth), height=110
     const ctx=canvasSize(canvas,width,height)
     let i=0
+    fingerprintRows = []
     for (const g of colors) for (const r of [...g.items].sort((a,b) => {
       const x=D.hue(a.photo.hex), y=D.hue(b.photo.hex)
       return x[0]-y[0] || x[1]-y[1] || x[2]-y[2] || x[3]-y[3]
     })) {
+      fingerprintRows.push(r)
       const x=i++*width/Math.max(1,total)
       ctx.fillStyle=D.hexRGB(r.photo.hex) ? r.photo.hex : g.hex || '#aaa'
       ctx.fillRect(x,0,Math.max(.4,width/Math.max(1,total)*.84),height)
     }
   }
-  function renderColorLegend() {
-  $('color-legend').innerHTML = colors.map(g => legendItem(
-    swatch(g.hex)+' '+esc(display(g.name))+(I.lang==='es-ES'?' · HEX medio ':' · Mean HEX ')+esc(g.hex || tr('noData'))+' · '+fmt(g.count)+' · '+pct(g.count),
-    I.lang==='es-ES'?'Tono medio de la categoría registrada':'Mean tone of the recorded category')).join('')
+  const fingerprint = $('fingerprint'), preview = $('palette-preview')
+  const previewImage = preview.querySelector('img')
+  function showPalettePreview(row,x,y) {
+    const src = 'mini/'+encodeURIComponent(row.photo.n)+'.webp'
+    if (previewImage.getAttribute('src') !== src) previewImage.src = src
+    preview.hidden = false
+    preview.style.left = x+'px'
+    preview.style.top = y+'px'
   }
-  renderColorLegend()
-
+  let paletteTouch = null
+  function movePalettePreview(e) {
+    const rect = fingerprint.getBoundingClientRect()
+    const index = Math.min(fingerprintRows.length-1, Math.max(0,
+      Math.floor((e.clientX-rect.left)/rect.width*fingerprintRows.length)))
+    const row = fingerprintRows[index]
+    if (!row) return
+    if (e.pointerType === 'touch') {
+      const halfHeight=preview.offsetHeight/2 || 90
+      const halfWidth=preview.offsetWidth/2 || Math.min(120,(window.innerWidth-16)/2)
+      const x=Math.max(halfWidth+8,Math.min(window.innerWidth-halfWidth-8,e.clientX))
+      showPalettePreview(row,x,Math.max(halfHeight+8,e.clientY-halfHeight-24))
+    } else showPalettePreview(row,e.clientX,e.clientY)
+  }
+  fingerprint.addEventListener('pointerdown', e => {
+    if (e.pointerType !== 'touch') return
+    paletteTouch = e.pointerId
+    fingerprint.setPointerCapture(e.pointerId)
+    movePalettePreview(e)
+  })
+  fingerprint.addEventListener('pointermove', e => {
+    if (e.pointerType === 'touch' && e.pointerId !== paletteTouch) return
+    movePalettePreview(e)
+  })
+  const hidePalettePreview = () => { preview.hidden = true }
+  function endPaletteTouch(e) {
+    if (e.pointerId !== paletteTouch) return
+    paletteTouch = null
+    hidePalettePreview()
+  }
+  fingerprint.addEventListener('pointerup',endPaletteTouch)
+  fingerprint.addEventListener('pointercancel',endPaletteTouch)
+  fingerprint.addEventListener('lostpointercapture',endPaletteTouch)
+  fingerprint.addEventListener('pointerleave', hidePalettePreview)
+  window.addEventListener('scroll', hidePalettePreview, {passive:true})
+  window.addEventListener('blur', hidePalettePreview)
   const combo = D.combinations(rows)
+  const previewGroups = [...combo,...sports]
+  const geographicPreviews = new Map()
+  function geographicPreview(key,items) {
+    if (!items.length) return null
+    if (!geographicPreviews.has(key)) {
+      geographicPreviews.set(key,previewGroups.length)
+      previewGroups.push({items})
+    } else previewGroups[geographicPreviews.get(key)]={items}
+    return geographicPreviews.get(key)
+  }
+  function setTickWidth(id,max,unit=5) {
+    $(id).style.setProperty('--court-ticks-width',Math.max(1,Math.ceil(max/unit))*6+'px')
+  }
+  renderSportRank()
+  const comboIndex = new Map(combo.map((g,i)=>[JSON.stringify([g.sport,g.color]),i]))
   const counts = new Map(combo.map(g => [JSON.stringify([g.sport,g.color]),g.count]))
   const count = (s,c) => counts.get(JSON.stringify([s,c])) || 0
   function stackedBar(items, key, all, sport) {
@@ -123,7 +231,10 @@
       if (!n) return ''
       const title=display(g.name)+' · '+fmt(n)+' · '+D.percent(n/sum)
       const style='width:'+(100*n/sum)+'%;background:'+shade(key,g.name)
-      return '<span style="'+style+'" title="'+esc(title)+'" data-readout="'+esc((sport ? display(sport)+' · ' : '')+title)+'"></span>'
+      const index = sport ? comboIndex.get(JSON.stringify([sport,g.name])) : undefined
+      return '<span style="'+style+'" title="'+esc(title)+'"'+(index===undefined ? '' :
+        ' tabindex="0" data-combo="'+index+'" aria-label="'+esc(display(sport)+' · '+title)+'"')+
+        ' data-readout="'+esc((sport ? display(sport)+' · ' : '')+title)+'"></span>'
     }).join('')+'</div>'
   }
   function renderStacked() {
@@ -134,9 +245,222 @@
   }
   renderStacked()
 
-  $('stacked').addEventListener('pointerover',e=>{
-    if(e.target.dataset.readout) $('stack-readout').textContent=e.target.dataset.readout
-  })
+  const stackPreview = $('stack-preview')
+  const spritePages = new Map()
+  function loadSpritePage(page) {
+    if (!spritePages.has(page)) {
+      const image = new Image()
+      image.src = 'hover-sprites/'+page+'.webp'
+      spritePages.set(page,image)
+    }
+    return spritePages.get(page)
+  }
+  // Warm the small shared sheets during idle time.
+  const pageCount = Math.ceil(Object.keys(window.courtHoverSprites).length/256)
+  let nextPage = 0
+  function warmSprites(deadline) {
+    let loaded = 0
+    while (nextPage < pageCount && (loaded===0 || deadline.timeRemaining()>5)) {
+      loadSpritePage(nextPage++)
+      loaded++
+    }
+    if (nextPage < pageCount) scheduleSprites()
+  }
+  function scheduleSprites() {
+    if ('requestIdleCallback' in window) window.requestIdleCallback(warmSprites,{timeout:1500})
+    else setTimeout(()=>warmSprites({timeRemaining:()=>0}),100)
+  }
+  scheduleSprites()
+  const previewCache = new Map()
+  const previewLayouts = new WeakMap()
+  const detailImages = new Map()
+  function loadDetailImage(name) {
+    if (!detailImages.has(name)) {
+      const image = new Image()
+      image.src = 'mini/'+encodeURIComponent(name)+'.webp'
+      const ready = image.decode().then(()=>image)
+      detailImages.set(name,ready)
+      ready.catch(()=>detailImages.delete(name))
+      if (detailImages.size>80) detailImages.delete(detailImages.keys().next().value)
+    }
+    return detailImages.get(name)
+  }
+  const previewDiameter = () => Math.max(20,Math.min(560,window.innerWidth*.75,window.innerHeight*.7))
+  async function renderPreview(index, diameter, ratio) {
+    const key = index+':'+diameter+':'+ratio
+    if (previewCache.has(key)) return previewCache.get(key)
+    const job = (async ()=>{
+      const items = previewGroups[index].items
+      const detailed = items.length <= 15
+      const details = detailed ? await Promise.all(items.map(item=>loadDetailImage(item.photo.n))) : null
+      const pages = new Map()
+      for (const item of detailed ? [] : items) {
+        const spriteIndex = window.courtHoverSprites[item.photo.n]
+        if (spriteIndex === undefined) continue
+        const page = Math.floor(spriteIndex/256)
+        if (!pages.has(page)) pages.set(page,loadSpritePage(page).decode())
+      }
+      await Promise.all(pages.values())
+      const canvas = document.createElement('canvas')
+      canvas.width = canvas.height = Math.round(diameter*ratio)
+      const ctx = canvas.getContext('2d')
+      ctx.scale(ratio,ratio)
+      const radius=diameter/2
+      const width=Math.min(120,diameter*.76/Math.sqrt(items.length)), height=width*3/4
+      const spread=Math.max(0,radius-Math.hypot(width,height)/2)
+      const layout = []
+      items.forEach((item,i)=>{
+        const angle=i*Math.PI*(3-Math.sqrt(5))
+        const distance=spread*Math.sqrt((i+.5)/items.length)
+        const x=radius+Math.cos(angle)*distance-width/2
+        const y=radius+Math.sin(angle)*distance-height/2
+        const delay=80*i/Math.max(1,items.length-1)
+        if (detailed) {
+          const image=details[i], sw=image.naturalWidth, sh=image.naturalHeight
+          const scale=Math.min(width/sw,height/sh)
+          const w=sw*scale, h=sh*scale, dx=x+(width-w)/2, dy=y+(height-h)/2
+          layout.push({image,sx:0,sy:0,sw,sh,x:dx,y:dy,width:w,height:h,delay})
+          ctx.drawImage(image,0,0,sw,sh,dx,dy,w,h)
+        } else {
+          const spriteIndex=window.courtHoverSprites[item.photo.n]
+          if (spriteIndex===undefined) return
+          const page=Math.floor(spriteIndex/256), local=spriteIndex%256
+          const image=spritePages.get(page), sx=(local%16)*48, sy=Math.floor(local/16)*36
+          layout.push({image,sx,sy,sw:48,sh:36,x,y,width,height,delay})
+          ctx.drawImage(image,sx,sy,48,36,x,y,width,height)
+        }
+      })
+      previewLayouts.set(canvas,{layout,diameter,ratio})
+      return canvas
+    })()
+    previewCache.set(key,job)
+    // Keep a bounded number of rendered compositions in memory.
+    if (previewCache.size>12) previewCache.delete(previewCache.keys().next().value)
+    job.catch(()=>previewCache.delete(key))
+    return job
+  }
+  // Prepare the largest groups ahead of hover, one at a time.
+  const ratio = Math.min(window.devicePixelRatio || 1, 1.5)
+  const frequentGroups = previewGroups.map((g,i)=>({i,count:g.count})).sort((a,b)=>b.count-a.count).slice(0,6)
+  function warmPreviews() {
+    const next = frequentGroups.shift()
+    if (!next) return
+    renderPreview(next.i,previewDiameter(),ratio).catch(()=>{}).finally(()=>{
+      if ('requestIdleCallback' in window) window.requestIdleCallback(warmPreviews,{timeout:2000})
+      else setTimeout(warmPreviews,150)
+    })
+  }
+  if ('requestIdleCallback' in window) window.requestIdleCallback(warmPreviews,{timeout:2000})
+  else setTimeout(warmPreviews,500)
+  let activeSegment = null, touchSegment = null, lastPointerType = '', animationFrame = 0
+  document.addEventListener('pointerdown',e=>{
+    lastPointerType=e.pointerType
+    if (e.pointerType==='touch' && touchSegment && !touchSegment.contains(e.target)) hideStackPreview()
+  },true)
+  document.addEventListener('keydown',()=>{ lastPointerType='' },true)
+  function animatePreview(finalCanvas, segment) {
+    cancelAnimationFrame(animationFrame)
+    const data=previewLayouts.get(finalCanvas)
+    if (!data || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      stackPreview.replaceChildren(finalCanvas)
+      stackPreview.hidden=false
+      return
+    }
+    const {layout,diameter,ratio}=data
+    const canvas=document.createElement('canvas')
+    canvas.width=finalCanvas.width
+    canvas.height=finalCanvas.height
+    const ctx=canvas.getContext('2d')
+    ctx.scale(ratio,ratio)
+    stackPreview.replaceChildren(canvas)
+    stackPreview.hidden=false
+    let start=null
+    function frame(time) {
+      if (activeSegment!==segment) return
+      if (start===null) start=time
+      const elapsed=time-start
+      if (elapsed>=420) {
+        stackPreview.replaceChildren(finalCanvas)
+        animationFrame=0
+        return
+      }
+      ctx.clearRect(0,0,diameter,diameter)
+      const center=diameter/2
+      for (const item of layout) {
+        const progress=Math.max(0,Math.min(1,(elapsed-item.delay)/340))
+        if (!progress) continue
+        const scale=1-Math.pow(1-progress,3)
+        const x=center+(item.x+item.width/2-center)*scale-item.width*scale/2
+        const y=center+(item.y+item.height/2-center)*scale-item.height*scale/2
+        ctx.drawImage(item.image,item.sx,item.sy,item.sw,item.sh,x,y,item.width*scale,item.height*scale)
+      }
+      animationFrame=requestAnimationFrame(frame)
+    }
+    animationFrame=requestAnimationFrame(frame)
+  }
+  function hideStackPreview() {
+    touchSegment?.classList.remove('touch-active')
+    touchSegment=null
+    if (!activeSegment) return
+    cancelAnimationFrame(animationFrame)
+    animationFrame=0
+    activeSegment = null
+    stackPreview.hidden = true
+    stackPreview.replaceChildren()
+  }
+  function showStackPreview(segment) {
+    if (!segment?.dataset.combo || segment===activeSegment) return
+    const items = previewGroups[Number(segment.dataset.combo)]?.items
+    if (!items?.length) return
+    activeSegment = segment
+    if (segment.dataset.readout) $('stack-readout').textContent = segment.dataset.readout
+    const diameter=previewDiameter()
+    const radius=diameter/2
+    const rect=segment.getBoundingClientRect()
+    const centerX=rect.left+rect.width/2, centerY=rect.top+rect.height/2
+    const left=Math.max(4,Math.min(centerX-radius,window.innerWidth-diameter-4))
+    const top=Math.max(4,Math.min(centerY-radius,window.innerHeight-diameter-4))
+    Object.assign(stackPreview.style,{left:left+'px',top:top+'px',width:diameter+'px',height:diameter+'px'})
+    stackPreview.hidden=true
+    renderPreview(Number(segment.dataset.combo),diameter,ratio).then(canvas=>{
+      if (activeSegment!==segment) return
+      animatePreview(canvas,segment)
+    }).catch(()=>{})
+  }
+  function bindCourtPreview(container) {
+    container.addEventListener('pointerover',e=>{
+      if (e.pointerType!=='touch') showStackPreview(e.target.closest('[data-combo]'))
+    })
+    container.addEventListener('pointerout',e=>{
+      if (e.pointerType==='touch') return
+      if (activeSegment && container.contains(activeSegment) && !activeSegment.contains(e.relatedTarget)) hideStackPreview()
+    })
+    container.addEventListener('click',e=>{
+      if (lastPointerType!=='touch') return
+      const segment=e.target.closest('[data-combo]')
+      if (!segment) return
+      if (touchSegment===segment) { hideStackPreview(); return }
+      touchSegment?.classList.remove('touch-active')
+      touchSegment=segment
+      segment.classList.add('touch-active')
+      showStackPreview(segment)
+    })
+    container.addEventListener('focusin',e=>{
+      if (lastPointerType!=='touch') showStackPreview(e.target.closest('[data-combo]'))
+    })
+    container.addEventListener('focusout',()=>{
+      if (!touchSegment && container.contains(activeSegment)) hideStackPreview()
+    })
+  }
+  bindCourtPreview($('stacked'))
+  bindCourtPreview($('matrix'))
+  bindCourtPreview($('sport-rank'))
+  bindCourtPreview($('district-rank'))
+  bindCourtPreview($('neighborhood-rank'))
+  bindCourtPreview($('district-sports'))
+  window.addEventListener('scroll',hideStackPreview,{passive:true})
+  window.addEventListener('resize',hideStackPreview)
+  window.addEventListener('blur',hideStackPreview)
   function renderStackLegend() {
   $('stack-legend').innerHTML=colors.map(g=>legendItem(swatch(g.hex)+' '+esc(display(g.name)))).join('')
   }
@@ -144,49 +468,17 @@
 
   const maxCombo=Math.max(1,...combo.map(g=>g.count))
   function renderMatrix() {
-  $('matrix').innerHTML='<table class="matrix-table"><thead><tr><th>'+tr('sport')+'</th>'+colors.map(c=>'<th scope="col">'+swatch(c.hex)+'<br>'+esc(display(c.name))+'</th>').join('')+'</tr></thead><tbody>'+
+  $('matrix').innerHTML='<table class="matrix-table"><thead><tr><th>'+tr('sport')+'</th>'+colors.map(c=>'<th scope="col">'+swatch(c.hex)+'<br><span class="matrix-column-label">'+esc(display(c.name))+'</span></th>').join('')+'</tr></thead><tbody>'+
     sports.map(s=>'<tr><th scope="row">'+esc(display(s.name))+'</th>'+colors.map(c=>{
       const n=count(s.name,c.name), label=display(s.name)+' · '+display(c.name)+' · '+fmt(n)+' · '+pct(n)
-      return '<td>'+(n ? '<span class="bubble-link" title="'+esc(label)+'"><i class="bubble" style="width:'+(36*Math.sqrt(n/maxCombo))+'px;height:'+(36*Math.sqrt(n/maxCombo))+'px"></i></span>' : '')+'</td>'
+      const index=comboIndex.get(JSON.stringify([s.name,c.name]))
+      return '<td>'+(n ? '<span class="bubble-link" tabindex="0" data-combo="'+index+'" title="'+esc(label)+'" aria-label="'+esc(label)+'"><i class="bubble" style="width:'+(36*Math.sqrt(n/maxCombo))+'px;height:'+(36*Math.sqrt(n/maxCombo))+'px"></i></span>' : '')+'</td>'
     }).join('')+'</tr>').join('')+'</tbody></table>'
 
   }
   renderMatrix()
 
-  const distanceRows=rows.filter(r=>r.coord).map(r=>({sport:r.sport,km:D.distance(r.coord)}))
-  const maxKm=Math.max(0,...distanceRows.map(r=>r.km))
-  // Retain every valid coordinate, with one-kilometre intervals.
-  const bins=Math.floor(maxKm)+1
-  $('distance-sport').innerHTML='<option value="">'+tr('allSports')+'</option>'+sports.map(s=>'<option value="'+esc(s.name)+'">'+esc(display(s.name))+'</option>').join('')
-  function histogram() {
-    const sport=$('distance-sport').value, data=Array(bins).fill(0)
-    for (const r of distanceRows) if (!sport || r.sport===sport) data[Math.floor(r.km)]++
-    const max=Math.max(1,...data), width=Math.max(480,bins*18+58), h=220, plot=165, left=42, bw=(width-left-12)/bins
-    let marks='<path d="M'+left+' 12V177H'+(width-12)+'" fill="none" stroke="#777"/>'
-    data.forEach((v,i)=>{
-      const bh=v/max*(plot-8), x=left+i*bw
-      marks+='<rect x="'+(x+2)+'" y="'+(177-bh)+'" width="'+Math.max(1,bw-4)+'" height="'+bh+'" fill="#222222"><title>'+i+'–'+(i+1)+' km · '+displayCount(v)+'</title></rect>'
-      if(i%Math.max(1,Math.ceil(bins/12))===0) marks+='<text x="'+x+'" y="194">'+i+'</text>'
-    })
-    marks+='<text x="2" y="16">'+fmt(max)+'</text><text x="20" y="178">0</text><text x="'+(width-65)+'" y="214">km</text>'
-    const description=(I.lang==='es-ES'?'Histograma de distancias en kilómetros. ':'Distance histogram in kilometres. ')+data.map((n,i)=>fmt(i)+(I.lang==='es-ES'?' a ':' to ')+fmt(i+1)+' km: '+fmt(n)).join('; ')
-    $('distance-chart').innerHTML='<svg class="histogram" viewBox="0 0 '+width+' '+h+'" role="img" aria-label="'+esc(description)+'">'+marks+'</svg>'
-  }
-  $('distance-sport').addEventListener('change',histogram)
-  histogram()
-  // One representative image per rare combination. Relative frequency breaks ties.
-  const sportCounts=new Map(sports.map(s=>[s.name,s.count]))
-  const rare=[...combo].sort((a,b)=>a.count-b.count || a.count/sportCounts.get(a.sport)-b.count/sportCounts.get(b.sport)).slice(0,12)
-  function renderRare() {
-  $('rare').innerHTML=rare.map(g=>{
-    const p=g.items[0].photo
-    return '<article class="rare-cell"><img loading="lazy" decoding="async" src="mini/'+encodeURIComponent(p.n)+'.webp" alt="'+(I.lang==='es-ES'?'Vista aérea de ':'Aerial view of ')+esc(display(g.sport))+' · '+esc(display(g.color))+'"><h4>'+esc(display(g.sport))+' / '+esc(display(g.color))+'</h4><p>'+displayCount(g.count)+(I.lang==='es-ES'?'<br>En toda la colección: ':'<br>Across the collection: ')+pct(g.count)+(I.lang==='es-ES'?'<br>Dentro de este deporte: ':'<br>Within this sport: ')+D.percent(g.count/sportCounts.get(g.sport))+'</p></article>'
-  }).join('')
-  }
-  renderRare()
-
-
-  let metric='count', distribution='sport', population=null
+  let metric='count', population=null, selectedDistrict=null, districtData=[]
   function renderDistricts() {
     const data=districts.map(f=>{
       const name=f.properties.NOMBRE, items=rows.filter(r=>r.district===name)
@@ -195,30 +487,58 @@
     const val=d=>metric==='area' ? d.count/d.area : metric==='population' ? d.count/d.pop*10000 : d.count
     const ranked=data.filter(d=>Number.isFinite(val(d))).sort((a,b)=>val(b)-val(a))
     const max=Math.max(1,...ranked.map(val))
+    districtData=data
+    if (!selectedDistrict || !data.some(d=>d.name===selectedDistrict)) selectedDistrict=ranked[0]?.name
+    const unit = mobileSportChart.matches ? 10 : 5
+    const tickMax=metric==='count' ? max : 500
+    setTickWidth('district-rank',tickMax,unit)
+    $('district-tick-caption').textContent=metric==='count'
+      ? (I.lang==='es-ES'?'Cada línea representa '+unit+' pistas.':'Each line represents '+unit+' courts.')
+      : (I.lang==='es-ES'?'Las líneas muestran los valores relativos del indicador seleccionado.':'Lines show relative values for the selected measure.')
     $('district-rank').innerHTML=ranked.map(d=>rankRow(d.name,val(d),max,
-      metric==='area' || metric==='population' ? I.number(val(d),{maximumFractionDigits:2})+(metric==='area' ? ' / km²' : I.lang==='es-ES'?' / 10.000 habitantes':' / 10,000 residents') : fmt(d.count)+' · '+pct(d.count),{district:d.name})).join('')
-    const select=$('neighborhood-district')
-    const previous=select.value
-    if (!select.options.length) {
-      select.innerHTML=data.map(d=>'<option>'+esc(display(d.name))+'</option>').join('')
-    } else select.value=previous
-    renderNeighborhoods()
-    const keys=distribution==='sport' ? sports : colors
-    $('district-small').innerHTML=data.sort((a,b)=>a.name.localeCompare(b.name,'en-GB')).map(d=>{
-      const parts=keys.map(k=>({name:k.name,count:d.items.filter(r=>r[distribution]===k.name).length}))
-      return '<article class="small-cell"><h4>'+esc(display(d.name))+'</h4>'+stackedBar(parts,distribution,keys,null)+'<p>'+displayCount(d.count)+'</p></article>'
+      metric==='area' || metric==='population' ? I.number(val(d),{maximumFractionDigits:2})+(metric==='area'?' / km²':I.lang==='es-ES'?' / 10.000 habitantes':' / 10,000 residents') : fmt(d.count)+' · '+pct(d.count),
+      {ticks:true,unit,district:d.name,tickValue:metric==='count' ? d.count : val(d)/max*tickMax,tickMax,
+        previewIndex:geographicPreview('district:'+d.name,d.items)})).join('')
+    renderSelectedDistrict()
+  }
+  function circleColumns(container, groups, prefix) {
+    const max=Math.max(1,...groups.map(g=>g.items.length))
+    $(container).innerHTML=groups.map(g=>{
+      const count=g.items.length, size=80*Math.sqrt(count/max)
+      const index=geographicPreview(prefix+':'+g.name,g.items)
+      const attrs=index===null ? '' : ' tabindex="0" data-combo="'+index+'"'
+      return '<div class="circle-column"'+attrs+'><div class="circle-space"><i style="width:'+size+'px;height:'+size+'px"></i></div><span>'+esc(display(g.name))+'</span><small>'+fmt(count)+'</small></div>'
     }).join('')
-    $('district-key').innerHTML=keys.map(k=>legendItem(swatch(shade(distribution,k.name))+' '+esc(display(k.name)))).join('')
   }
-  function renderNeighborhoods() {
-    const district=$('neighborhood-district').value
-    const names=neighborhoods.filter(f=>f.properties.NOMDIS===district).map(f=>({
-      name:f.properties.NOMBRE, count:rows.filter(r=>r.neighborhood===f.properties.NOMBRE && r.district===district).length
-    })).sort((a,b)=>b.count-a.count || a.name.localeCompare(b.name,'en-GB'))
-    const max=Math.max(1,...names.map(n=>n.count))
-    $('neighborhood-rank').innerHTML=names.map(n=>rankRow(n.name,n.count,max,displayCount(n.count),{district,neighborhood:n.name})).join('')
+  function renderSelectedDistrict() {
+    const district=selectedDistrict
+    if (!district) return
+    const selected=districtData.find(d=>d.name===district)
+    if (!selected) return
+    $('selected-district-label').textContent=display(district)+' · '+displayCount(selected.count)
+    $('selected-sports-label').textContent=display(district)
+    const barrios=neighborhoods.filter(f=>f.properties.NOMDIS===district).map(f=>({
+      name:f.properties.NOMBRE,items:selected.items.filter(r=>r.neighborhood===f.properties.NOMBRE)
+    })).sort((a,b)=>a.name.localeCompare(b.name,'en-GB'))
+    const games=sports.map(s=>({name:s.name,items:selected.items.filter(r=>r.sport===s.name)}))
+      .filter(s=>s.items.length).sort((a,b)=>b.items.length-a.items.length)
+    circleColumns('neighborhood-rank',barrios,'barrios:'+district)
+    circleColumns('district-sports',games,'sports:'+district)
   }
-  $('neighborhood-district').addEventListener('change',renderNeighborhoods)
+  function selectDistrict(row) {
+    if (!row?.dataset.district || selectedDistrict===row.dataset.district) return
+    selectedDistrict=row.dataset.district
+    $('district-rank').querySelectorAll('[data-district]').forEach(el=>
+      el.setAttribute('aria-pressed',String(el.dataset.district===selectedDistrict)))
+    renderSelectedDistrict()
+  }
+  $('district-rank').addEventListener('click',e=>selectDistrict(e.target.closest('[data-district]')))
+  $('district-rank').addEventListener('keydown',e=>{
+    if (e.key==='Enter' || e.key===' ') {
+      const row=e.target.closest('[data-district]')
+      if (row) { e.preventDefault(); selectDistrict(row) }
+    }
+  })
   D.metadata().then(data=>{
     population=data.population
     $('metric-controls').querySelector('[data-metric="population"]').disabled=false
@@ -233,7 +553,7 @@
     })
   }
   bindSwitch('metric-controls','metric',v=>metric=v)
-  bindSwitch('district-controls','distribution',v=>distribution=v)
+  mobileSportChart.addEventListener('change',()=>{ if (districts.length) renderDistricts() })
 
   let mapsDrawn=false
   function spatialMaps() {
@@ -261,66 +581,6 @@
         return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="1.25" fill="#222222"/>'
       }).join('')+'</svg><p>'+displayCount(g.items.filter(r=>r.location==='inside').length)+(I.lang==='es-ES'?' dentro de la ciudad':' within the city')+'</p></article>').join('')
   }
-  const compositeSelect=$('composite-sport')
-  let composites=[]
-  function showComposite() {
-    const item=composites.find(c=>c.sport===compositeSelect.value)
-    if (!item) return
-    const img=$('composite-image')
-    if (img.getAttribute('src') !== 'atlas-data/composites/'+item.file) img.src='atlas-data/composites/'+item.file
-    img.alt=(I.lang==='es-ES'?'Composición de ':'Composite of ')+displayCount(item.count)+(I.lang==='es-ES'?' de ':' for ')+display(item.sport)
-    $('composite-caption').textContent=display(item.sport)+' / '+I.count(item.count,I.lang==='es-ES'?'polígono alineado':'aligned polygon',I.lang==='es-ES'?'polígonos alineados':'aligned polygons')+(I.lang==='es-ES'?' · catálogo publicado':' · published catalogue')
-  }
-  compositeSelect.addEventListener('change',showComposite)
-  function loadComposites() {
-    D.metadata().then(data=>{
-      composites=[...data.composites].sort((a,b)=>b.count-a.count)
-      compositeSelect.innerHTML=composites.map(c=>'<option value="'+esc(c.sport)+'">'+esc(display(c.sport))+'</option>').join('')
-      showComposite()
-    }).catch(()=>{$('composite-caption').textContent=I.lang==='es-ES'?'No se han podido cargar las composiciones.':'Composites could not be loaded.'})
-  }
-  const orientationSelect=$('orientation-sport')
-  orientationSelect.innerHTML='<option value="">'+tr('allSports')+'</option>'+sports.map(s=>'<option value="'+esc(s.name)+'">'+esc(display(s.name))+'</option>').join('')
-  let measurements=null
-  function orientation() {
-    if (!measurements) return
-    const sport=orientationSelect.value
-    const measured=rows.filter(r=>!sport || r.sport===sport).map(r=>({row:r,m:measurements[r.photo.id]})).filter(x=>x.m)
-    const valid=measured.filter(x=>x.m[2]!==null)
-    const bins=Array(18).fill(0)
-    for (const x of valid) bins[Math.floor((x.m[2]%180)/10)]++
-    const max=Math.max(1,...bins)
-    const point=(angle,r)=>[150+Math.sin(angle*Math.PI/180)*r,150-Math.cos(angle*Math.PI/180)*r]
-    let marks=''
-    bins.forEach((n,i)=>{
-      const angle=i*10+5, a=point(angle,26), b=point(angle,26+100*n/max)
-      marks+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#222222" stroke-width="4"><title>'+i*10+'–'+(i*10+10)+'° · '+fmt(n)+'</title></line>'
-    })
-    $('orientation-chart').innerHTML='<svg class="compass" viewBox="0 0 310 300" role="img" aria-label="'+esc(bins.map((n,i)=>fmt(i*10)+(I.lang==='es-ES'?' a ':' to ')+fmt(i*10+10)+(I.lang==='es-ES'?' grados: ':' degrees: ')+fmt(n)).join('; '))+'"><path d="M150 24V276 M150 150H280" stroke="#aaaaaa" fill="none"/>'+marks+'<g font-size="12" class="compass-labels" fill="#191a18"><text x="145" y="16">N</text><text x="285" y="154">E</text><text x="145" y="294">S</text></g></svg>'
-    $('geometry-summary').textContent=I.lang==='es-ES'?fmt(valid.length)+' ejes válidos · '+fmt(measured.length)+' polígonos medidos. Se omiten los ejes de polígonos casi cuadrados (proporción inferior a 1,1).':fmt(valid.length)+' valid axes · '+fmt(measured.length)+' polygons measured. Axes of near-square polygons (ratio below 1.1) are omitted.'
-    const median=a=>{a.sort((x,y)=>x-y);return a.length ? (a[(a.length-1)>>1]+a[a.length>>1])/2 : null}
-    const groups=sport ? [sports.find(s=>s.name===sport)] : sports
-    $('geometry-table').innerHTML='<table class="matrix-table"><thead><tr><th>'+tr('sport')+'</th><th>'+(I.lang==='es-ES'?'Polígonos':'Polygons')+'</th><th>'+(I.lang==='es-ES'?'Área mediana (m²)':'Median area (m²)')+'</th><th>'+(I.lang==='es-ES'?'Proporción mediana':'Median ratio')+'</th></tr></thead><tbody>'+groups.filter(Boolean).map(g=>{
-      const ms=measured.filter(x=>x.row.sport===g.name).map(x=>x.m)
-      const a=median(ms.map(m=>m[0])), b=median(ms.map(m=>m[1]))
-      return '<tr><th>'+esc(display(g.name))+'</th><td>'+fmt(ms.length)+'</td><td>'+(a===null?'—':I.number(a,{maximumFractionDigits:1}))+'</td><td>'+(b===null?'—':I.number(b))+'</td></tr>'
-    }).join('')+'</tbody></table>'
-  }
-  orientationSelect.addEventListener('change',orientation)
-  function loadGeometry() {
-    D.metadata().then(data=>{measurements=data.geometry;orientation()})
-      .catch(()=>{$('geometry-summary').textContent=I.lang==='es-ES'?'No se han podido cargar las medidas geométricas.':'Geometry measurements could not be loaded.'})
-  }
-  if ('IntersectionObserver' in window) {
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){observer.disconnect();loadGeometry()}
-    },{rootMargin:'400px'})
-    observer.observe(orientationSelect)
-    const compositeObserver=new IntersectionObserver(entries=>{
-      if(entries.some(e=>e.isIntersecting)){compositeObserver.disconnect();loadComposites()}
-    },{rootMargin:'400px'})
-    compositeObserver.observe(compositeSelect)
-  } else { loadGeometry(); loadComposites() }
   renderDots()
   drawFingerprint()
   const resize=()=>{drawDots();drawFingerprint()}
@@ -331,23 +591,10 @@
       if(w!==last){last=w;resize()}
     }).observe($('dots'))
   } else window.addEventListener('resize',resize)
-  function renderGeoStatus() {
-    if (!city) return
-    const outside=rows.filter(r=>r.location==='outside').length
-    const invalid=rows.filter(r=>r.location==='invalid').length
-    const unassigned=rows.filter(r=>r.location==='inside' && !r.district).length
-    $('geo-status').textContent=I.lang==='es-ES'
-      ? displayCount(total-outside-invalid)+' en la ciudad · '+displayCount(outside)+' fuera · '+displayCount(invalid)+' sin coordenadas válidas · '+displayCount(unassigned)+' sin distrito dentro de la ciudad'
-      : displayCount(total-outside-invalid)+' within the city · '+displayCount(outside)+' outside · '+displayCount(invalid)+' without valid coordinates · '+displayCount(unassigned)+' without a district inside the city'
-  }
   D.geo().then(([d,n,c])=>{
     districts=d.features; neighborhoods=n.features; city=c
     D.locate(rows,d,n,c)
-    const outside=rows.filter(r=>r.location==='outside').length
-    const invalid=rows.filter(r=>r.location==='invalid').length
-    const unassigned=rows.filter(r=>r.location==='inside' && !r.district).length
-    renderGeoStatus()
-    $('group-controls').querySelector('[data-group="district"]').disabled=false
+    renderCensusFilters()
     renderDistricts()
     if ('IntersectionObserver' in window) {
       const mapsObserver=new IntersectionObserver(entries=>{
@@ -357,27 +604,15 @@
     } else spatialMaps()
   }).catch(error=>{
     console.error(error)
+    $('geo-status').hidden=false
     $('geo-status').textContent=I.lang==='es-ES'?'No se han podido cargar los límites de la ciudad. Los gráficos de distritos y los mapas no están disponibles.':'City boundaries could not be loaded. District charts and maps are unavailable.'
   })
   window.addEventListener('courtslanguagechange',()=>{
+    hideStackPreview()
     $('total').textContent=fmt(total)
-    renderDots(); renderSportRank(); renderColorLegend(); renderStacked(); renderStackLegend(); renderMatrix()
-    // Keep the existing photographs mounted when changing the editorial language.
-    Array.from($('rare').children).forEach((article,i)=>{
-      const g=rare[i], img=article.querySelector('img')
-      img.alt=(I.lang==='es-ES'?'Vista aérea de ':'Aerial view of ')+display(g.sport)+' · '+display(g.color)
-      article.querySelector('h4').textContent=display(g.sport)+' / '+display(g.color)
-      article.querySelector('p').innerHTML=displayCount(g.count)+'<br>'+(I.lang==='es-ES'?'En toda la colección: ':'Across the collection: ')+pct(g.count)+'<br>'+(I.lang==='es-ES'?'Dentro de este deporte: ':'Within this sport: ')+D.percent(g.count/sportCounts.get(g.sport))
-    })
-    for (const select of [$('distance-sport'),orientationSelect,compositeSelect]) {
-      for (const option of select.options) {
-        const value=option.value
-        option.textContent=value ? display(value) : tr('allSports')
-      }
-    }
-    histogram(); orientation(); showComposite(); renderGeoStatus()
-    if(districts.length) renderDistricts()
+    renderDots(); renderSportRank(); renderStacked(); renderStackLegend(); renderMatrix()
     if(mapsDrawn) spatialMaps()
+    if(districts.length) renderDistricts()
     $('stack-readout').textContent=window.statsCopy.t('segment')
   })
 })()

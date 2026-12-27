@@ -26,6 +26,10 @@ export default function MapPage() {
   const [error, setError] = useState('')
   const [attempt, setAttempt] = useState(0)
   useEffect(() => {
+    if (!window.MAPBOX_PUBLIC_TOKEN?.startsWith('pk.')) {
+      setError('tokenError')
+      return
+    }
     const gl = window.mapboxgl
     if (!gl || !gl.supported()) {
       setError('webgl')
@@ -89,9 +93,9 @@ export default function MapPage() {
       const error = event.error
       const message = String(error?.message || '')
       const styleRequest = /(?:api\.mapbox\.com\/styles\/|mapbox:\/\/styles\/)/i.test(message)
-      if (!styleLoaded && styleRequest) {
+      const status = error?.status || error?.statusCode
+      if (!styleLoaded && (styleRequest || status === 401 || status === 403)) {
         window.clearTimeout(timeout)
-        const status = error?.status || error?.statusCode
         setError(status === 401 || status === 403
           ? 'tokenError'
           : 'mapError')
