@@ -1,9 +1,28 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
   <meta charset="utf-8">
-  <link rel="icon" href="data:,">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <script>
+    (() => {
+      if (new URLSearchParams(location.search).has('court') ||
+          matchMedia('(prefers-reduced-motion: reduce)').matches) return
+      try {
+        const key = 'madrid-courts:intro-seen:v1'
+        if (localStorage.getItem(key)) return
+        localStorage.setItem(key, '1')
+        document.documentElement.classList.add('intro-pending')
+        setTimeout(() => document.documentElement.classList.remove('intro-pending'), 45000)
+      } catch {}
+    })()
+  </script>
   <title>Madrid Courts</title>
   <meta name="description" content="Explore Madrid’s sports courts through aerial photography, an interactive map and a visual atlas.">
   <meta property="og:type" content="website">
@@ -21,9 +40,16 @@
   <meta name="twitter:image" content="https://madridcourts.nietoarranz.com/social-preview.png">
   <meta name="twitter:image:alt" content="Madrid Courts — The colours of sport in the city, with aerial views of six sports courts">
   <link rel="stylesheet" href="explorar.css">
+  <link rel="stylesheet" href="intro.css">
+  <link rel="stylesheet" href="editorial-dropdown.css">
 </head>
 <body>
+  <div id="site-intro" class="site-intro" role="dialog" aria-modal="true" aria-label="Madrid Courts">
+    <video id="site-intro-video" muted playsinline preload="none" aria-hidden="true"></video>
+    <button id="site-intro-skip" type="button">Skip intro</button>
+  </div>
   <div id="gallery-root"></div>
+  <script src="intro.js"></script>
   <script src="datos.js"></script>
   <script src="atributos.js"></script>
   <script src="ajustes-publicados.js"></script>
@@ -31,7 +57,8 @@
   <script src="explorar.js"></script>
   <script src="i18n.js"></script><script src="copy.js"></script>
   <script src="atlas-data.js"></script>
-  <script src="vendor/thiings-gallery.js?v=20261226-nav-1"></script>
+  <script src="editorial-dropdown.js"></script>
+  <script src="vendor/thiings-gallery.js?v=map-pan"></script>
   <script src="interface.js"></script>
 </body>
 </html>

@@ -66,7 +66,7 @@
     document.querySelectorAll('[data-archive-text]').forEach(el=>el.textContent=label(el.dataset.archiveText))
     document.querySelectorAll('[data-archive-aria]').forEach(el=>el.setAttribute('aria-label',label(el.dataset.archiveAria)))
     document.querySelector('#numero').placeholder=label('Court number')
-    document.title=I.lang==='es-ES'?'Madrid Courts · Archivo aéreo':'Madrid Courts · Aerial archive'
+    document.title='Madrid Courts'
   }
   window.archiveCopy={label,refresh}
   window.addEventListener('courtslanguagechange',refresh)

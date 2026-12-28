@@ -41,7 +41,7 @@ test('official geography and population are complete',()=>{
   assert.equal(rows.filter(r=>r.location==='inside' && r.district).length+
     rows.filter(r=>r.location==='inside' && !r.district).length,rows.filter(r=>r.location==='inside').length)
 })
-test('geometry and composite metadata reference valid published records',()=>{
+test('geometry and composite metadata are valid',()=>{
   const measurements=read('geometry.json'), composites=read('composites.json')
   for(const r of rows) if(measurements[r.photo.id]) {
     const [area,ratio,axis]=measurements[r.photo.id]
@@ -49,7 +49,21 @@ test('geometry and composite metadata reference valid published records',()=>{
     assert.ok(axis===null || (axis>=0 && axis<=180))
   }
   for(const c of composites) {
-    assert.ok(c.count>0 && c.count<=rows.filter(r=>r.sport===c.sport).length)
+    // Counts describe the records used when the composite was generated.
+    // Published catalogue edits can subsequently change those records' sports.
+    assert.ok(typeof c.sport==='string' && c.sport.length>0)
+    assert.ok(Number.isInteger(c.count) && c.count>0)
+    assert.ok(Number.isFinite(c.aspect) && c.aspect>0)
     assert.ok(fs.existsSync(path.join(__dirname,'composites',c.file)))
   }
+})
+test('map camera fits geographic extents and handles empty or single-point areas',()=>{
+  assert.equal(D.mapCamera([],1000,700),'')
+  assert.equal(D.mapCamera([[-3.7,40.4]],1000,700),'#16.00/40.400000/-3.700000')
+  const camera=D.mapCamera([[-3.8,40.35],[-3.6,40.5]],1000,700)
+  const [zoom,lat,lon]=camera.slice(1).split('/').map(Number)
+  assert.ok(zoom>0 && zoom<16)
+  assert.ok(lat>40.35 && lat<40.5)
+  assert.ok(Math.abs(lon+3.7)<1e-6)
+  assert.ok(D.mapCamera([[-3.8,40.35],[-3.6,40.5]],500,350).slice(1).split('/').map(Number)[0]<zoom)
 })

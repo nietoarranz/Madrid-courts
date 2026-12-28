@@ -10,6 +10,12 @@
   const editor = byId('editor');
   const form = byId('capture-form');
   const error = byId('editor-error');
+  const keepScroll = byId('keep-scroll');
+  const scrollPreference = 'madrid-courts:keep-admin-scroll';
+  try { keepScroll.checked = localStorage.getItem(scrollPreference) !== 'false'; } catch {}
+  keepScroll.onchange = () => {
+    try { localStorage.setItem(scrollPreference, String(keepScroll.checked)); } catch {}
+  };
   const numberFormat = new Intl.NumberFormat('en-GB');
   const original = new Map(pistas.map(capture => [capture.n, capture]));
   const pageSize = 24;
@@ -19,6 +25,51 @@
   const selects = new Map();
   const inputs = new Map();
   const attributeInputs = new Map();
+  const sportRows = document.createElement('div');
+  sportRows.className = 'sport-rows';
+  const addSport = document.createElement('button');
+  addSport.type = 'button';
+  addSport.textContent = 'Add sport';
+  const sportSelects = [];
+
+  function updateSportRows() {
+    sportSelects.forEach((select, index) => {
+      select.setAttribute('aria-label', 'Sport ' + (index + 1));
+      select.required = index === 0;
+      select.nextElementSibling.disabled = sportSelects.length === 1;
+    });
+  }
+
+  function addSportRow(value = '') {
+    const row = document.createElement('div');
+    row.className = 'sport-row';
+    const select = document.createElement('select');
+    select.setAttribute('aria-label', 'Sport ' + (sportSelects.length + 1));
+    select.add(new Option('Choose sport', ''));
+    const sports = catalog.options(records ? records.map(record => record.data) : pistas, 'sp')
+      .sort(([a], [b]) => courtsCopy.label(a).localeCompare(courtsCopy.label(b), 'en', { sensitivity: 'base' }));
+    for (const [sport] of sports) {
+      select.add(new Option(courtsCopy.label(sport), sport));
+    }
+    select.value = value;
+    select.required = sportSelects.length === 0;
+    row.append(select);
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove';
+    remove.onclick = () => {
+      if (sportSelects.length <= 1) return;
+      sportSelects.splice(sportSelects.indexOf(select), 1);
+      row.remove();
+      updateSportRows();
+    };
+    row.append(remove);
+    sportSelects.push(select);
+    sportRows.append(row);
+    updateSportRows();
+    return select;
+  }
+  addSport.onclick = () => addSportRow().focus();
   const attributeLabels = {
     name: 'Name', 'addr:street': 'Street', 'addr:housenumber': 'Street number',
     'addr:postcode': 'Postcode', 'addr:city': 'Municipality', fixme: 'OpenStreetMap note'
@@ -35,6 +86,14 @@
   }
 
   for (const [key, name] of Object.entries(catalog.labels)) {
+    if (key === 'sp') {
+      const field = document.createElement('div');
+      field.className = 'sport-field wide';
+      field.append('Sport', sportRows, addSport);
+      byId('edit-fields').append(field);
+      inputs.set(key, addSportRow());
+      continue;
+    }
     const label = document.createElement('label');
     const multiline = ['sp', 'poly', 'rings'].includes(key);
     const input = document.createElement(multiline ? 'textarea' : 'input');
@@ -63,6 +122,7 @@
   }
 
   function commit(next) {
+    const position = keepScroll.checked ? { x: window.scrollX, y: window.scrollY } : null;
     try {
       catalog.save(next);
     } catch (failure) {
@@ -70,6 +130,12 @@
     }
     Object.assign(settings, next);
     refresh();
+    if (position) {
+      const restore = () => window.scrollTo({ left: position.x, top: position.y, behavior: 'instant' });
+      restore();
+      // Dialog closing and focus restoration can happen after the list is rebuilt.
+      requestAnimationFrame(restore);
+    }
     return true;
   }
 
@@ -98,7 +164,7 @@
           : [...settings.hiddenCategories, type];
         if (commit({ ...settings, hiddenCategories })) {
           [...categories.querySelectorAll('input')].find(input =>
-            input.value === type)?.focus();
+            input.value === type)?.focus({ preventScroll: keepScroll.checked });
           notify(box.checked ? 'Category visible.' : 'Category hidden.');
         } else {
           box.checked = !box.checked;
@@ -109,6 +175,7 @@
 
     const counts = {
       all: records.length,
+      multisport: records.filter(record => record.data.sp.length > 1).length,
       hidden: records.filter(record => record.hidden).length,
       flagged: records.filter(record => record.reasons.length).length
     };
@@ -146,6 +213,7 @@
     results = records.filter(record =>
       (!hideHidden.checked || !record.hidden) &&
       (view !== 'hidden' || record.hidden) &&
+      (view !== 'multisport' || record.data.sp.length > 1) &&
       (view !== 'flagged' || (record.reasons.length && (!reviewHidden.checked || record.hidden))) &&
       catalog.matches(record.data, search.value.trim(), selections)
     );
@@ -236,7 +304,12 @@
   }
 
   function fill(data, hidden, reason) {
+    sportRows.replaceChildren();
+    sportSelects.length = 0;
+    for (const sport of data.sp.length ? data.sp : ['']) addSportRow(sport);
+    inputs.set('sp', sportSelects[0]);
     for (const [key, input] of inputs) {
+      if (key === 'sp') continue;
       const value = data[key];
       input.value = Array.isArray(value) ? value.join('\n') : value ?? '';
     }
@@ -285,6 +358,11 @@
     const ring = value => value.split(/\s+/).length >= 3 && value.split(/\s+/).every(point => position.test(point));
     const data = {};
     for (const [key, input] of inputs) {
+      if (key === 'sp') {
+        data.sp = [...new Set(sportSelects.map(select => select.value).filter(Boolean))];
+        if (!data.sp.length) throw Error('Choose at least one sport.');
+        continue;
+      }
       if (!input.validity.valid) throw Error('Check the field “' + catalog.labels[key] + '”.');
       const value = input.value.trim();
       data[key] = value;
@@ -337,7 +415,7 @@
       else delete captures[source.n];
       if (!commit({ ...settings, captures })) throw Error('Settings could not be saved in this browser.');
       editor.close();
-      (list.querySelector(`[data-capture="${source.n}"]`) || search).focus();
+      (list.querySelector(`[data-capture="${source.n}"]`) || search).focus({ preventScroll: keepScroll.checked });
       notify('Changes saved.');
     } catch (failure) {
       error.textContent = failure.message;
@@ -433,17 +511,64 @@
   const bulkField = byId('bulk-field');
   const bulkValue = byId('bulk-value');
   const bulkError = byId('bulk-error');
+  const bulkSports = byId('bulk-sports');
+  const bulkSportRows = byId('bulk-sport-rows');
+  const bulkSportMode = byId('bulk-sport-mode');
+  const bulkSportSelects = [];
   const bulkFields = { ...catalog.fields, hex: catalog.labels.hex, name: 'Name' };
   for (const [key, label] of Object.entries(bulkFields)) bulkField.add(new Option(label, key));
 
+  function addBulkSport(value = '') {
+    const row = document.createElement('div');
+    row.className = 'sport-row';
+    const select = document.createElement('select');
+    select.add(new Option('Choose sport', ''));
+    for (const [sport] of catalog.options(records.map(record => record.data), 'sp')
+      .sort(([a], [b]) => courtsCopy.label(a).localeCompare(courtsCopy.label(b), 'en'))) {
+      select.add(new Option(courtsCopy.label(sport), sport));
+    }
+    select.value = value;
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'Remove';
+    const updateRows = () => bulkSportSelects.forEach((item, index) => {
+      item.setAttribute('aria-label', 'Bulk sport ' + (index + 1));
+      item.required = index === 0;
+      item.nextElementSibling.disabled = bulkSportSelects.length === 1;
+    });
+    remove.onclick = () => {
+      if (bulkSportSelects.length <= 1) return;
+      bulkSportSelects.splice(bulkSportSelects.indexOf(select), 1);
+      row.remove();
+      updateRows();
+    };
+    row.append(select, remove);
+    bulkSportSelects.push(select);
+    bulkSportRows.append(row);
+    updateRows();
+    return select;
+  }
+  byId('bulk-add-sport').onclick = () => addBulkSport().focus();
+
   function updateBulkValues() {
     const key = bulkField.value;
+    const isSport = key === 'sp';
+    bulkSports.hidden = !isSport;
+    bulkSports.disabled = !isSport;
+    byId('bulk-value-field').hidden = isSport;
+    bulkValue.required = !isSport;
+    if (isSport) {
+      bulkSportRows.replaceChildren();
+      bulkSportSelects.length = 0;
+      bulkSportMode.value = 'add';
+      addBulkSport();
+    }
     const values = key === 'name'
       ? records.map(record => catalog.attributes(record.data, settings).name).filter(Boolean)
       : records.flatMap(record => key === 'sp' ? record.data.sp : [String(record.data[key])]);
     byId('bulk-values').replaceChildren(...[...new Set(values)].sort().map(value => new Option(value)));
     byId('bulk-help').textContent = key === 'sp'
-      ? 'The selected sport will replace the list of sports on each record.'
+      ? 'Choose one or more sports. Add keeps each record’s existing sports, or choose Replace to overwrite them.'
       : 'This value will be applied to all selected records.';
     bulkValue.value = '';
     bulkError.hidden = true;
@@ -460,18 +585,23 @@
     event.preventDefault();
     const key = bulkField.value;
     const value = bulkValue.value.trim();
-    if (!value || (key === 'hex' && !/^#[a-f\d]{6}$/i.test(value))) {
+    const sports = [...new Set(bulkSportSelects.map(select => select.value).filter(Boolean))];
+    if ((key === 'sp' ? !sports.length : !value) || (key === 'hex' && !/^#[a-f\d]{6}$/i.test(value))) {
       bulkError.textContent = 'Enter a valid value.';
       bulkError.hidden = false;
       return;
     }
     const captures = { ...settings.captures };
+    const existingSports = key === 'sp' ? new Map(records.map(record => [record.data.n, record.data.sp])) : null;
     for (const id of selected) {
       const current = captures[id] ?? {};
       if (key === 'name') {
         captures[id] = { ...current, attributes: { ...current.attributes, name: value } };
       } else {
-        const updated = key === 'sp' ? [value] : key === 'year' && /^\d{4}$/.test(value) ? Number(value) : value;
+        const existing = existingSports?.get(id) || [];
+        const updated = key === 'sp'
+          ? bulkSportMode.value === 'add' ? [...new Set([...existing, ...sports])] : sports
+          : key === 'year' && /^\d{4}$/.test(value) ? Number(value) : value;
         captures[id] = { ...current, fields: { ...current.fields, [key]: updated } };
       }
     }
@@ -486,8 +616,24 @@
     render();
     notify(numberFormat.format(count) + (count === 1 ? ' record updated.' : ' records updated.'));
   };
-  byId('prev').onclick = () => { page--; render(); };
-  byId('next').onclick = () => { page++; render(); };
+  function changePage(direction) {
+    const button = byId(direction < 0 ? 'prev' : 'next');
+    if (button.disabled) return false;
+    page += direction;
+    render();
+    const resultBar = button.closest('.result-bar');
+    if (resultBar.getBoundingClientRect().top < 0) resultBar.scrollIntoView({ block: 'start' });
+    return true;
+  }
+  byId('prev').onclick = () => changePage(-1);
+  byId('next').onclick = () => changePage(1);
+  document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      document.querySelector('dialog[open]') ||
+      event.target.closest?.('input, textarea, select, [contenteditable]:not([contenteditable="false"]), [role="textbox"]')) return;
+    const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
+    if (direction && changePage(direction)) event.preventDefault();
+  });
   byId('export').onclick = () => {
     const contents = 'const publishedSettings = ' + JSON.stringify(settings, null, 2) + ';\n';
     const url = URL.createObjectURL(new Blob([contents], { type: 'text/javascript;charset=utf-8' }));

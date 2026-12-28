@@ -13,11 +13,13 @@ The generated bundle can be served with the rest of `web/` without a Node server
 
 ## Map image levels
 
-Below zoom 14.25, the map requests only the overview tiles near the viewport.
-It uses the individual WebP thumbnails from zoom 14.25 and loads HD images for
-visible courts from zoom 17. Thumbnails can display while HD images load. The
-loader allows eight concurrent requests and drops requests as they leave the
-relevant viewport.
+The unfiltered map keeps two full Madrid overview levels in memory and loads
+sharper tiles around the viewport. The basemap renders beyond the visible
+edges so it can request tiles ahead of a pan. The photo layer uses individual
+WebP thumbnails from zoom 14.25 and loads HD images for visible courts from
+zoom 17. The filtered map draws
+individual thumbnails at every zoom. The loader allows eight concurrent
+requests and drops viewport-specific requests as they leave the buffered view.
 
 All tiers use the same crop footprints. The smallest overview tiles enlarge
 subpixel crops around their centers so the photos are still visible. Records

@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import ThiingsGrid from './ThiingsGrid'
-import { PageNav, PageFooter, TextSelect, PhotoDetails, useLanguage } from './shared'
+import { PageNav, PageFooter, FooterDropdown, filterOptions, PhotoDetails, useLanguage } from './shared'
 import MapPage from './map-page'
 
 function colorPosition(hex) {
@@ -54,10 +54,7 @@ function Gallery() {
   const gridRef = useRef(null)
   const [random] = useState(() => shuffle(window.pistasGalleryPhotos))
   const gesture = useRef(null)
-  const sports = useMemo(() => [...new Set(random.flatMap(photo => photo.sp))]
-    .sort((a, b) => window.courtsCopy.label(a).localeCompare(window.courtsCopy.label(b), lang)), [random,lang])
-  const colors = useMemo(() => [...new Set(random.map(photo => photo.color))]
-    .sort((a, b) => window.courtsCopy.label(a).localeCompare(window.courtsCopy.label(b), lang)), [random,lang])
+  const options = useMemo(filterOptions, [lang])
   const filtered = useMemo(() => random.filter(photo =>
     (!sport || (primaryOnly ? window.atlasData.primary(photo) === sport : photo.sp.includes(sport))) &&
     (!color || photo.color === color) &&
@@ -95,6 +92,8 @@ function Gallery() {
   }, [])
 
   const filters = new URLSearchParams(Object.entries({sport,color,district,neighborhood,primary:primaryOnly ? '1' : ''}).filter(([,v])=>v)).toString()
+  const mapQuery = new URLSearchParams(filters)
+  if (selected) mapQuery.set('court', selected.n)
   return <>
     <PageNav active="grid" filters={filters} />
     <main ref={gridRef} tabIndex={0} aria-label={t('gallery')}
@@ -138,12 +137,14 @@ function Gallery() {
         onClick={() => setOrder(current => current === 'color' ? 'random' : 'color')}>
         {t('sortColor')}
       </button>
-      <TextSelect label="sport"  value={sport} onChange={setSport} options={[['',t('allSports')], ...sports.map(v => [v,window.courtsCopy.label(v)])]} />
-      <TextSelect label="colour" value={color} onChange={setColor} options={[['',t('allColours')], ...colors.map(v => [v,window.courtsCopy.label(v)])]} />
+      <FooterDropdown label="sport" value={sport} onChange={setSport}
+        options={[['',t('allSports')], ...options.sports]} />
+      <FooterDropdown label="colour" value={color} onChange={setColor}
+        options={[['',t('allColours')], ...options.colors]} />
       {(sport || color || district || neighborhood) && <button className="gallery-control" type="button"
         onClick={() => { setSport(''); setColor(''); setDistrict(''); setNeighborhood('') }}>{t('clear')}</button>}
     </PageFooter>
-    <PhotoDetails selected={selected} onClose={() => setSelected(null)} />
+    <PhotoDetails selected={selected} onClose={() => setSelected(null)} mapHref={'mapa-fotos.html?' + mapQuery} />
   </>
 }
 

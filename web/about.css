@@ -1,0 +1,102 @@
+@font-face {
+  font-family: "Apple Garamond";
+  src: local("Apple Garamond"), url("fonts/AppleGaramond.ttf") format("truetype");
+  font-display: swap;
+}
+.about-dialog {
+  --about-padding: 56px;
+  width: min(700px, calc(100vw - 32px));
+  max-height: 90vh;
+  max-height: 90dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scroll-padding-top: calc(var(--about-padding) + 60px);
+  box-sizing: border-box;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+  color: #111;
+  font: 16px/1.7 var(--font-body, "Helvetica Neue", Helvetica, Arial, sans-serif);
+  text-align: left;
+}
+.about-dialog::backdrop { background: var(--about-backdrop, #0006) }
+.about-dialog .about-header {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 16px;
+  padding: var(--about-padding) var(--about-padding) 8px;
+  border: 0;
+  background: #fff;
+  font-size: 13px;
+}
+.about-header [data-close] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #555;
+  cursor: pointer;
+  font: inherit;
+  white-space: nowrap;
+}
+.about-header [data-close]:hover { color: #111; text-decoration: underline }
+.about-content { padding: 24px var(--about-padding) var(--about-padding) }
+.about-dialog h1, .about-dialog h2 {
+  margin: 0 0 24px;
+  font-family: var(--font-display, "Apple Garamond", Georgia, serif);
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1;
+}
+.about-dialog h1 { font-size: 80px }
+.about-dialog h2 { font-size: 32px }
+.about-dialog p { margin: 0; font-size: inherit; line-height: inherit }
+.about-dialog p + p { margin-top: 24px }
+.about-content section {
+  margin-top: 48px;
+  padding-top: 48px;
+  border-top: 1px solid #e5e5e5;
+}
+.about-dialog .about-perspectives {
+  display: grid;
+  gap: 12px;
+  margin: -8px 0;
+}
+.about-perspectives a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 44px;
+  padding: 8px 0;
+  text-decoration: none;
+}
+.about-perspectives strong {
+  display: block;
+  font-weight: 500;
+}
+.about-perspectives a:hover strong { text-decoration: underline }
+.about-arrow { flex: 0 0 auto }
+.about-text-link { display: inline-block; margin-top: 24px }
+.about-dialog a { color: inherit; text-underline-offset: 3px }
+.about-dialog :is(a, button):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+.about-legal { color: #555; font-size: 12px }
+.about-legal p + p { margin-top: 8px }
+
+@media (max-width: 600px) {
+  .about-dialog { --about-padding: 28px }
+  .about-dialog h1 { font-size: 72px }
+  .about-dialog h2 { font-size: 30px }
+}

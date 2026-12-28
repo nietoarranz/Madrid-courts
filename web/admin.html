@@ -1,6 +1,13 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Madrid Courts</title>
@@ -41,6 +48,7 @@
       </div>
       <div class="publish">
         <button id="export" class="primary" type="button">Download settings ↓</button>
+        <label class="check"><input id="keep-scroll" type="checkbox" checked> Keep scroll position after saving</label>
         <p>Changes are saved in this browser. To publish them, replace <code>ajustes-publicados.js</code> on the site.</p>
       </div>
     </div>
@@ -53,6 +61,7 @@
       <section class="library" aria-label="Records">
         <nav class="tabs" aria-label="Record visibility">
           <button type="button" data-view="all" aria-pressed="true">All <span></span></button>
+          <button type="button" data-view="multisport" aria-pressed="false">Multisport <span></span></button>
           <button type="button" data-view="hidden" aria-pressed="false">Hidden <span></span></button>
           <button type="button" data-view="flagged" aria-pressed="false">To review <span></span></button>
         </nav>
@@ -65,6 +74,7 @@
         <div class="result-bar">
           <output id="count" aria-live="polite"></output>
           <div class="pagination">
+            <span class="keyboard-hint">Use ← / → to change pages</span>
             <button type="button" id="prev" aria-label="Previous page">←</button>
             <span id="page"></span>
             <button type="button" id="next" aria-label="Next page">→</button>
@@ -102,9 +112,20 @@
       <p id="bulk-description"></p>
       <div class="edit-fields bulk-fields">
         <label>Attribute <select id="bulk-field" required></select></label>
-        <label>New value <input id="bulk-value" list="bulk-values" required></label>
+        <label id="bulk-value-field">New value <input id="bulk-value" list="bulk-values" required></label>
         <datalist id="bulk-values"></datalist>
       </div>
+      <fieldset id="bulk-sports" class="sport-field" hidden>
+        <legend>Sports</legend>
+        <label>Apply to each record
+          <select id="bulk-sport-mode">
+            <option value="add">Add to existing sports</option>
+            <option value="replace">Replace existing sports</option>
+          </select>
+        </label>
+        <div id="bulk-sport-rows" class="sport-rows"></div>
+        <button id="bulk-add-sport" type="button">Add sport</button>
+      </fieldset>
       <p id="bulk-help"></p>
       <p id="bulk-error" role="alert" hidden></p>
       <div class="editor-actions">

@@ -77,6 +77,7 @@ input[type=checkbox] { accent-color: #244e3c; width: 16px; height: 16px; flex: n
 .result-bar { font-size: .82rem; color: var(--muted); border-bottom: 1px solid var(--line); padding-bottom: 10px; }
 .pagination { display: flex; align-items: center; gap: 8px; white-space: nowrap; }
 .pagination button { padding: 3px 9px; }
+.keyboard-hint { font-size: .75rem; }
 .captures { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); gap: 16px; margin: 16px 0 0; padding: 0; list-style: none; }
 .capture {
   cursor: pointer;
@@ -112,6 +113,11 @@ dialog::backdrop { background: #091910b8; }
 .editor-body img { width: 100%; max-height: 290px; object-fit: contain; background: var(--paper); border-radius: 7px; }
 .edit-fields { grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); }
 .edit-fields .wide { grid-column: 1 / -1; }
+.sport-field { font-size: .82rem; display: grid; gap: 5px; }
+.sport-rows { display: grid; gap: 5px; }
+.sport-row { display: flex; gap: 6px; }
+.sport-row select { flex: 1; }
+.sport-field > button { justify-self: start; }
 details, .visibility { border-top: 1px solid var(--line); margin-top: 14px; padding-top: 12px; }
 summary { cursor: pointer; font-size: .87rem; }
 details[open] .edit-fields { margin-top: 10px; }
@@ -120,6 +126,7 @@ details[open] .edit-fields { margin-top: 10px; }
 .editor-actions { flex-wrap: wrap; }
 #editor-error { color: #912d1a; font-size: .85rem; margin: 10px 0 0; }
 @media (max-width: 700px) {
+  .keyboard-hint { display: none; }
   .workspace { grid-template-columns: 1fr; gap: 12px; }
   #categories { display: grid; grid-template-columns: repeat(auto-fit, minmax(125px, 1fr)); gap: 0 12px; }
   .page-heading { align-items: start; flex-direction: column; margin-top: 24px; }
@@ -180,5 +187,8 @@ details[open] .edit-fields { margin-top: 10px; }
 #bulk-editor { width: min(460px, 94vw); }
 #bulk-description, #bulk-help { margin-top: 8px; font-size: .85rem; color: var(--muted); }
 .bulk-fields { margin-top: 16px; }
+#bulk-sports[hidden], #bulk-value-field[hidden] { display: none; }
+#bulk-sports { margin-top: 12px; }
+#bulk-sports label { display: grid; gap: 5px; }
 #bulk-editor .editor-actions { margin-top: 18px; }
 #bulk-error { color: #912d1a; margin-top: 8px; }

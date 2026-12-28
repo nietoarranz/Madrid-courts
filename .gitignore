@@ -13,8 +13,3 @@ dist/
 /export.geojson
 /web/original/
 /web/fotos/
-
-# Local launch film and intro experiments
-/web/intro/
-/web/intro.css
-/web/intro.js

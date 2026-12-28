@@ -54,6 +54,24 @@ const atlasData = (() => {
     }
     return rows
   }
+  // Mapbox uses a 512-pixel Mercator world at zoom zero.
+  function mapCamera(points, width, height, padding = 48, maxZoom = 16) {
+    const valid = points.filter(p => Array.isArray(p) && Number.isFinite(p[0]) && Number.isFinite(p[1]))
+    if (!valid.length) return ''
+    const project = ([lon,lat]) => {
+      const sin = Math.sin(Math.max(-85.051129,Math.min(85.051129,lat))*Math.PI/180)
+      return [(lon+180)/360, .5-Math.log((1+sin)/(1-sin))/(4*Math.PI)]
+    }
+    const projected = valid.map(project)
+    const xs=projected.map(p=>p[0]), ys=projected.map(p=>p[1])
+    const left=Math.min(...xs), right=Math.max(...xs), top=Math.min(...ys), bottom=Math.max(...ys)
+    const x=(left+right)/2, y=(top+bottom)/2
+    const scale=Math.min(Math.max(1,width-2*padding)/(right-left || 1e-12),
+      Math.max(1,height-2*padding)/(bottom-top || 1e-12))
+    const zoom=Math.max(0,Math.min(maxZoom,Math.log2(scale/512)))
+    const lat=Math.atan(Math.sinh(Math.PI*(1-2*y)))*180/Math.PI, lon=x*360-180
+    return '#'+zoom.toFixed(2)+'/'+lat.toFixed(6)+'/'+lon.toFixed(6)
+  }
   function group(rows, key) {
     const groups = new Map()
     for (const r of rows) {
@@ -133,7 +151,7 @@ const atlasData = (() => {
     return filtered
   }
   return { unknown, sol, number, percent, coord, distance, primary, records, polygons, contains, locate, group, hexRGB,
-    representative, hue, colors, combinations, geo, metadata, archive, filterPhotos }
+    representative, hue, colors, combinations, mapCamera, geo, metadata, archive, filterPhotos }
 })()
 if (typeof window !== 'undefined') window.atlasData = atlasData
 if (typeof module !== 'undefined') module.exports = atlasData

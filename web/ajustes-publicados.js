@@ -85,6 +85,19 @@ const publishedSettings = {
         "color": "Verde"
       }
     },
+    "144": {
+      "hidden": true
+    },
+    "147": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "153": {
       "hidden": true
     },
@@ -111,6 +124,16 @@ const publishedSettings = {
     },
     "222": {
       "hidden": true
+    },
+    "224": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "228": {
       "fields": {
@@ -156,6 +179,13 @@ const publishedSettings = {
     },
     "345": {
       "hidden": true
+    },
+    "364": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      }
     },
     "378": {
       "hidden": true
@@ -223,6 +253,17 @@ const publishedSettings = {
         "color": "Rojo"
       }
     },
+    "409": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "420": {
       "fields": {
         "sp": [
@@ -235,6 +276,16 @@ const publishedSettings = {
     "424": {
       "hidden": true
     },
+    "433": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "438": {
       "fields": {
         "tipo": "Pista",
@@ -246,6 +297,16 @@ const publishedSettings = {
         "tipo": "Pista",
         "color": "Rojo"
       }
+    },
+    "440": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "441": {
       "fields": {
@@ -288,6 +349,16 @@ const publishedSettings = {
         "tipo": "Pista",
         "color": "Verde"
       }
+    },
+    "458": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "459": {
       "fields": {
@@ -382,6 +453,16 @@ const publishedSettings = {
         "color": "Verde"
       }
     },
+    "479": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "480": {
       "fields": {
         "sp": [
@@ -427,6 +508,23 @@ const publishedSettings = {
     "499": {
       "hidden": true
     },
+    "500": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      }
+    },
+    "501": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      }
+    },
+    "507": {
+      "hidden": true
+    },
     "508": {
       "fields": {
         "sp": [
@@ -444,6 +542,17 @@ const publishedSettings = {
         "tipo": "Pista",
         "color": "Verde"
       }
+    },
+    "510": {
+      "fields": {
+        "sp": [
+          "Tenis",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "511": {
       "fields": {
@@ -811,6 +920,9 @@ const publishedSettings = {
         "color": "Verde"
       }
     },
+    "617": {
+      "hidden": true
+    },
     "618": {
       "hidden": true
     },
@@ -1069,6 +1181,16 @@ const publishedSettings = {
         "color": "Verde"
       }
     },
+    "676": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "677": {
       "fields": {
         "tipo": "Pista",
@@ -1160,6 +1282,13 @@ const publishedSettings = {
         ],
         "tipo": "Pista",
         "color": "Verde"
+      }
+    },
+    "694": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
       }
     },
     "695": {
@@ -1303,6 +1432,9 @@ const publishedSettings = {
     "725": {
       "hidden": true
     },
+    "727": {
+      "hidden": true
+    },
     "729": {
       "fields": {
         "sp": [
@@ -1364,6 +1496,20 @@ const publishedSettings = {
         ],
         "tipo": "Pista",
         "color": "Verde"
+      }
+    },
+    "741": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      }
+    },
+    "742": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
       }
     },
     "745": {
@@ -1537,7 +1683,22 @@ const publishedSettings = {
         "color": "Verde"
       }
     },
+    "792": {
+      "hidden": true
+    },
     "794": {
+      "hidden": true
+    },
+    "795": {
+      "hidden": true
+    },
+    "796": {
+      "hidden": true
+    },
+    "797": {
+      "hidden": true
+    },
+    "798": {
       "hidden": true
     },
     "801": {
@@ -1577,6 +1738,27 @@ const publishedSettings = {
         ],
         "tipo": "Pista",
         "color": "Verde"
+      }
+    },
+    "809": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      }
+    },
+    "810": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      }
+    },
+    "811": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
       }
     },
     "815": {
@@ -1870,6 +2052,16 @@ const publishedSettings = {
         "color": "Verde"
       }
     },
+    "891": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": true,
+      "reason": ""
+    },
     "894": {
       "hidden": true
     },
@@ -1888,6 +2080,40 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "902": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "903": {
+      "hidden": true
+    },
+    "905": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "906": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "907": {
       "fields": {},
       "attributes": {},
@@ -1899,6 +2125,48 @@ const publishedSettings = {
     },
     "913": {
       "hidden": true
+    },
+    "919": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "920": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "921": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "922": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "928": {
       "fields": {
@@ -1917,8 +2185,49 @@ const publishedSettings = {
     "930": {
       "hidden": true
     },
+    "932": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "935": {
       "hidden": true
+    },
+    "936": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "946": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "950": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "951": {
       "fields": {
@@ -1931,6 +2240,16 @@ const publishedSettings = {
       "fields": {
         "sp": [
           "Rugby"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "967": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       },
       "attributes": {},
@@ -1951,6 +2270,100 @@ const publishedSettings = {
     },
     "981": {
       "hidden": true
+    },
+    "982": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "984": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "986": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "987": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "991": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "992": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "995": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "997": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "998": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "999": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "1000": {
       "hidden": true
@@ -1991,8 +2404,67 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "1051": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1052": {
+      "hidden": true
+    },
+    "1058": {
+      "fields": {
+        "sp": [
+          "Hockey"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1060": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1061": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1062": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "1068": {
       "hidden": true
+    },
+    "1071": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1076": {
       "fields": {
@@ -2013,12 +2485,75 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "1087": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1088": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1092": {
       "fields": {
         "sp": [
           "Fútbol"
         ]
       }
+    },
+    "1095": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1096": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1102": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1103": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1105": {
       "fields": {
@@ -2030,11 +2565,119 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "1109": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1110": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
+    "1111": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
     "1113": {
       "hidden": true
     },
     "1115": {
       "hidden": true
+    },
+    "1127": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1129": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1130": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1136": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1139": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1140": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1141": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1150": {
+      "hidden": true
+    },
+    "1155": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1156": {
       "fields": {
@@ -2047,6 +2690,26 @@ const publishedSettings = {
       "fields": {},
       "attributes": {},
       "hidden": true,
+      "reason": ""
+    },
+    "1158": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1159": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
       "reason": ""
     },
     "1160": {
@@ -2069,21 +2732,168 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "1167": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1170": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1171": {
       "hidden": true
+    },
+    "1174": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1175": {
       "hidden": true
     },
+    "1176": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1177": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1179": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1190": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "1191": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "1192": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1193": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1194": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1195": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1204": {
+      "fields": {},
+      "attributes": {},
+      "hidden": true,
+      "reason": ""
+    },
+    "1210": {
+      "hidden": true
+    },
+    "1212": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
     },
-    "1210": {
+    "1213": {
       "hidden": true
+    },
+    "1215": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1217": {
+      "hidden": true
+    },
+    "1222": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1224": {
       "fields": {},
@@ -2091,8 +2901,38 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "1225": {
+      "hidden": true
+    },
+    "1226": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1227": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "1228": {
       "hidden": true
+    },
+    "1229": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1230": {
       "hidden": true
@@ -2110,8 +2950,39 @@ const publishedSettings = {
     "1236": {
       "hidden": true
     },
+    "1237": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1238": {
+      "hidden": true
+    },
+    "1242": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1245": {
       "hidden": true
+    },
+    "1247": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "1248": {
       "hidden": true
@@ -2123,7 +2994,91 @@ const publishedSettings = {
         ]
       }
     },
+    "1258": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "1261": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1262": {
+      "fields": {
+        "sp": [
+          "Hockey"
+        ]
+      }
+    },
+    "1263": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1269": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1270": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1271": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1273": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1278": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1286": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1287": {
       "fields": {
         "sp": [
           "Fútbol sala"
@@ -2157,10 +3112,22 @@ const publishedSettings = {
         ]
       }
     },
+    "1296": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1297": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Voleibol",
+          "Balonmano"
         ]
       },
       "attributes": {},
@@ -2200,6 +3167,16 @@ const publishedSettings = {
     "1308": {
       "hidden": true
     },
+    "1310": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1311": {
       "fields": {
         "sp": [
@@ -2210,9 +3187,13 @@ const publishedSettings = {
     "1313": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1314": {
       "fields": {
@@ -2231,17 +3212,145 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "1319": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1322": {
+      "hidden": true
+    },
     "1327": {
       "hidden": true
+    },
+    "1331": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "1332": {
       "hidden": true
     },
+    "1334": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1336": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1337": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1338": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1341": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1342": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1343": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1344": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1345": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1350": {
       "hidden": true
     },
+    "1352": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1353": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1354": {
       "hidden": true
+    },
+    "1356": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1358": {
       "fields": {
@@ -2253,17 +3362,94 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "1362": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1363": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1364": {
       "hidden": true
+    },
+    "1366": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1369": {
       "hidden": true
     },
+    "1370": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1373": {
       "hidden": true
     },
+    "1376": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1377": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1378": {
       "hidden": true
+    },
+    "1380": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1381": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1382": {
       "fields": {
@@ -2272,12 +3458,27 @@ const publishedSettings = {
         ]
       }
     },
+    "1383": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1384": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1385": {
       "fields": {
@@ -2286,14 +3487,108 @@ const publishedSettings = {
         ]
       }
     },
+    "1388": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "1391": {
       "hidden": true
+    },
+    "1392": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1403": {
       "hidden": true
     },
+    "1404": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1405": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1406": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1408": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "1409": {
       "hidden": true
+    },
+    "1410": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1413": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1421": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1422": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "1426": {
       "fields": {
@@ -2302,20 +3597,122 @@ const publishedSettings = {
         ]
       }
     },
+    "1427": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1429": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1430": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1432": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1437": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1438": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1442": {
       "hidden": true
     },
+    "1443": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1445": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1448": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
     },
-    "1457": {
+    "1449": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1450": {
+      "fields": {
+        "sp": [
+          "Vóley playa"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1452": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1463": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Tenis"
         ]
       },
       "attributes": {},
@@ -2343,14 +3740,81 @@ const publishedSettings = {
         ]
       }
     },
+    "1476": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1477": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1478": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1479": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1481": {
       "hidden": true
+    },
+    "1483": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1484": {
       "hidden": true
     },
+    "1490": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1499": {
       "hidden": true
+    },
+    "1500": {
+      "fields": {
+        "sp": [
+          "Hockey"
+        ]
+      }
     },
     "1504": {
       "hidden": true
@@ -2364,7 +3828,7 @@ const publishedSettings = {
     "1510": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Multideporte"
         ]
       }
     },
@@ -2378,12 +3842,19 @@ const publishedSettings = {
     "1512": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Multideporte"
         ]
       }
     },
     "1513": {
       "hidden": true
+    },
+    "1514": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "1515": {
       "hidden": true
@@ -2400,14 +3871,75 @@ const publishedSettings = {
     "1523": {
       "hidden": true
     },
+    "1525": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1528": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1530": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1531": {
       "hidden": true
+    },
+    "1532": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1539": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1540": {
       "hidden": true
     },
     "1541": {
       "hidden": true
+    },
+    "1542": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1544": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "1545": {
       "fields": {
@@ -2423,8 +3955,80 @@ const publishedSettings = {
         ]
       }
     },
+    "1547": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1552": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1554": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1555": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1558": {
       "hidden": true
+    },
+    "1560": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1562": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1563": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1566": {
       "fields": {
@@ -2436,8 +4040,170 @@ const publishedSettings = {
     "1567": {
       "hidden": true
     },
+    "1568": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1569": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1574": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1575": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1577": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1596": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1597": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1598": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1599": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1600": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1601": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1602": {
       "hidden": true
+    },
+    "1610": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1611": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1612": {
+      "hidden": true
+    },
+    "1613": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1614": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1615": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1616": {
       "hidden": true
@@ -2449,10 +4215,117 @@ const publishedSettings = {
         ]
       }
     },
+    "1619": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1620": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1621": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1622": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1628": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1629": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1632": {
+      "hidden": true
+    },
+    "1638": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1639": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1643": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1644": {
       "fields": {
         "sp": [
           "Fútbol sala"
+        ]
+      }
+    },
+    "1647": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
     },
@@ -2466,8 +4339,29 @@ const publishedSettings = {
         ]
       }
     },
+    "1658": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1659": {
       "hidden": true
+    },
+    "1660": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1662": {
       "hidden": true
@@ -2477,6 +4371,83 @@ const publishedSettings = {
     },
     "1665": {
       "hidden": true
+    },
+    "1667": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1671": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1673": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1679": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1682": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1686": {
+      "hidden": true
+    },
+    "1689": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1691": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1698": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": true,
+      "reason": ""
     },
     "1700": {
       "fields": {
@@ -2492,14 +4463,32 @@ const publishedSettings = {
         ]
       }
     },
-    "1712": {
+    "1709": {
+      "hidden": true
+    },
+    "1710": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
     },
+    "1712": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "1713": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1714": {
       "fields": {
         "sp": [
           "Fútbol sala"
@@ -2512,9 +4501,13 @@ const publishedSettings = {
     "1719": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1720": {
       "fields": {
@@ -2526,12 +4519,75 @@ const publishedSettings = {
     "1723": {
       "fields": {
         "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1724": {
+      "hidden": true
+    },
+    "1725": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1731": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1734": {
+      "fields": {
+        "sp": [
           "Fútbol sala"
         ]
       }
     },
-    "1724": {
+    "1735": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1736": {
       "hidden": true
+    },
+    "1739": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1743": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1752": {
       "fields": {
@@ -2540,10 +4596,45 @@ const publishedSettings = {
         ]
       }
     },
+    "1761": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1766": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1768": {
       "fields": {
         "sp": [
           "Pádel"
+        ]
+      }
+    },
+    "1769": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1776": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
         ]
       }
     },
@@ -2553,6 +4644,36 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "1782": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1783": {
+      "hidden": true
+    },
+    "1788": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1789": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "1790": {
       "hidden": true
     },
@@ -2561,6 +4682,159 @@ const publishedSettings = {
     },
     "1796": {
       "hidden": true
+    },
+    "1797": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1804": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1811": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1813": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1814": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1816": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1817": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1819": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1820": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1821": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1822": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1823": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1831": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1833": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1836": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1840": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1841": {
       "fields": {
@@ -2572,12 +4846,64 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
-    "1848": {
+    "1843": {
       "fields": {
         "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1844": {
+      "fields": {
+        "sp": [
+          "Balonmano",
           "Fútbol sala"
         ]
       }
+    },
+    "1845": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1846": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
+    "1847": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1848": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1855": {
       "fields": {
@@ -2592,9 +4918,13 @@ const publishedSettings = {
     "1857": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1858": {
       "hidden": true
@@ -2605,6 +4935,16 @@ const publishedSettings = {
           "Fútbol sala"
         ]
       }
+    },
+    "1864": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1866": {
       "hidden": true
@@ -2623,11 +4963,57 @@ const publishedSettings = {
         ]
       }
     },
+    "1872": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1873": {
       "hidden": true
     },
     "1875": {
       "hidden": true
+    },
+    "1879": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": true,
+      "reason": ""
+    },
+    "1881": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1884": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1885": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "1886": {
       "hidden": true
@@ -2638,7 +5024,59 @@ const publishedSettings = {
     "1895": {
       "fields": {
         "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1899": {
+      "fields": {
+        "sp": [
           "Fútbol sala"
+        ]
+      }
+    },
+    "1901": {
+      "hidden": true
+    },
+    "1902": {
+      "hidden": true
+    },
+    "1906": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1907": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1908": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1911": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
     },
@@ -2647,6 +5085,36 @@ const publishedSettings = {
     },
     "1913": {
       "hidden": true
+    },
+    "1914": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1915": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1916": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1917": {
       "hidden": true
@@ -2673,8 +5141,65 @@ const publishedSettings = {
     "1922": {
       "hidden": true
     },
+    "1923": {
+      "hidden": true
+    },
     "1924": {
       "hidden": true
+    },
+    "1925": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1927": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1928": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1930": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1933": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1934": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "1936": {
       "fields": {
@@ -2696,8 +5221,54 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "1939": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1940": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1941": {
+      "hidden": true
+    },
+    "1942": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "1946": {
       "hidden": true
+    },
+    "1948": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1950": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "1955": {
       "hidden": true
@@ -2705,9 +5276,34 @@ const publishedSettings = {
     "1956": {
       "fields": {
         "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1957": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "1962": {
+      "fields": {
+        "sp": [
           "Fútbol sala"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "1967": {
       "fields": {
@@ -2729,17 +5325,82 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "1977": {
+      "hidden": true
+    },
+    "1979": {
+      "hidden": true
+    },
+    "1980": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
+    "1981": {
+      "hidden": true
+    },
+    "1982": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
+    "1983": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "1985": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "1991": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "1999": {
       "fields": {
         "sp": [
-          "Hockey"
+          "Fútbol sala"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2000": {
       "fields": {
         "sp": [
           "Frontón"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2001": {
+      "hidden": true
+    },
+    "2002": {
+      "hidden": true
+    },
+    "2007": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       },
       "attributes": {},
@@ -2755,6 +5416,16 @@ const publishedSettings = {
       "attributes": {},
       "hidden": false,
       "reason": ""
+    },
+    "2014": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2017": {
+      "hidden": true
     },
     "2019": {
       "hidden": true
@@ -2813,6 +5484,13 @@ const publishedSettings = {
         ]
       }
     },
+    "2039": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2041": {
       "hidden": true
     },
@@ -2822,13 +5500,128 @@ const publishedSettings = {
     "2044": {
       "hidden": true
     },
+    "2048": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2053": {
       "hidden": true
+    },
+    "2054": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2056": {
       "fields": {
         "sp": [
           "Rugby"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2057": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2059": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2063": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2069": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2070": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2071": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2074": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2075": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2076": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2078": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       },
       "attributes": {},
@@ -2847,8 +5640,36 @@ const publishedSettings = {
     "2083": {
       "hidden": true
     },
+    "2084": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2085": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2086": {
       "hidden": true
+    },
+    "2092": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2093": {
       "hidden": true
@@ -2859,11 +5680,90 @@ const publishedSettings = {
     "2095": {
       "hidden": true
     },
+    "2097": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2098": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2100": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2103": {
       "hidden": true
     },
     "2104": {
       "hidden": true
+    },
+    "2108": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2110": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2111": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2112": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2119": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2120": {
+      "fields": {
+        "sp": [
+          "Fútbol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2122": {
       "hidden": true
@@ -2883,6 +5783,63 @@ const publishedSettings = {
           "Fútbol sala"
         ]
       }
+    },
+    "2135": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2137": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2141": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2142": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2148": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2149": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2150": {
       "fields": {
@@ -2904,6 +5861,22 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "2161": {
+      "hidden": true
+    },
+    "2162": {
+      "hidden": true
+    },
+    "2165": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2167": {
       "hidden": true
     },
@@ -2916,6 +5889,37 @@ const publishedSettings = {
       "attributes": {},
       "hidden": false,
       "reason": ""
+    },
+    "2172": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2175": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2176": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2177": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "2179": {
       "fields": {
@@ -2941,9 +5945,26 @@ const publishedSettings = {
     "2182": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2183": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
         ]
       }
+    },
+    "2184": {
+      "hidden": true
+    },
+    "2185": {
+      "hidden": true
     },
     "2188": {
       "hidden": true
@@ -2989,7 +6010,7 @@ const publishedSettings = {
       "fields": {
         "tipo": "Pista",
         "sp": [
-          "Pickleball"
+          "Baloncesto"
         ],
         "color": "Azul"
       },
@@ -3000,14 +6021,80 @@ const publishedSettings = {
     "2205": {
       "hidden": true
     },
+    "2210": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2211": {
+      "hidden": true
+    },
     "2215": {
       "hidden": true
     },
     "2217": {
       "fields": {
         "sp": [
-          "Voleibol",
           "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2218": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2219": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2234": {
+      "hidden": true
+    },
+    "2237": {
+      "hidden": true
+    },
+    "2238": {
+      "hidden": true
+    },
+    "2240": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2242": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2244": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano",
+          "Voleibol"
         ]
       },
       "attributes": {},
@@ -3024,7 +6111,102 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "2248": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2249": {
+      "hidden": true
+    },
+    "2252": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2253": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2254": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2255": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2261": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2268": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2269": {
+      "fields": {
+        "sp": [
+          "Fútbol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2276": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2304": {
       "hidden": true
     },
     "2306": {
@@ -3033,6 +6215,17 @@ const publishedSettings = {
           "Fútbol sala"
         ]
       }
+    },
+    "2309": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2310": {
       "fields": {
@@ -3072,11 +6265,142 @@ const publishedSettings = {
         ]
       }
     },
+    "2317": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2318": {
+      "hidden": true
+    },
+    "2321": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2322": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2326": {
       "hidden": true
     },
+    "2331": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2332": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2333": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2336": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano",
+          "Voleibol"
+        ]
+      }
+    },
+    "2337": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano",
+          "Voleibol"
+        ]
+      }
+    },
+    "2339": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2343": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2344": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2345": {
       "hidden": true
+    },
+    "2346": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2347": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2351": {
       "hidden": true
@@ -3094,6 +6418,49 @@ const publishedSettings = {
     "2356": {
       "hidden": true
     },
+    "2360": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2361": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2362": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2363": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2364": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2365": {
       "hidden": true
     },
@@ -3105,6 +6472,9 @@ const publishedSettings = {
       }
     },
     "2367": {
+      "hidden": true
+    },
+    "2368": {
       "hidden": true
     },
     "2369": {
@@ -3120,8 +6490,60 @@ const publishedSettings = {
         ]
       }
     },
+    "2374": {
+      "hidden": true
+    },
+    "2375": {
+      "hidden": true
+    },
+    "2377": {
+      "hidden": true
+    },
+    "2378": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2380": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2381": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2382": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2384": {
       "hidden": true
+    },
+    "2386": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2387": {
       "hidden": true
@@ -3132,8 +6554,27 @@ const publishedSettings = {
     "2391": {
       "hidden": true
     },
+    "2392": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2394": {
       "hidden": true
+    },
+    "2396": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "2397": {
       "fields": {
@@ -3142,6 +6583,17 @@ const publishedSettings = {
         ]
       }
     },
+    "2398": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2400": {
       "fields": {
         "sp": [
@@ -3149,10 +6601,28 @@ const publishedSettings = {
         ]
       }
     },
+    "2403": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2404": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2405": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       }
     },
@@ -3160,6 +6630,107 @@ const publishedSettings = {
       "fields": {
         "sp": [
           "Fútbol sala"
+        ]
+      }
+    },
+    "2411": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2413": {
+      "hidden": true
+    },
+    "2419": {
+      "hidden": true
+    },
+    "2420": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2422": {
+      "hidden": true
+    },
+    "2425": {
+      "hidden": true
+    },
+    "2426": {
+      "hidden": true
+    },
+    "2427": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2428": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2429": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2431": {
+      "hidden": true
+    },
+    "2432": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2433": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2434": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2435": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
         ]
       }
     },
@@ -3177,10 +6748,65 @@ const publishedSettings = {
         ]
       }
     },
+    "2441": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2446": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2449": {
+      "hidden": true
+    },
+    "2452": {
+      "hidden": true
+    },
+    "2453": {
+      "hidden": true
+    },
+    "2454": {
+      "hidden": true
+    },
     "2455": {
       "fields": {
         "sp": [
           "Pádel"
+        ]
+      }
+    },
+    "2457": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2458": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2460": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2461": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       }
     },
@@ -3190,10 +6816,31 @@ const publishedSettings = {
     "2466": {
       "hidden": true
     },
+    "2468": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2475": {
+      "hidden": true
+    },
     "2476": {
       "fields": {
         "sp": [
           "Baloncesto"
+        ]
+      }
+    },
+    "2477": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       }
     },
@@ -3204,22 +6851,124 @@ const publishedSettings = {
         ]
       }
     },
-    "2502": {
+    "2491": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2493": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2494": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2495": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2496": {
       "hidden": true
     },
-    "2508": {
+    "2497": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2498": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
     },
-    "2509": {
+    "2499": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2502": {
+      "hidden": true
+    },
+    "2503": {
       "fields": {
         "sp": [
           "Baloncesto"
         ]
       }
+    },
+    "2504": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2505": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2506": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2508": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2509": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2510": {
       "hidden": true
@@ -3231,15 +6980,74 @@ const publishedSettings = {
         ]
       }
     },
-    "2517": {
-      "hidden": true
-    },
-    "2522": {
+    "2516": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
+    },
+    "2517": {
+      "hidden": true
+    },
+    "2520": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2522": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2523": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2525": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2526": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2527": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2529": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "reason": ""
     },
     "2531": {
       "fields": {
@@ -3251,12 +7059,22 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
+    "2534": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
     "2535": {
       "fields": {
         "sp": [
           "Frontón"
         ]
       }
+    },
+    "2537": {
+      "hidden": true
     },
     "2538": {
       "fields": {
@@ -3267,6 +7085,13 @@ const publishedSettings = {
     },
     "2541": {
       "hidden": true
+    },
+    "2550": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "2551": {
       "fields": {},
@@ -3289,17 +7114,120 @@ const publishedSettings = {
     "2556": {
       "fields": {
         "sp": [
-          "Fútbol"
+          "Fútbol sala"
         ]
       },
       "attributes": {},
       "hidden": false,
       "reason": ""
     },
+    "2558": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2559": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2560": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2561": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2562": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2563": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "2565": {
       "fields": {
         "sp": [
-          "Fútbol"
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2567": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2568": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2569": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2572": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2574": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2575": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       },
       "attributes": {},
@@ -3309,9 +7237,13 @@ const publishedSettings = {
     "2576": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2577": {
       "hidden": true
@@ -3357,6 +7289,29 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "2587": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2589": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2590": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
     "2593": {
       "fields": {
         "sp": [
@@ -3377,6 +7332,13 @@ const publishedSettings = {
         ]
       }
     },
+    "2614": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
     "2615": {
       "fields": {
         "sp": [
@@ -3391,6 +7353,16 @@ const publishedSettings = {
         ]
       }
     },
+    "2617": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2618": {
       "fields": {},
       "attributes": {},
@@ -3399,6 +7371,41 @@ const publishedSettings = {
     },
     "2621": {
       "hidden": true
+    },
+    "2624": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2625": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2626": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2628": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": true,
+      "reason": ""
     },
     "2630": {
       "fields": {
@@ -3413,21 +7420,113 @@ const publishedSettings = {
     "2631": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2632": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2636": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2637": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
     },
+    "2641": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2642": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2644": {
+      "hidden": true
+    },
+    "2645": {
+      "hidden": true
+    },
     "2654": {
       "fields": {
         "sp": [
           "Rugby"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2656": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2657": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2665": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2667": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2668": {
+      "fields": {
+        "sp": [
+          "Multideporte"
         ]
       },
       "attributes": {},
@@ -3441,6 +7540,26 @@ const publishedSettings = {
         ]
       }
     },
+    "2670": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2671": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2672": {
       "fields": {
         "sp": [
@@ -3451,9 +7570,12 @@ const publishedSettings = {
     "2673": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Multideporte"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2674": {
       "fields": {
@@ -3465,16 +7587,24 @@ const publishedSettings = {
     "2675": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Fútbol sala"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2676": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2682": {
       "fields": {
@@ -3490,12 +7620,97 @@ const publishedSettings = {
         ]
       }
     },
+    "2685": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2687": {
       "fields": {
         "sp": [
           "Baloncesto"
         ]
       }
+    },
+    "2689": {
+      "hidden": true
+    },
+    "2691": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2692": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2694": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2695": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2696": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2697": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2698": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto",
+          "Balonmano",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2699": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2704": {
       "hidden": true
@@ -3512,13 +7727,73 @@ const publishedSettings = {
     "2708": {
       "hidden": true
     },
+    "2710": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
     "2711": {
       "hidden": true
+    },
+    "2713": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2714": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2715": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2716": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2717": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
     },
     "2718": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2722": {
+      "fields": {
+        "sp": [
+          "Multideporte"
         ]
       }
     },
@@ -3529,11 +7804,61 @@ const publishedSettings = {
         ]
       }
     },
+    "2724": {
+      "hidden": true
+    },
     "2726": {
       "hidden": true
     },
+    "2727": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2728": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2732": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2735": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2737": {
       "hidden": true
+    },
+    "2739": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2740": {
       "fields": {
@@ -3545,10 +7870,16 @@ const publishedSettings = {
     "2752": {
       "hidden": true
     },
+    "2753": {
+      "hidden": true
+    },
     "2754": {
       "hidden": true
     },
     "2755": {
+      "hidden": true
+    },
+    "2756": {
       "hidden": true
     },
     "2757": {
@@ -3556,6 +7887,16 @@ const publishedSettings = {
     },
     "2758": {
       "hidden": true
+    },
+    "2760": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2761": {
       "fields": {},
@@ -3573,9 +7914,13 @@ const publishedSettings = {
     "2763": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2764": {
       "fields": {
@@ -3583,6 +7928,28 @@ const publishedSettings = {
           "Fútbol sala"
         ]
       }
+    },
+    "2773": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2774": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2783": {
       "fields": {
@@ -3594,9 +7961,13 @@ const publishedSettings = {
     "2788": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Baloncesto"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2790": {
       "fields": {
@@ -3608,9 +7979,13 @@ const publishedSettings = {
     "2791": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Baloncesto"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2794": {
       "fields": {
@@ -3619,12 +7994,36 @@ const publishedSettings = {
         ]
       }
     },
-    "2798": {
+    "2795": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
+    },
+    "2796": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2797": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2798": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2799": {
       "fields": {
@@ -3633,8 +8032,35 @@ const publishedSettings = {
         ]
       }
     },
+    "2800": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2801": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
     "2803": {
       "hidden": true
+    },
+    "2804": {
+      "hidden": true
+    },
+    "2805": {
+      "hidden": true
+    },
+    "2807": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "2809": {
       "fields": {
@@ -3643,10 +8069,108 @@ const publishedSettings = {
         ]
       }
     },
+    "2810": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2811": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2812": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2820": {
       "fields": {
         "sp": [
           "Voleibol"
+        ]
+      }
+    },
+    "2822": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2824": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2826": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2827": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2828": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2829": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2830": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2834": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
     },
@@ -3699,6 +8223,72 @@ const publishedSettings = {
         ]
       }
     },
+    "2845": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2849": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2850": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2854": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2855": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2856": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2858": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2859": {
+      "hidden": true
+    },
     "2860": {
       "hidden": true
     },
@@ -3707,6 +8297,27 @@ const publishedSettings = {
     },
     "2864": {
       "hidden": true
+    },
+    "2865": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2866": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2874": {
       "hidden": true
@@ -3720,12 +8331,64 @@ const publishedSettings = {
     "2877": {
       "hidden": true
     },
-    "2890": {
+    "2880": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2881": {
       "fields": {
         "sp": [
           "Baloncesto"
         ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2882": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
       }
+    },
+    "2887": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2888": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2890": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2891": {
       "fields": {
@@ -3748,12 +8411,40 @@ const publishedSettings = {
         ]
       }
     },
+    "2896": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2899": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
     "2906": {
       "fields": {
         "sp": [
           "Baloncesto"
         ]
       }
+    },
+    "2907": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2909": {
+      "hidden": true
     },
     "2912": {
       "fields": {
@@ -3762,12 +8453,31 @@ const publishedSettings = {
         ]
       }
     },
+    "2920": {
+      "hidden": true
+    },
     "2921": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2922": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2923": {
       "fields": {
@@ -3776,7 +8486,28 @@ const publishedSettings = {
         ]
       }
     },
+    "2926": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2935": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2936": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "2937": {
       "fields": {
         "sp": [
           "Fútbol sala"
@@ -3789,8 +8520,77 @@ const publishedSettings = {
     "2939": {
       "hidden": true
     },
+    "2941": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2943": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2945": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2949": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "2951": {
       "hidden": true
+    },
+    "2952": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "2953": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "2955": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "2956": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "2957": {
       "fields": {
@@ -3849,6 +8649,13 @@ const publishedSettings = {
         ]
       }
     },
+    "2975": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "2976": {
       "fields": {},
       "attributes": {},
@@ -3878,9 +8685,13 @@ const publishedSettings = {
     "2988": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Baloncesto"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "2989": {
       "hidden": true
@@ -3914,12 +8725,34 @@ const publishedSettings = {
         ]
       }
     },
+    "2998": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "2999": {
       "fields": {
         "sp": [
           "Voleibol"
         ]
       }
+    },
+    "3000": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3001": {
       "fields": {
@@ -3930,6 +8763,17 @@ const publishedSettings = {
     },
     "3002": {
       "hidden": true
+    },
+    "3003": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3004": {
       "fields": {
@@ -3969,11 +8813,31 @@ const publishedSettings = {
     "3010": {
       "hidden": true
     },
+    "3012": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3014": {
+      "hidden": true
+    },
     "3015": {
       "hidden": true
     },
     "3019": {
       "hidden": true
+    },
+    "3022": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3024": {
       "hidden": true
@@ -4012,11 +8876,60 @@ const publishedSettings = {
     "3034": {
       "hidden": true
     },
+    "3039": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3041": {
+      "hidden": true
+    },
+    "3044": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3046": {
       "hidden": true
     },
     "3050": {
       "hidden": true
+    },
+    "3051": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": true,
+      "reason": ""
+    },
+    "3052": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3053": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "3054": {
       "hidden": true
@@ -4033,12 +8946,35 @@ const publishedSettings = {
     "3059": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Multideporte"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3061": {
       "hidden": true
+    },
+    "3062": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3063": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3064": {
       "fields": {
@@ -4046,6 +8982,17 @@ const publishedSettings = {
           "Fútbol sala"
         ]
       }
+    },
+    "3065": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3069": {
+      "hidden": true
     },
     "3070": {
       "hidden": true
@@ -4065,6 +9012,17 @@ const publishedSettings = {
           "Pádel"
         ]
       }
+    },
+    "3075": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": true,
+      "reason": ""
     },
     "3077": {
       "fields": {
@@ -4104,6 +9062,33 @@ const publishedSettings = {
     "3088": {
       "hidden": true
     },
+    "3089": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3092": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3095": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "3098": {
       "hidden": true
     },
@@ -4116,18 +9101,70 @@ const publishedSettings = {
     "3101": {
       "hidden": true
     },
+    "3102": {
+      "hidden": true
+    },
+    "3103": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
     "3106": {
       "hidden": true
     },
+    "3107": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3108": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3109": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3112": {
       "hidden": true
+    },
+    "3114": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3115": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3116": {
       "fields": {
@@ -4146,6 +9183,21 @@ const publishedSettings = {
         ]
       }
     },
+    "3121": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3122": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "3123": {
       "hidden": true
     },
@@ -4155,6 +9207,25 @@ const publishedSettings = {
     "3128": {
       "hidden": true
     },
+    "3129": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3130": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3132": {
       "fields": {},
       "attributes": {},
@@ -4162,6 +9233,19 @@ const publishedSettings = {
       "reason": ""
     },
     "3133": {
+      "hidden": true
+    },
+    "3134": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3136": {
       "hidden": true
     },
     "3139": {
@@ -4184,6 +9268,27 @@ const publishedSettings = {
     "3144": {
       "hidden": true
     },
+    "3145": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3146": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3149": {
       "fields": {
         "sp": [
@@ -4201,9 +9306,20 @@ const publishedSettings = {
     "3151": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
+    },
+    "3152": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3154": {
       "hidden": true
@@ -4215,7 +9331,27 @@ const publishedSettings = {
         ]
       }
     },
+    "3156": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3158": {
+      "hidden": true
+    },
     "3160": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3161": {
       "fields": {
         "sp": [
           "Fútbol sala"
@@ -4228,6 +9364,47 @@ const publishedSettings = {
           "Tenis"
         ]
       }
+    },
+    "3164": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3165": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3166": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3167": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3169": {
       "fields": {
@@ -4246,28 +9423,36 @@ const publishedSettings = {
     "3171": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
     },
     "3173": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Multideporte"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3174": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Baloncesto",
+          "Balonmano"
         ]
       }
     },
     "3175": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Baloncesto",
+          "Balonmano"
         ]
       }
     },
@@ -4281,10 +9466,33 @@ const publishedSettings = {
     "3177": {
       "hidden": true
     },
+    "3181": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3182": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "3186": {
       "fields": {
         "sp": [
           "Fútbol sala"
+        ]
+      }
+    },
+    "3188": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
     },
@@ -4305,22 +9513,80 @@ const publishedSettings = {
         ]
       }
     },
+    "3201": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3203": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3204": {
       "hidden": true
+    },
+    "3205": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3206": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3207": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3208": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3209": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3211": {
       "hidden": true
@@ -4328,7 +9594,8 @@ const publishedSettings = {
     "3212": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
     },
@@ -4353,26 +9620,217 @@ const publishedSettings = {
         ]
       }
     },
+    "3217": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3218": {
       "fields": {},
       "attributes": {},
       "hidden": true,
       "reason": ""
     },
+    "3220": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3222": {
       "hidden": true
+    },
+    "3224": {
+      "fields": {
+        "sp": [
+          "Fútbol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3225": {
       "hidden": true
     },
+    "3228": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3229": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3231": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3235": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3236": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3239": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3241": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3242": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3243": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3244": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3245": {
       "hidden": true
+    },
+    "3246": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3247": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3248": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3249": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "3250": {
       "hidden": true
     },
     "3251": {
       "hidden": true
+    },
+    "3252": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3253": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3254": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3255": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3256": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "3259": {
       "fields": {
@@ -4411,6 +9869,9 @@ const publishedSettings = {
     "3272": {
       "hidden": true
     },
+    "3273": {
+      "hidden": true
+    },
     "3275": {
       "hidden": true
     },
@@ -4420,7 +9881,33 @@ const publishedSettings = {
     "3279": {
       "hidden": true
     },
+    "3280": {
+      "hidden": true
+    },
     "3282": {
+      "hidden": true
+    },
+    "3283": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3284": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3298": {
+      "hidden": true
+    },
+    "3299": {
       "hidden": true
     },
     "3300": {
@@ -4440,11 +9927,105 @@ const publishedSettings = {
     "3303": {
       "hidden": true
     },
+    "3304": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
+    "3305": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3306": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3307": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3308": {
+      "hidden": true
+    },
+    "3309": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3311": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3314": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3315": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3316": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3317": {
       "hidden": true
     },
     "3318": {
       "hidden": true
+    },
+    "3319": {
+      "hidden": true
+    },
+    "3320": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3322": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "3323": {
       "hidden": true
@@ -4458,18 +10039,69 @@ const publishedSettings = {
     "3326": {
       "hidden": true
     },
-    "3328": {
+    "3327": {
       "fields": {
         "sp": [
-          "Tenis",
-          "Baloncesto"
+          "Baloncesto",
+          "Tenis"
         ]
       },
       "attributes": {},
       "hidden": false,
       "reason": ""
     },
+    "3328": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3329": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "3331": {
+      "hidden": true
+    },
+    "3332": {
+      "hidden": true
+    },
+    "3333": {
+      "hidden": true
+    },
+    "3334": {
+      "hidden": true
+    },
+    "3335": {
+      "hidden": true
+    },
+    "3336": {
+      "hidden": true
+    },
+    "3337": {
+      "hidden": true
+    },
+    "3338": {
+      "hidden": true
+    },
+    "3339": {
+      "hidden": true
+    },
+    "3340": {
+      "hidden": true
+    },
+    "3341": {
+      "hidden": true
+    },
+    "3342": {
       "hidden": true
     },
     "3343": {
@@ -4481,14 +10113,89 @@ const publishedSettings = {
     "3345": {
       "hidden": true
     },
+    "3346": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3347": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "3350": {
       "hidden": true
+    },
+    "3351": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3352": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
     },
     "3357": {
       "hidden": true
     },
+    "3359": {
+      "hidden": true
+    },
+    "3360": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3361": {
       "hidden": true
+    },
+    "3363": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3364": {
+      "hidden": true
+    },
+    "3365": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3366": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3367": {
       "fields": {
@@ -4518,18 +10225,66 @@ const publishedSettings = {
         ]
       }
     },
+    "3373": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3374": {
+      "hidden": true
+    },
+    "3376": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3377": {
       "hidden": true
     },
     "3384": {
       "hidden": true
     },
+    "3391": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3392": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Baloncesto"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3393": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3394": {
       "fields": {
@@ -4548,29 +10303,50 @@ const publishedSettings = {
     "3396": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3397": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3398": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Multideporte"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3401": {
       "hidden": true
     },
     "3402": {
       "hidden": true
+    },
+    "3403": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3404": {
       "hidden": true
@@ -4583,6 +10359,13 @@ const publishedSettings = {
       }
     },
     "3407": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3410": {
       "fields": {
         "sp": [
           "Fútbol sala"
@@ -4605,9 +10388,22 @@ const publishedSettings = {
     "3418": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Multideporte"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3419": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3422": {
       "fields": {
@@ -4622,6 +10418,17 @@ const publishedSettings = {
           "Pádel"
         ]
       }
+    },
+    "3430": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3432": {
       "hidden": true
@@ -4654,6 +10461,71 @@ const publishedSettings = {
     "3440": {
       "hidden": true
     },
+    "3441": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3446": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3451": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3452": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3453": {
+      "hidden": true
+    },
+    "3455": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3459": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3462": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "3464": {
       "fields": {
         "sp": [
@@ -4667,6 +10539,16 @@ const publishedSettings = {
           "Frontón"
         ]
       }
+    },
+    "3467": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3468": {
       "hidden": true
@@ -4689,10 +10571,35 @@ const publishedSettings = {
     "3474": {
       "hidden": true
     },
+    "3475": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3476": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
+    "3478": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3480": {
       "fields": {
         "sp": [
-          "Fútbol"
+          "Fútbol sala"
         ]
       }
     },
@@ -4719,11 +10626,43 @@ const publishedSettings = {
     "3485": {
       "hidden": true
     },
+    "3487": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3488": {
+      "hidden": true
+    },
+    "3489": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3490": {
       "hidden": true
     },
     "3491": {
       "hidden": true
+    },
+    "3492": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "3493": {
       "hidden": true
@@ -4734,11 +10673,21 @@ const publishedSettings = {
     "3495": {
       "hidden": true
     },
+    "3498": {
+      "hidden": true
+    },
     "3499": {
       "hidden": true
     },
     "3501": {
       "hidden": true
+    },
+    "3504": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "3505": {
       "fields": {
@@ -4750,15 +10699,125 @@ const publishedSettings = {
       "hidden": false,
       "reason": ""
     },
-    "3522": {
+    "3507": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3509": {
       "fields": {
         "sp": [
           "Fútbol sala"
         ]
       }
     },
+    "3510": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3511": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3512": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3513": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3514": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3515": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3516": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      }
+    },
+    "3517": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      }
+    },
+    "3518": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3519": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3520": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3522": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3527": {
+      "hidden": true
+    },
     "3530": {
       "hidden": true
+    },
+    "3532": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "3533": {
       "hidden": true
@@ -4766,11 +10825,71 @@ const publishedSettings = {
     "3537": {
       "hidden": true
     },
+    "3539": {
+      "hidden": true
+    },
     "3550": {
       "hidden": true
     },
+    "3553": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3557": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3558": {
       "hidden": true
+    },
+    "3559": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3560": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3561": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3564": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "3565": {
       "hidden": true
@@ -4778,11 +10897,44 @@ const publishedSettings = {
     "3566": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3567": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3572": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3573": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       }
     },
-    "3567": {
+    "3575": {
       "fields": {
         "sp": [
           "Fútbol sala"
@@ -4811,11 +10963,75 @@ const publishedSettings = {
         ]
       }
     },
+    "3591": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "3592": {
       "hidden": true
     },
+    "3593": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3594": {
       "hidden": true
+    },
+    "3595": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3602": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3603": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3604": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3605": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3608": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "3609": {
       "fields": {
@@ -4827,6 +11043,27 @@ const publishedSettings = {
     "3610": {
       "hidden": true
     },
+    "3611": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      }
+    },
+    "3612": {
+      "hidden": true
+    },
+    "3614": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3615": {
       "fields": {
         "sp": [
@@ -4834,14 +11071,42 @@ const publishedSettings = {
         ]
       }
     },
+    "3619": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3633": {
       "hidden": true
     },
     "3635": {
       "hidden": true
     },
+    "3640": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3641": {
       "hidden": true
+    },
+    "3642": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "3644": {
       "fields": {
@@ -4864,6 +11129,21 @@ const publishedSettings = {
       "fields": {
         "sp": [
           "Frontón"
+        ]
+      }
+    },
+    "3648": {
+      "fields": {
+        "sp": [
+          "Pádel"
+        ]
+      },
+      "hidden": true
+    },
+    "3649": {
+      "fields": {
+        "sp": [
+          "Pádel"
         ]
       }
     },
@@ -4897,11 +11177,22 @@ const publishedSettings = {
     "3664": {
       "hidden": true
     },
+    "3666": {
+      "hidden": true
+    },
     "3669": {
       "hidden": true
     },
     "3670": {
       "hidden": true
+    },
+    "3677": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      }
     },
     "3678": {
       "fields": {
@@ -4913,6 +11204,21 @@ const publishedSettings = {
     "3682": {
       "hidden": true
     },
+    "3683": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3684": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
     "3686": {
       "fields": {
         "sp": [
@@ -4923,15 +11229,72 @@ const publishedSettings = {
     "3687": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3689": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
         ]
       }
     },
     "3690": {
       "hidden": true
     },
+    "3693": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3695": {
+      "fields": {
+        "sp": [
+          "Balonmano",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3696": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "3704": {
       "hidden": true
+    },
+    "3705": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3706": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3707": {
       "hidden": true
@@ -4939,8 +11302,53 @@ const publishedSettings = {
     "3708": {
       "hidden": true
     },
+    "3709": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3711": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3713": {
       "hidden": true
+    },
+    "3718": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      }
+    },
+    "3723": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      }
+    },
+    "3731": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3734": {
       "fields": {
@@ -4952,9 +11360,35 @@ const publishedSettings = {
     "3735": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Multideporte"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3736": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3737": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3742": {
+      "hidden": true
     },
     "3744": {
       "fields": {
@@ -4979,6 +11413,23 @@ const publishedSettings = {
     "3746": {
       "hidden": true
     },
+    "3747": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3748": {
+      "fields": {
+        "sp": [
+          "Hockey"
+        ]
+      }
+    },
     "3749": {
       "hidden": true
     },
@@ -4991,11 +11442,24 @@ const publishedSettings = {
     "3753": {
       "hidden": true
     },
+    "3754": {
+      "hidden": true
+    },
+    "3755": {
+      "hidden": true
+    },
     "3756": {
       "hidden": true
     },
     "3758": {
       "hidden": true
+    },
+    "3759": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "3762": {
       "hidden": true
@@ -5005,6 +11469,28 @@ const publishedSettings = {
     },
     "3768": {
       "hidden": true
+    },
+    "3769": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3773": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3774": {
       "hidden": true
@@ -5021,6 +11507,18 @@ const publishedSettings = {
     "3779": {
       "hidden": true
     },
+    "3782": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Voleibol",
+          "Balonmano"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3784": {
       "hidden": true
     },
@@ -5033,14 +11531,79 @@ const publishedSettings = {
     "3788": {
       "hidden": true
     },
+    "3789": {
+      "fields": {
+        "sp": [
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3790": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3791": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3793": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3795": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "3797": {
       "hidden": true
+    },
+    "3800": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "3801": {
       "hidden": true
     },
     "3802": {
       "hidden": true
+    },
+    "3804": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3805": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3806": {
       "hidden": true
@@ -5067,6 +11630,9 @@ const publishedSettings = {
     "3815": {
       "hidden": true
     },
+    "3816": {
+      "hidden": true
+    },
     "3819": {
       "hidden": true
     },
@@ -5082,11 +11648,50 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "3823": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3824": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3829": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "3830": {
       "fields": {},
       "attributes": {},
       "hidden": true,
       "reason": ""
+    },
+    "3839": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "3842": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
     },
     "3845": {
       "hidden": true
@@ -5103,6 +11708,16 @@ const publishedSettings = {
           "Fútbol"
         ]
       }
+    },
+    "3857": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3860": {
       "hidden": true
@@ -5182,10 +11797,32 @@ const publishedSettings = {
         "sp": [
           "Tenis"
         ]
-      }
+      },
+      "hidden": true
+    },
+    "3893": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3894": {
       "hidden": true
+    },
+    "3897": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3900": {
       "fields": {
@@ -5208,6 +11845,34 @@ const publishedSettings = {
         ]
       }
     },
+    "3905": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3906": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3907": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "3909": {
       "hidden": true
     },
@@ -5216,6 +11881,36 @@ const publishedSettings = {
     },
     "3911": {
       "hidden": true
+    },
+    "3919": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "3920": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3921": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3922": {
       "hidden": true
@@ -5253,6 +11948,33 @@ const publishedSettings = {
     "3940": {
       "hidden": true
     },
+    "3943": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3944": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3946": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "3947": {
       "fields": {},
       "attributes": {},
@@ -5263,6 +11985,19 @@ const publishedSettings = {
       "fields": {},
       "attributes": {},
       "hidden": true,
+      "reason": ""
+    },
+    "3949": {
+      "hidden": true
+    },
+    "3950": {
+      "fields": {
+        "sp": [
+          "Fútbol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
       "reason": ""
     },
     "3951": {
@@ -5288,9 +12023,13 @@ const publishedSettings = {
     "3963": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3964": {
       "hidden": true
@@ -5302,13 +12041,102 @@ const publishedSettings = {
         ]
       }
     },
+    "3967": {
+      "hidden": true
+    },
+    "3968": {
+      "hidden": true
+    },
     "3969": {
+      "hidden": true
+    },
+    "3971": {
+      "fields": {
+        "sp": [
+          "Vóley playa"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "3975": {
       "hidden": true
     },
     "3979": {
       "fields": {
         "sp": [
           "Vóley playa"
+        ]
+      }
+    },
+    "3980": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3981": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3982": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3983": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3984": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3985": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3986": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3987": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3988": {
+      "fields": {
+        "sp": [
+          "Tenis"
+        ]
+      }
+    },
+    "3989": {
+      "fields": {
+        "sp": [
+          "Tenis"
         ]
       }
     },
@@ -5321,9 +12149,13 @@ const publishedSettings = {
     "3993": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3994": {
       "hidden": true
@@ -5331,9 +12163,13 @@ const publishedSettings = {
     "3995": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3996": {
       "hidden": true
@@ -5341,16 +12177,24 @@ const publishedSettings = {
     "3997": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3998": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "3999": {
       "fields": {
@@ -5358,6 +12202,17 @@ const publishedSettings = {
           "Baloncesto"
         ]
       }
+    },
+    "4001": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4004": {
       "hidden": true
@@ -5373,6 +12228,16 @@ const publishedSettings = {
     },
     "4012": {
       "hidden": true
+    },
+    "4016": {
+      "fields": {
+        "sp": [
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4017": {
       "hidden": true
@@ -5455,6 +12320,32 @@ const publishedSettings = {
     "4063": {
       "hidden": true
     },
+    "4067": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4070": {
+      "hidden": true
+    },
+    "4071": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4073": {
       "hidden": true
     },
@@ -5483,6 +12374,16 @@ const publishedSettings = {
     "4096": {
       "hidden": true
     },
+    "4098": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4105": {
       "hidden": true
     },
@@ -5505,8 +12406,59 @@ const publishedSettings = {
     "4115": {
       "hidden": true
     },
+    "4117": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      }
+    },
+    "4119": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4121": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4122": {
       "hidden": true
+    },
+    "4123": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4124": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4125": {
       "hidden": true
@@ -5523,7 +12475,20 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "4134": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4136": {
+      "hidden": true
+    },
+    "4137": {
       "hidden": true
     },
     "4138": {
@@ -5532,10 +12497,50 @@ const publishedSettings = {
     "4139": {
       "hidden": true
     },
+    "4140": {
+      "hidden": true
+    },
+    "4160": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4162": {
       "hidden": true
     },
+    "4163": {
+      "hidden": true
+    },
     "4168": {
+      "hidden": true
+    },
+    "4170": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "4172": {
+      "hidden": true
+    },
+    "4173": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "4174": {
+      "hidden": true
+    },
+    "4175": {
       "hidden": true
     },
     "4177": {
@@ -5551,12 +12556,26 @@ const publishedSettings = {
         ]
       }
     },
+    "4187": {
+      "hidden": true
+    },
+    "4189": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "4190": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4191": {
       "fields": {
@@ -5568,14 +12587,59 @@ const publishedSettings = {
     "4192": {
       "hidden": true
     },
+    "4193": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
     "4195": {
       "hidden": true
     },
     "4196": {
       "hidden": true
     },
+    "4199": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4208": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4216": {
       "hidden": true
+    },
+    "4218": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4222": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "4228": {
       "fields": {
@@ -5607,11 +12671,79 @@ const publishedSettings = {
         ]
       }
     },
+    "4239": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "4243": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4244": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4246": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4247": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "4248": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4250": {
       "hidden": true
     },
     "4251": {
       "hidden": true
+    },
+    "4252": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
+    },
+    "4255": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      }
     },
     "4256": {
       "hidden": true
@@ -5623,6 +12755,26 @@ const publishedSettings = {
       "hidden": true
     },
     "4259": {
+      "hidden": true
+    },
+    "4260": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4261": {
+      "hidden": true
+    },
+    "4262": {
+      "hidden": true
+    },
+    "4263": {
       "hidden": true
     },
     "4264": {
@@ -5676,11 +12828,31 @@ const publishedSettings = {
         ]
       }
     },
+    "4285": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4287": {
       "hidden": true
     },
     "4288": {
       "hidden": true
+    },
+    "4291": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4296": {
       "hidden": true
@@ -5688,9 +12860,12 @@ const publishedSettings = {
     "4301": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Multideporte"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4302": {
       "fields": {
@@ -5698,6 +12873,27 @@ const publishedSettings = {
           "Fútbol sala"
         ]
       }
+    },
+    "4307": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4311": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4312": {
       "hidden": true
@@ -5727,6 +12923,9 @@ const publishedSettings = {
     "4320": {
       "hidden": true
     },
+    "4321": {
+      "hidden": true
+    },
     "4323": {
       "fields": {},
       "attributes": {},
@@ -5744,6 +12943,28 @@ const publishedSettings = {
     },
     "4335": {
       "hidden": true
+    },
+    "4336": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4337": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Baloncesto"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4341": {
       "fields": {
@@ -5782,6 +13003,17 @@ const publishedSettings = {
     "4351": {
       "hidden": true
     },
+    "4360": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Tenis"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4363": {
       "fields": {
         "sp": [
@@ -5795,12 +13027,23 @@ const publishedSettings = {
     "4367": {
       "fields": {
         "sp": [
-          "Baloncesto"
+          "Baloncesto",
+          "Voleibol"
         ]
-      }
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4368": {
       "hidden": true
+    },
+    "4371": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
     },
     "4372": {
       "hidden": true
@@ -5808,11 +13051,51 @@ const publishedSettings = {
     "4375": {
       "hidden": true
     },
+    "4380": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
     "4384": {
       "hidden": true
     },
+    "4386": {
+      "fields": {
+        "sp": [
+          "Baloncesto",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
     "4394": {
       "hidden": true
+    },
+    "4414": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano",
+          "Voleibol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4421": {
+      "fields": {
+        "sp": [
+          "Fútbol"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
     },
     "4423": {
       "hidden": true
@@ -5844,14 +13127,34 @@ const publishedSettings = {
     "4433": {
       "fields": {
         "sp": [
-          "Fútbol sala"
+          "Fútbol sala",
+          "Tenis"
         ]
       }
     },
     "4434": {
       "fields": {
         "sp": [
+          "Fútbol sala",
+          "Tenis"
+        ]
+      }
+    },
+    "4436": {
+      "fields": {
+        "sp": [
           "Fútbol sala"
+        ]
+      }
+    },
+    "4438": {
+      "hidden": true
+    },
+    "4440": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
         ]
       }
     },
@@ -5868,6 +13171,9 @@ const publishedSettings = {
       "hidden": true
     },
     "4444": {
+      "hidden": true
+    },
+    "4451": {
       "hidden": true
     },
     "4452": {
@@ -5984,11 +13290,66 @@ const publishedSettings = {
       "hidden": true,
       "reason": ""
     },
+    "4495": {
+      "fields": {
+        "sp": [
+          "Fútbol sala"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4496": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4497": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      },
+      "attributes": {},
+      "hidden": false,
+      "reason": ""
+    },
+    "4501": {
+      "fields": {
+        "sp": [
+          "Fútbol sala",
+          "Balonmano"
+        ]
+      }
+    },
+    "4502": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
+    "4504": {
+      "fields": {
+        "sp": [
+          "Multideporte"
+        ]
+      }
+    },
     "4505": {
       "fields": {},
       "attributes": {},
       "hidden": true,
       "reason": ""
+    },
+    "4506": {
+      "hidden": true
     },
     "4507": {
       "hidden": true

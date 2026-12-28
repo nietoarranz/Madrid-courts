@@ -10,6 +10,63 @@
   const displayCount = n => I.count(n, I.lang==='es-ES'?'pista':'court', I.lang==='es-ES'?'pistas':'courts')
   const pct = n => D.percent(total ? n/total : 0)
   const $ = id => document.getElementById(id)
+  const desktopClicks = window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 801px)')
+  function mapHash(points) {
+    const header = document.querySelector('.app-header')?.offsetHeight || 60
+    const footer = document.querySelector('.stats-footer')?.offsetHeight || 60
+    return D.mapCamera(points || [],window.innerWidth,window.innerHeight-header-footer)
+  }
+  function areaPoints(district, neighborhood) {
+    const feature = neighborhood
+      ? neighborhoods.find(f=>f.properties.NOMDIS===district && f.properties.NOMBRE===neighborhood)
+      : districts.find(f=>f.properties.NOMBRE===district)
+    return feature ? D.polygons(feature.geometry).flat(2) : []
+  }
+  const courtPoints = items => items.filter(r=>r.coord).map(r=>[r.coord[1],r.coord[0]])
+  function openFiltered(view, filters, points) {
+    const query = new URLSearchParams(Object.entries(filters).filter(([,value]) => value))
+    if (filters.sport) query.set('primary','1')
+    location.href = (view === 'grid' ? 'explorar.html' : 'mapa-fotos.html') + (query.size ? '?' + query : '') + (view === 'map' ? mapHash(points) : '')
+  }
+  let detailDialog = null
+  function openCourt(row) {
+    if (!row) return
+    const photo = row.photo
+    hideDotPreview()
+    hideStackPreview()
+    if (!detailDialog) {
+      detailDialog = document.createElement('dialog')
+      detailDialog.className = 'photo-details'
+      detailDialog.setAttribute('aria-labelledby','stats-detail-title')
+      document.body.append(detailDialog)
+      detailDialog.addEventListener('click', event => {
+        if (event.target !== detailDialog) return
+        const rect = detailDialog.getBoundingClientRect()
+        if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) detailDialog.close()
+      })
+    }
+    const label = key => esc(I.t(key))
+    const coordinates = row.coord?.join(', ')
+    const mapQuery = new URLSearchParams({court:photo.n})
+    const googleQuery = new URLSearchParams({api:'1',map_action:'map',center:photo.coord || '',zoom:'19',basemap:'satellite'})
+    detailDialog.innerHTML = '<div class="detail-layout"><header class="detail-heading"><h2 id="stats-detail-title">'+esc(photo.number || photo.n)+'</h2><button class="detail-close" type="button">'+label('close')+'</button></header>'+
+      '<img class="detail-photo" src="hd/'+encodeURIComponent(photo.n)+'.webp" alt="'+label('aerial')+'">'+
+      '<dl class="detail-metadata"><div><dt>'+label('sport')+'</dt><dd>'+esc(photo.sp.map(display).join(' · ') || I.t('noData'))+'</dd></div>'+
+      '<div><dt>'+label('colour')+'</dt><dd class="detail-color">'+swatch(photo.hex)+' '+esc(display(photo.color))+' '+esc(photo.hex || '')+'</dd></div>'+
+      '<div><dt>'+label('year')+'</dt><dd>'+esc(photo.year || I.t('noData'))+'</dd></div>'+
+      '<div><dt>'+label('coordinates')+'</dt><dd>'+(coordinates ? '<button class="detail-coordinates" type="button" title="'+label('copyCoordinates')+'">'+esc(coordinates)+'</button><span class="detail-copy-status" role="status"></span>' : label('noData'))+'</dd></div></dl>'+
+      (coordinates ? '<div class="detail-actions"><a class="detail-action detail-action-primary" href="mapa-fotos.html?'+esc(mapQuery.toString())+'">'+label('viewMap')+' →</a><a class="detail-action" target="_blank" rel="noopener noreferrer" href="https://www.google.com/maps/@?'+esc(googleQuery.toString())+'">'+label('openGoogleMaps')+' ↗</a></div>' : '')+'</div>'
+    detailDialog.querySelector('.detail-close').onclick = () => detailDialog.close()
+    const copy = detailDialog.querySelector('.detail-coordinates')
+    if (copy) copy.onclick = async () => {
+      let status
+      try { await navigator.clipboard.writeText(coordinates); status = 'coordinatesCopied' }
+      catch { status = 'coordinatesCopyFailed' }
+      detailDialog.querySelector('.detail-copy-status').textContent = I.t(status)
+    }
+    detailDialog.showModal()
+    detailDialog.scrollTop = 0
+  }
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
   const legendItem = (content, title = '') => '<span class="legend-item" title="'+esc(title)+'">'+content+'</span>'
   const swatch = hex => '<i class="swatch" aria-hidden="true" style="background:'+ (D.hexRGB(hex) ? hex : 'transparent') +'"></i>'
@@ -78,6 +135,11 @@
     dotHighlight.hidden = true
     hidePalettePreview()
   }
+  dotWrap.addEventListener('click', e => {
+    if (!desktopClicks.matches || e.pointerType === 'touch' || e.target !== $('dots')) return
+    const point = hitDot(e)
+    if (point && matchesCensus(point.row)) openCourt(point.row)
+  })
   dotWrap.addEventListener('pointermove',e => {
     if (e.pointerType === 'touch') return
     const point=hitDot(e)
@@ -161,15 +223,33 @@
     }
   }
   const fingerprint = $('fingerprint'), preview = $('palette-preview')
-  const previewImage = preview.querySelector('img')
-  function showPalettePreview(row,x,y) {
-    const src = 'mini/'+encodeURIComponent(row.photo.n)+'.webp'
-    if (previewImage.getAttribute('src') !== src) previewImage.src = src
-    preview.hidden = false
+  const paletteImages = new Map()
+  let paletteRequest = null, displayedPaletteRow = null, displayedPaletteSource = null
+  let paletteTouch = null
+  function showPalettePreview(row,x,y,source = 'dots') {
     preview.style.left = x+'px'
     preview.style.top = y+'px'
+    if (paletteRequest?.row === row && paletteRequest.source === source) return
+    const request = {row,source}
+    paletteRequest = request
+    const src = 'mini/'+encodeURIComponent(row.photo.n)+'.webp'
+    if (!paletteImages.has(src)) {
+      const image = new Image()
+      image.alt = ''
+      image.src = src
+      const ready = image.decode().then(()=>image)
+      paletteImages.set(src,ready)
+      ready.catch(()=>paletteImages.delete(src))
+      if (paletteImages.size > 100) paletteImages.delete(paletteImages.keys().next().value)
+    }
+    paletteImages.get(src).then(image=>{
+      if (paletteRequest !== request) return
+      preview.replaceChildren(image)
+      displayedPaletteRow = row
+      displayedPaletteSource = source
+      preview.hidden = false
+    }).catch(()=>{})
   }
-  let paletteTouch = null
   function movePalettePreview(e) {
     const rect = fingerprint.getBoundingClientRect()
     const index = Math.min(fingerprintRows.length-1, Math.max(0,
@@ -180,9 +260,16 @@
       const halfHeight=preview.offsetHeight/2 || 90
       const halfWidth=preview.offsetWidth/2 || Math.min(120,(window.innerWidth-16)/2)
       const x=Math.max(halfWidth+8,Math.min(window.innerWidth-halfWidth-8,e.clientX))
-      showPalettePreview(row,x,Math.max(halfHeight+8,e.clientY-halfHeight-24))
-    } else showPalettePreview(row,e.clientX,e.clientY)
+      showPalettePreview(row,x,Math.max(halfHeight+8,e.clientY-halfHeight-24),'fingerprint')
+    } else showPalettePreview(row,e.clientX,e.clientY,'fingerprint')
   }
+  fingerprint.addEventListener('click', e => {
+    if (!desktopClicks.matches || e.pointerType === 'touch') return
+    if (displayedPaletteSource === 'fingerprint' && !preview.hidden) openCourt(displayedPaletteRow)
+  })
+  fingerprint.addEventListener('pointerenter', e => {
+    if (e.pointerType !== 'touch') movePalettePreview(e)
+  })
   fingerprint.addEventListener('pointerdown', e => {
     if (e.pointerType !== 'touch') return
     paletteTouch = e.pointerId
@@ -193,7 +280,12 @@
     if (e.pointerType === 'touch' && e.pointerId !== paletteTouch) return
     movePalettePreview(e)
   })
-  const hidePalettePreview = () => { preview.hidden = true }
+  const hidePalettePreview = () => {
+    preview.hidden = true
+    paletteRequest = null
+    displayedPaletteRow = null
+    displayedPaletteSource = null
+  }
   function endPaletteTouch(e) {
     if (e.pointerId !== paletteTouch) return
     paletteTouch = null
@@ -458,6 +550,34 @@
   bindCourtPreview($('district-rank'))
   bindCourtPreview($('neighborhood-rank'))
   bindCourtPreview($('district-sports'))
+
+  function chartDestination(target) {
+    const segment = target.closest('[data-combo]')
+    if (!segment) return
+    const index = Number(segment.dataset.combo)
+    if (segment.closest('#sport-rank')) {
+      const sport = sports[index-combo.length]?.name
+      if (sport) openFiltered('grid',{sport})
+    } else if (segment.closest('#stacked, #matrix')) {
+      const group = combo[index]
+      if (group) openFiltered('grid',{sport:group.sport,color:group.color})
+    } else if (segment.closest('#neighborhood-rank')) {
+      if (segment.dataset.groupName) openFiltered('map',{district:selectedDistrict,neighborhood:segment.dataset.groupName},areaPoints(selectedDistrict,segment.dataset.groupName))
+    } else if (segment.closest('#district-sports')) {
+      if (segment.dataset.groupName) openFiltered('map',{district:selectedDistrict,sport:segment.dataset.groupName},areaPoints(selectedDistrict))
+    }
+  }
+  for (const id of ['sport-rank','stacked','matrix','neighborhood-rank','district-sports']) {
+    $(id).addEventListener('click', e => {
+      if (desktopClicks.matches && e.pointerType !== 'touch') chartDestination(e.target)
+    })
+    $(id).addEventListener('keydown', e => {
+      if (desktopClicks.matches && (e.key === 'Enter' || e.key === ' ')) {
+        e.preventDefault()
+        chartDestination(e.target)
+      }
+    })
+  }
   window.addEventListener('scroll',hideStackPreview,{passive:true})
   window.addEventListener('resize',hideStackPreview)
   window.addEventListener('blur',hideStackPreview)
@@ -506,7 +626,7 @@
     $(container).innerHTML=groups.map(g=>{
       const count=g.items.length, size=80*Math.sqrt(count/max)
       const index=geographicPreview(prefix+':'+g.name,g.items)
-      const attrs=index===null ? '' : ' tabindex="0" data-combo="'+index+'"'
+      const attrs=index===null ? '' : ' tabindex="0" data-combo="'+index+'" data-group-name="'+esc(g.name)+'"'
       return '<div class="circle-column"'+attrs+'><div class="circle-space"><i style="width:'+size+'px;height:'+size+'px"></i></div><span>'+esc(display(g.name))+'</span><small>'+fmt(count)+'</small></div>'
     }).join('')
   }
@@ -539,20 +659,25 @@
       if (row) { e.preventDefault(); selectDistrict(row) }
     }
   })
-  D.metadata().then(data=>{
-    population=data.population
-    $('metric-controls').querySelector('[data-metric="population"]').disabled=false
-    if(districts.length) renderDistricts()
-  }).catch(()=>{})
-  function bindSwitch(id,attr,callback) {
-    $(id).addEventListener('click',e=>{
-      const value=e.target.dataset[attr]
-      if (!value) return
-      for(const b of $(id).children) b.setAttribute('aria-pressed',String(b.dataset[attr]===value))
-      callback(value); if(districts.length) renderDistricts()
+  const metricDropdown = window.createEditorialDropdown($('metric-controls'))
+  function updateMetricDropdown() {
+    metricDropdown.update({
+      heading: tr('measure'),
+      value: metric,
+      options: [['count', tr('total')], ['area', tr('area')], ['population', tr('population'), { disabled: !population }]],
+      onChange(value) {
+        metric = value
+        updateMetricDropdown()
+        if (districts.length) renderDistricts()
+      }
     })
   }
-  bindSwitch('metric-controls','metric',v=>metric=v)
+  updateMetricDropdown()
+  D.metadata().then(data=>{
+    population=data.population
+    updateMetricDropdown()
+    if(districts.length) renderDistricts()
+  }).catch(()=>{})
   mobileSportChart.addEventListener('change',()=>{ if (districts.length) renderDistricts() })
 
   let mapsDrawn=false
@@ -575,12 +700,30 @@
     document.getElementById('city-outline')?.closest('svg')?.remove()
     document.body.appendChild(defs)
     const mapGroups=[{name:I.lang==='es-ES'?'Todas las pistas':'All courts',items:rows},...sports]
-    $('maps').innerHTML=mapGroups.map(g=>'<article class="map-cell"><h4>'+esc(display(g.name))+'</h4><svg viewBox="0 0 300 300" role="img" aria-label="'+esc(display(g.name))+(I.lang==='es-ES'?' en Madrid':' in Madrid')+'"><use href="#city-outline" fill="none" stroke="#777777" stroke-width="1"/>'+
+    $('maps').innerHTML=mapGroups.map(g=>'<article class="map-cell"><a class="map-chart-link" data-map-sport="'+esc(g === mapGroups[0] ? '' : g.name)+'" data-href="'+esc('mapa-fotos.html'+(g === mapGroups[0] ? '' : '?'+new URLSearchParams({sport:g.name,primary:'1'})))+'"><h4>'+esc(display(g.name))+'</h4><svg viewBox="0 0 300 300" role="img" aria-label="'+esc(display(g.name))+(I.lang==='es-ES'?' en Madrid':' in Madrid')+'"><use href="#city-outline" fill="none" stroke="#777777" stroke-width="1"/>'+
       g.items.filter(r=>r.coord).map(r=>{
         const [x,y]=project([r.coord[1],r.coord[0]])
         return '<circle cx="'+x.toFixed(1)+'" cy="'+y.toFixed(1)+'" r="1.25" fill="#222222"/>'
-      }).join('')+'</svg><p>'+displayCount(g.items.filter(r=>r.location==='inside').length)+(I.lang==='es-ES'?' dentro de la ciudad':' within the city')+'</p></article>').join('')
+      }).join('')+'</svg><p>'+displayCount(g.items.filter(r=>r.location==='inside').length)+(I.lang==='es-ES'?' dentro de la ciudad':' within the city')+'</p></a></article>').join('')
+    $('maps').querySelectorAll('.map-chart-link').forEach((link,i) => {
+      link.dataset.href += mapHash(courtPoints(mapGroups[i].items))
+    })
+    syncDesktopLinks()
   }
+  function syncDesktopLinks() {
+    document.querySelectorAll('.map-chart-link').forEach(link => {
+      if (desktopClicks.matches) {
+        link.href = link.dataset.href
+      } else {
+        link.removeAttribute('href')
+      }
+    })
+  }
+  $('maps').addEventListener('click', event => {
+    if (event.pointerType === 'touch' && event.target.closest('.map-chart-link')) event.preventDefault()
+  })
+  desktopClicks.addEventListener('change',syncDesktopLinks)
+
   renderDots()
   drawFingerprint()
   const resize=()=>{drawDots();drawFingerprint()}
@@ -609,6 +752,7 @@
   })
   window.addEventListener('courtslanguagechange',()=>{
     hideStackPreview()
+    updateMetricDropdown()
     $('total').textContent=fmt(total)
     renderDots(); renderSportRank(); renderStacked(); renderStackLegend(); renderMatrix()
     if(mapsDrawn) spatialMaps()

@@ -3,7 +3,10 @@ import { createPhotoFootprint, photoCenter } from './map-footprint.js'
 
 const MEDIUM_ZOOM = 14.25
 const HIGH_ZOOM = 17
-const BUFFER = 96
+const CITY_ZOOM = 9
+const CITY_DETAIL_ZOOM = 12
+const FILTERED_MIN_SIZE = 10
+const BUFFER = 256
 const MAX_LOADS = 8
 
 function extent(corners) {
@@ -48,7 +51,7 @@ function contains(point, corners) {
   return true
 }
 
-export function installMapImagery(map, photos, open, filtered = false) {
+export function installMapImagery(map, photos, open, filtered, getHighlightedCourt, visibleArea) {
   const footprint = createPhotoFootprint(window.proj4, window.pistasCropFrames || {})
   const records = photos.map(photo => {
     const corners = footprint(photo)
@@ -58,6 +61,8 @@ export function installMapImagery(map, photos, open, filtered = false) {
     }
   })
   const tiles = filtered ? new Map() : overviewTiles()
+  const city = tiles.get(CITY_ZOOM) || []
+  const cityDetail = tiles.get(CITY_DETAIL_ZOOM) || []
   const overlay = document.createElement('canvas')
   overlay.className = 'map-photo-layer'
   overlay.setAttribute('aria-hidden', 'true')
@@ -68,10 +73,15 @@ export function installMapImagery(map, photos, open, filtered = false) {
   const retryAfter = new Map()
   let queue = [], nearby = [], previousTileZoom, ready = false, timer = null, dragging = false
 
-  const overviewZoom = () => Math.max(9, Math.min(14, Math.floor(map.getZoom())))
-  const viewport = (width, height, margin = 0) => {
-    return extent([[-margin, -margin], [width + margin, -margin],
-      [width + margin, height + margin], [-margin, height + margin]].map(point => {
+  let highlighted, highlightCorners
+
+  const overviewZoom = () => Math.max(CITY_ZOOM, Math.min(14, Math.floor(map.getZoom())))
+  const viewport = (margin = 0) => {
+    const canvas = map.getCanvas()
+    const width = visibleArea.clientWidth, height = visibleArea.clientHeight
+    const x = (canvas.clientWidth - width) / 2, y = (canvas.clientHeight - height) / 2
+    return extent([[x - margin, y - margin], [x + width + margin, y - margin],
+      [x + width + margin, y + height + margin], [x - margin, y + height + margin]].map(point => {
       const { lng, lat } = map.unproject(point)
       return [lng, lat]
     }))
@@ -109,10 +119,9 @@ export function installMapImagery(map, photos, open, filtered = false) {
     timer = null
     if (!ready) return
 
-    const { clientWidth: width, clientHeight: height } = map.getCanvas()
-    const view = viewport(width, height)
-    const buffered = viewport(width, height, BUFFER)
     const zoom = map.getZoom()
+    const view = viewport(filtered && zoom < MEDIUM_ZOOM ? FILTERED_MIN_SIZE : 0)
+    const buffered = viewport(BUFFER)
     const tileZoom = overviewZoom()
     const overview = (tiles.get(tileZoom) || []).filter(tile => intersects(tile.bounds, buffered))
     const overviewVisible = overview.filter(tile => intersects(tile.bounds, view))
@@ -120,20 +129,16 @@ export function installMapImagery(map, photos, open, filtered = false) {
       ? records.filter(record => intersects(record.bounds, buffered))
       : []
 
-    const sorted = nearby.map(record => {
-      const center = map.project(record.center)
-      return { record, distance: Math.hypot(center.x - width / 2, center.y - height / 2) }
-    }).sort((a, b) => a.distance - b.distance).map(item => item.record)
-    nearby = sorted
-    const visible = sorted.filter(record => intersects(record.bounds, view))
-      .slice(0, zoom < MEDIUM_ZOOM ? 250 : Infinity)
+    const visible = nearby.filter(record => intersects(record.bounds, view))
     const high = zoom >= HIGH_ZOOM ? visible.map(record => record.high) : []
     const wanted = new Set([
+      ...city.map(tile => tile.url),
       ...overviewVisible.map(tile => tile.url),
       ...visible.map(record => record.medium),
+      ...cityDetail.map(tile => tile.url),
       ...high,
       ...overview.map(tile => tile.url),
-      ...sorted.map(record => record.medium)
+      ...nearby.map(record => record.medium)
     ])
     // Keep a decoded overview available during changes to the tile zoom.
     const retain = new Set(wanted)
@@ -184,17 +189,52 @@ export function installMapImagery(map, photos, open, filtered = false) {
   function drawOverview(view) {
     const zoom = overviewZoom()
     const visible = (tiles.get(zoom) || []).filter(tile => intersects(tile.bounds, view))
-    const complete = visible.every(tile => images.has(tile.url))
-    if (complete) previousTileZoom = zoom
-    const fallback = previousTileZoom !== zoom && tiles.get(previousTileZoom)
-    for (const tile of fallback || []) {
-      const image = images.get(tile.url)
-      if (image && intersects(tile.bounds, view)) draw(image, tile.corners)
+    if (visible.every(tile => images.has(tile.url))) {
+      if (visible.length) previousTileZoom = zoom
+      for (const tile of visible) draw(images.get(tile.url), tile.corners)
+      return
     }
-    for (const tile of visible) {
-      const image = images.get(tile.url)
-      if (image) draw(image, tile.corners, !!fallback)
+
+    // Cover the whole city while the viewport's sharper tiles are loading.
+    drawCachedTiles(city, view)
+    if (zoom === CITY_ZOOM) return
+
+    if (zoom > CITY_DETAIL_ZOOM) drawCachedTiles(cityDetail, view, true)
+    const fallbackZoom = zoom > CITY_DETAIL_ZOOM ? CITY_DETAIL_ZOOM : CITY_ZOOM
+    if (previousTileZoom > fallbackZoom && previousTileZoom !== zoom) {
+      drawCachedTiles(tiles.get(previousTileZoom), view, true)
     }
+    drawCachedTiles(visible, view, true)
+  }
+
+  function drawCachedTiles(candidates, view, replace = false) {
+    for (const tile of candidates) {
+      const image = images.get(tile.url)
+      if (image && intersects(tile.bounds, view)) draw(image, tile.corners, replace)
+    }
+  }
+
+  function drawHighlight() {
+    const photo = getHighlightedCourt()
+    if (!photo) return
+    if (highlighted !== photo) {
+      highlighted = photo
+      highlightCorners = footprint(photo)
+    }
+
+    context.beginPath()
+    for (const [index, corner] of highlightCorners.entries()) {
+      const { x, y } = map.project(corner)
+      if (index === 0) context.moveTo(x, y)
+      else context.lineTo(x, y)
+    }
+    context.closePath()
+    context.lineWidth = 5
+    context.strokeStyle = '#fff'
+    context.stroke()
+    context.lineWidth = 2
+    context.strokeStyle = '#111'
+    context.stroke()
   }
 
   function render() {
@@ -206,18 +246,18 @@ export function installMapImagery(map, photos, open, filtered = false) {
     if (overlay.height !== canvas.height) overlay.height = canvas.height
     context.setTransform(overlay.width / width, 0, 0, overlay.height / height, 0, 0)
     context.clearRect(0, 0, width, height)
-    const view = viewport(width, height)
     const zoom = map.getZoom()
-    const visible = nearby.filter(record => (zoom >= MEDIUM_ZOOM || filtered) && intersects(record.bounds, view))
-      .slice(0, zoom < MEDIUM_ZOOM ? 250 : Infinity)
-    const layers = visible.map(record => ({
-      corners: record.corners,
-      image: (zoom >= HIGH_ZOOM && images.get(record.high)) || images.get(record.medium)
-    }))
-    if (!filtered && (zoom < MEDIUM_ZOOM || !layers.length || layers.some(layer => !layer.image))) drawOverview(view)
-    for (const { corners, image } of layers) {
-      if (image) draw(image, corners, false, zoom < MEDIUM_ZOOM ? 10 : 0)
+    const minSize = filtered && zoom < MEDIUM_ZOOM ? FILTERED_MIN_SIZE : 0
+    const view = viewport(minSize)
+    if (!filtered) drawOverview(view)
+    if (zoom >= MEDIUM_ZOOM || filtered) {
+      for (const record of nearby) {
+        if (!intersects(record.bounds, view)) continue
+        const image = (zoom >= HIGH_ZOOM && images.get(record.high)) || images.get(record.medium)
+        if (image) draw(image, record.corners, false, minSize)
+      }
     }
+    drawHighlight()
   }
 
   function click(event) {

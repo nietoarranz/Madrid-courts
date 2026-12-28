@@ -1,9 +1,15 @@
 <!doctype html>
 <html lang="en-GB">
 <head>
+  <link rel="icon" href="./favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="16x16" href="./favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="./favicon-48x48.png">
+  <link rel="icon" type="image/svg+xml" sizes="any" href="./favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
+  <link rel="manifest" href="./site.webmanifest">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="icon" href="data:,">
   <meta name="theme-color" content="#ffffff">
   <title>Madrid Courts</title>
   <meta name="description" content="Discover the distribution, sports and colours of Madrid’s courts through visual statistics.">
@@ -22,6 +28,7 @@
   <meta name="twitter:image" content="https://madridcourts.nietoarranz.com/social-preview.png">
   <meta name="twitter:image:alt" content="Madrid Courts — The colours of sport in the city, with aerial views of six sports courts">
   <link rel="stylesheet" href="explorar.css">
+  <link rel="stylesheet" href="editorial-dropdown.css">
   <link rel="stylesheet" href="atlas.css">
 </head>
 <body class="stats-page">
@@ -68,10 +75,8 @@
     <p id="geo-status" class="micro" role="status" hidden></p>
     <div class="geography-figures">
       <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 06a</div><h3>Courts by district</h3><p id="district-tick-caption">Each line represents 5 courts.</p></div>
-        <div class="chart-toolbar"><span class="micro">Measure</span><div class="switches" id="metric-controls">
-          <button data-metric="count" aria-pressed="true">Total</button><button data-metric="area" aria-pressed="false">Per km²</button>
-          <button data-metric="population" aria-pressed="false" disabled>Per 10,000 residents</button>
-        </div></div><div id="district-rank" class="geo-rank"></div>
+        <div class="chart-toolbar"><span class="micro">Measure</span><button class="metric-trigger" id="metric-controls" type="button">Total</button></div>
+        <div id="district-rank" class="geo-rank"></div>
       </section>
       <div>
         <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 06b</div><h3>A closer look at the selected district</h3><p id="selected-district-label"></p></div>
@@ -83,12 +88,13 @@
       </div>
     </div>
     <section class="figure"><div class="figure-head"><div class="eyebrow">Fig. 07</div><h3>The geography of each sport</h3><p>Each map uses the same scale and extent, making it easier to compare where different sports are played.</p></div><div id="maps" class="map-grid"></div></section>
-    <footer><p>Madrid Courts catalogue. Court geometries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Administrative boundaries © Madrid City Council, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Population figures © <a href="https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio">Madrid City Council</a>, CC BY 4.0. Orthophotos © Madrid City Council and the Community of Madrid · <a href="https://pnoa.ign.es/">PNOA / IGN</a>.</p>
+    <footer id="sources"><p>Madrid Courts catalogue. Court geometries © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. Administrative boundaries © Madrid City Council, <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. Population figures © <a href="https://datos.madrid.es/dataset/300557-0-poblacion-distrito-barrio">Madrid City Council</a>, CC BY 4.0. Orthophotos © Madrid City Council and the Community of Madrid · <a href="https://pnoa.ign.es/">PNOA / IGN</a>.</p>
       <p>Each record represents one court or pitch. For multi-sport courts, the first listed sport is used for statistical classification. Records without valid coordinates are excluded from geographical analyses. <a href="atlas-data/README.md">Sources and methodology</a></p></footer>
   </main>
   <div class="app-footer stats-footer" id="mobile-panel"><div class="footer-end"><button class="gallery-control" type="button" data-about>About</button><button class="gallery-control" type="button" data-language>EN</button></div></div>
   <script src="datos.js"></script><script src="atributos.js"></script><script src="ajustes-publicados.js"></script>
   <script src="catalogo.js"></script><script src="explorar.js"></script><script src="i18n.js"></script><script src="copy.js"></script>
+  <script src="editorial-dropdown.js"></script>
   <script src="atlas-data.js"></script><script src="stats-i18n.js"></script><script src="hover-sprites.js"></script><script src="atlas.js"></script>
   <script src="interface.js"></script>
 </body>

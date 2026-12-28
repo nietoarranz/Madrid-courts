@@ -5,6 +5,8 @@ const { publicMapboxToken, mapboxConfig } = require('./mapbox-token.cjs')
 const root = path.resolve(__dirname, '../web')
 const token = publicMapboxToken(path.resolve(__dirname, '..'))
 const types = {'.html':'text/html; charset=utf-8','.css':'text/css','.js':'text/javascript','.json':'application/json','.mp4':'video/mp4','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png','.svg':'image/svg+xml','.woff2':'font/woff2'}
+types['.ico'] = 'image/x-icon'
+types['.webmanifest'] = 'application/manifest+json'
 const server = http.createServer((req, res) => {
   let pathname
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname) }
