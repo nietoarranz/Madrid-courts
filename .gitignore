@@ -13,3 +13,9 @@ dist/
 /export.geojson
 /web/original/
 /web/fotos/
+
+# Production launch intro assets
+!/web/intro/
+!/web/intro/**
+!/web/intro.css
+!/web/intro.js
