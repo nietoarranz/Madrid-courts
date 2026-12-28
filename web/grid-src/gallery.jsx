@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useRef, useState } from 'react'
+import React, { memo, useEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import ThiingsGrid from './ThiingsGrid'
 import { PageNav, PageFooter, FooterDropdown, filterOptions, PhotoDetails, useLanguage } from './shared'
@@ -22,6 +22,25 @@ function shuffle(items) {
   }
   return result
 }
+
+const GridPhoto = memo(function GridPhoto({photo, visible, previewsReady, label, onSelect}) {
+  const [loaded, setLoaded] = useState(false)
+  const previews = window.courtPreviews
+  const cell = previewsReady && !loaded && previews.cell(photo.n)
+  const sheet = cell && previews.ready(cell.page)
+  const percentage = index => index * 100 / (previews.columns - 1) + '%'
+  return <button className="grid-photo" type="button" aria-label={label}
+    tabIndex={visible ? 0 : -1} onClick={() => onSelect(photo)}>
+    {sheet && <span className="grid-photo-preview" aria-hidden="true" style={{
+      backgroundImage: 'url(' + previews.url(cell.page) + ')',
+      backgroundSize: (previews.columns * 100) + '%',
+      backgroundPosition: percentage(cell.column) + ' ' + percentage(cell.row)
+    }} />}
+    <img src={'mini/' + encodeURIComponent(photo.n) + '.webp'} alt="" draggable={false}
+      decoding="async" fetchPriority={visible ? 'auto' : 'low'}
+      onLoad={() => setLoaded(true)} className={loaded ? 'loaded' : undefined} />
+  </button>
+})
 
 function Gallery() {
   const lang=useLanguage()
@@ -53,6 +72,7 @@ function Gallery() {
   const [size, setSize] = useState(getSize)
   const gridRef = useRef(null)
   const [random] = useState(() => shuffle(window.pistasGalleryPhotos))
+  const [previewsReady, setPreviewsReady] = useState(false)
   const gesture = useRef(null)
   const options = useMemo(filterOptions, [lang])
   const filtered = useMemo(() => random.filter(photo =>
@@ -65,6 +85,21 @@ function Gallery() {
     const x = colorPosition(a.hex), y = colorPosition(b.hex)
     return x[0] - y[0] || x[1] - y[1] || x[2] - y[2] || Number(a.n) - Number(b.n)
   }) : filtered, [filtered, order])
+
+  useEffect(() => {
+    if (!window.courtPreviews) return
+    let active = true
+    // Let the first screen's thumbnails start before warming low-priority sheets.
+    const timer = setTimeout(() => {
+      window.courtPreviews.warm(random.map(photo => photo.n)).then(() => {
+        if (active) setPreviewsReady(true)
+      })
+    }, 300)
+    return () => {
+      active = false
+      clearTimeout(timer)
+    }
+  }, [random])
 
   useEffect(() => {
     const resize = () => setSize(getSize())
@@ -124,12 +159,10 @@ function Gallery() {
       {photos.length > 0 ? <ThiingsGrid key={order + '|' + sport + '|' + color + '|' + district + '|' + neighborhood} gridSize={size} gridHeight={2 * (size - 40) + 40}
         initialPosition={{ x: size / 2, y: -size * .43 }}
         className="thiings-layer"
-        renderItem={({ gridIndex }) => {
+        renderItem={({ gridIndex, visible }) => {
           const photo = photos[gridIndex % photos.length]
-          return <button className="grid-photo" type="button" aria-label={t('viewCourt')+' ' + photo.number}
-            onClick={() => setSelected(photo)}>
-            <img src={'mini/' + photo.n + '.webp'} alt="" draggable={false} decoding="async" />
-          </button>
+          return <GridPhoto key={photo.n} photo={photo} visible={visible} previewsReady={previewsReady}
+            label={t('viewCourt')+' ' + photo.number} onSelect={setSelected} />
         }} /> : <p className="empty">{geoError ? t('geoError') : (district || neighborhood) && !locations ? t('geoLoading') : t('noPhotos')}</p>}
     </main>
     <PageFooter>

@@ -1,6 +1,6 @@
 # Madrid photo gallery
 
-The gallery uses `ThiingsGrid.tsx` from [nietoarranz/photo](https://github.com/nietoarranz/photo/blob/68915a9eb13f3494d2f00256dee02aea945e5244/lib/ThiingsGrid.tsx), at commit `68915a9eb13f3494d2f00256dee02aea945e5244`. The component is copied unchanged. `gallery.jsx` connects it to the public Madrid catalog, with shuffled and hue-sorted orders.
+The gallery uses `ThiingsGrid.tsx` from [nietoarranz/photo](https://github.com/nietoarranz/photo/blob/68915a9eb13f3494d2f00256dee02aea945e5244/lib/ThiingsGrid.tsx), at commit `68915a9eb13f3494d2f00256dee02aea945e5244`. The grid renders an extra cell around the viewport to request thumbnails ahead of a pan. `gallery.jsx` connects it to the public Madrid catalog, with shuffled and hue-sorted orders and sprite previews while thumbnails load.
 
 The static page loads the production bundle at `../vendor/thiings-gallery.js`. To rebuild it from this directory:
 

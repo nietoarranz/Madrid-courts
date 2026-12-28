@@ -107,6 +107,7 @@ export type ItemConfig = {
   isMoving: boolean;
   position: Position;
   gridIndex: number;
+  visible: boolean;
 };
 
 export type ThiingsGridProps = {
@@ -248,8 +249,9 @@ class ThiingsGrid extends Component<ThiingsGridProps, State> {
     const cellsY = Math.ceil(height / gridHeight);
 
     const positions: Position[] = [];
-    const halfCellsX = Math.ceil(cellsX / 2);
-    const halfCellsY = Math.ceil(cellsY / 2);
+    // Keep thumbnails one cell ahead of the viewport in every direction.
+    const halfCellsX = Math.ceil(cellsX / 2) + 1;
+    const halfCellsY = Math.ceil(cellsY / 2) + 1;
 
     for (let y = centerY - halfCellsY; y <= centerY + halfCellsY; y++) {
       for (let x = centerX - halfCellsX; x <= centerX + halfCellsX; x++) {
@@ -565,6 +567,10 @@ class ThiingsGrid extends Component<ThiingsGridProps, State> {
           {gridItems.map((item) => {
             const x = item.position.x * gridSize + containerWidth / 2;
             const y = item.position.y * gridHeight + containerHeight / 2;
+            const left = x + offset.x - gridSize / 2;
+            const top = y + offset.y - gridHeight / 2;
+            const visible = left < containerWidth && left + gridSize > 0 &&
+              top < containerHeight && top + gridHeight > 0;
 
             return (
               <div
@@ -586,6 +592,7 @@ class ThiingsGrid extends Component<ThiingsGridProps, State> {
                   gridIndex: item.gridIndex,
                   position: item.position,
                   isMoving,
+                  visible,
                 })}
               </div>
             );

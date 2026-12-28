@@ -2,6 +2,7 @@
   const I = window.courtsI18n
   const tr = I.t
   const D = window.atlasData
+  const sprites = window.courtPreviews
   const rows = D.records(window.pistasGalleryPhotos)
   const sports = D.group(rows,'sport'), colors = D.colors(rows)
   const total = rows.length
@@ -223,32 +224,69 @@
     }
   }
   const fingerprint = $('fingerprint'), preview = $('palette-preview')
+  const paletteSprite = document.createElement('canvas')
+  paletteSprite.width = sprites.width
+  paletteSprite.height = sprites.height
+  paletteSprite.setAttribute('aria-hidden','true')
+  const spriteContext = paletteSprite.getContext('2d')
   const paletteImages = new Map()
-  let paletteRequest = null, displayedPaletteRow = null, displayedPaletteSource = null
+  let paletteRequest = null, detailTimer = 0, detailLoading = false
   let paletteTouch = null
+  function displayPaletteImage(node) {
+    if (preview.firstChild !== node) preview.replaceChildren(node)
+    preview.hidden = false
+  }
+  function schedulePaletteDetail(delay = 120) {
+    clearTimeout(detailTimer)
+    detailTimer = setTimeout(async () => {
+      detailTimer = 0
+      const request = paletteRequest
+      if (!request || detailLoading) return
+      const name = request.row.photo.n
+      if (paletteImages.has(name)) return
+      detailLoading = true
+      const image = new Image()
+      image.alt = ''
+      image.src = 'mini/'+encodeURIComponent(name)+'.webp'
+      try {
+        await image.decode()
+        paletteImages.set(name,image)
+        if (paletteImages.size > 80) paletteImages.delete(paletteImages.keys().next().value)
+        if (paletteRequest?.row.photo.n === name) displayPaletteImage(image)
+      } catch {
+        // Keep the sprite visible if the individual thumbnail is unavailable.
+      } finally {
+        detailLoading = false
+        if (paletteRequest && paletteRequest !== request && !detailTimer) schedulePaletteDetail(0)
+      }
+    }, delay)
+  }
   function showPalettePreview(row,x,y,source = 'dots') {
     preview.style.left = x+'px'
     preview.style.top = y+'px'
     if (paletteRequest?.row === row && paletteRequest.source === source) return
-    const request = {row,source}
-    paletteRequest = request
-    const src = 'mini/'+encodeURIComponent(row.photo.n)+'.webp'
-    if (!paletteImages.has(src)) {
-      const image = new Image()
-      image.alt = ''
-      image.src = src
-      const ready = image.decode().then(()=>image)
-      paletteImages.set(src,ready)
-      ready.catch(()=>paletteImages.delete(src))
-      if (paletteImages.size > 100) paletteImages.delete(paletteImages.keys().next().value)
+    const request = paletteRequest = {row,source}
+    const name = row.photo.n
+    clearTimeout(detailTimer)
+    if (paletteImages.has(name)) {
+      displayPaletteImage(paletteImages.get(name))
+      return
     }
-    paletteImages.get(src).then(image=>{
-      if (paletteRequest !== request) return
-      preview.replaceChildren(image)
-      displayedPaletteRow = row
-      displayedPaletteSource = source
-      preview.hidden = false
-    }).catch(()=>{})
+    const sprite = sprites.cell(name)
+    function draw(image) {
+      if (paletteRequest !== request || paletteImages.has(name)) return
+      const {width,height} = sprites
+      spriteContext.clearRect(0,0,width,height)
+      spriteContext.drawImage(image,sprite.column*width,sprite.row*height,width,height,0,0,width,height)
+      displayPaletteImage(paletteSprite)
+    }
+    const sheet = sprite && sprites.ready(sprite.page)
+    if (sheet) draw(sheet)
+    else {
+      preview.hidden = true
+      if (sprite) sprites.load(sprite.page,'high').then(draw).catch(()=>{})
+    }
+    schedulePaletteDetail(sprite ? 120 : 0)
   }
   function movePalettePreview(e) {
     const rect = fingerprint.getBoundingClientRect()
@@ -265,7 +303,7 @@
   }
   fingerprint.addEventListener('click', e => {
     if (!desktopClicks.matches || e.pointerType === 'touch') return
-    if (displayedPaletteSource === 'fingerprint' && !preview.hidden) openCourt(displayedPaletteRow)
+    if (paletteRequest?.source === 'fingerprint') openCourt(paletteRequest.row)
   })
   fingerprint.addEventListener('pointerenter', e => {
     if (e.pointerType !== 'touch') movePalettePreview(e)
@@ -281,10 +319,9 @@
     movePalettePreview(e)
   })
   const hidePalettePreview = () => {
+    clearTimeout(detailTimer)
     preview.hidden = true
     paletteRequest = null
-    displayedPaletteRow = null
-    displayedPaletteSource = null
   }
   function endPaletteTouch(e) {
     if (e.pointerId !== paletteTouch) return
@@ -297,6 +334,18 @@
   fingerprint.addEventListener('pointerleave', hidePalettePreview)
   window.addEventListener('scroll', hidePalettePreview, {passive:true})
   window.addEventListener('blur', hidePalettePreview)
+  function warmPalette() {
+    sprites.warm(fingerprintRows.map(row=>row.photo.n))
+  }
+  if ('IntersectionObserver' in window) {
+    const paletteObserver = new IntersectionObserver(entries=>{
+      if (entries.some(entry=>entry.isIntersecting)) {
+        paletteObserver.disconnect()
+        warmPalette()
+      }
+    },{rootMargin:'800px'})
+    paletteObserver.observe(fingerprint)
+  } else window.addEventListener('load',warmPalette,{once:true})
   const combo = D.combinations(rows)
   const previewGroups = [...combo,...sports]
   const geographicPreviews = new Map()
@@ -338,31 +387,6 @@
   renderStacked()
 
   const stackPreview = $('stack-preview')
-  const spritePages = new Map()
-  function loadSpritePage(page) {
-    if (!spritePages.has(page)) {
-      const image = new Image()
-      image.src = 'hover-sprites/'+page+'.webp'
-      spritePages.set(page,image)
-    }
-    return spritePages.get(page)
-  }
-  // Warm the small shared sheets during idle time.
-  const pageCount = Math.ceil(Object.keys(window.courtHoverSprites).length/256)
-  let nextPage = 0
-  function warmSprites(deadline) {
-    let loaded = 0
-    while (nextPage < pageCount && (loaded===0 || deadline.timeRemaining()>5)) {
-      loadSpritePage(nextPage++)
-      loaded++
-    }
-    if (nextPage < pageCount) scheduleSprites()
-  }
-  function scheduleSprites() {
-    if ('requestIdleCallback' in window) window.requestIdleCallback(warmSprites,{timeout:1500})
-    else setTimeout(()=>warmSprites({timeRemaining:()=>0}),100)
-  }
-  scheduleSprites()
   const previewCache = new Map()
   const previewLayouts = new WeakMap()
   const detailImages = new Map()
@@ -387,10 +411,8 @@
       const details = detailed ? await Promise.all(items.map(item=>loadDetailImage(item.photo.n))) : null
       const pages = new Map()
       for (const item of detailed ? [] : items) {
-        const spriteIndex = window.courtHoverSprites[item.photo.n]
-        if (spriteIndex === undefined) continue
-        const page = Math.floor(spriteIndex/256)
-        if (!pages.has(page)) pages.set(page,loadSpritePage(page).decode())
+        const sprite = sprites.cell(item.photo.n)
+        if (sprite && !pages.has(sprite.page)) pages.set(sprite.page,sprites.load(sprite.page))
       }
       await Promise.all(pages.values())
       const canvas = document.createElement('canvas')
@@ -414,12 +436,12 @@
           layout.push({image,sx:0,sy:0,sw,sh,x:dx,y:dy,width:w,height:h,delay})
           ctx.drawImage(image,0,0,sw,sh,dx,dy,w,h)
         } else {
-          const spriteIndex=window.courtHoverSprites[item.photo.n]
-          if (spriteIndex===undefined) return
-          const page=Math.floor(spriteIndex/256), local=spriteIndex%256
-          const image=spritePages.get(page), sx=(local%16)*48, sy=Math.floor(local/16)*36
-          layout.push({image,sx,sy,sw:48,sh:36,x,y,width,height,delay})
-          ctx.drawImage(image,sx,sy,48,36,x,y,width,height)
+          const sprite=sprites.cell(item.photo.n)
+          if (!sprite) return
+          const {width:sw,height:sh}=sprites
+          const image=sprites.ready(sprite.page), sx=sprite.column*sw, sy=sprite.row*sh
+          layout.push({image,sx,sy,sw,sh,x,y,width,height,delay})
+          ctx.drawImage(image,sx,sy,sw,sh,x,y,width,height)
         }
       })
       previewLayouts.set(canvas,{layout,diameter,ratio})
