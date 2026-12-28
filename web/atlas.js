@@ -51,7 +51,7 @@
     const mapQuery = new URLSearchParams({court:photo.n})
     const googleQuery = new URLSearchParams({api:'1',map_action:'map',center:photo.coord || '',zoom:'19',basemap:'satellite'})
     detailDialog.innerHTML = '<div class="detail-layout"><header class="detail-heading"><h2 id="stats-detail-title">'+esc(photo.number || photo.n)+'</h2><button class="detail-close" type="button">'+label('close')+'</button></header>'+
-      '<img class="detail-photo" src="hd/'+encodeURIComponent(photo.n)+'.webp" alt="'+label('aerial')+'">'+
+      '<img class="detail-photo" alt="'+label('aerial')+'">'+
       '<dl class="detail-metadata"><div><dt>'+label('sport')+'</dt><dd>'+esc(photo.sp.map(display).join(' · ') || I.t('noData'))+'</dd></div>'+
       '<div><dt>'+label('colour')+'</dt><dd class="detail-color">'+swatch(photo.hex)+' '+esc(display(photo.color))+' '+esc(photo.hex || '')+'</dd></div>'+
       '<div><dt>'+label('year')+'</dt><dd>'+esc(photo.year || I.t('noData'))+'</dd></div>'+
@@ -65,6 +65,7 @@
       catch { status = 'coordinatesCopyFailed' }
       detailDialog.querySelector('.detail-copy-status').textContent = I.t(status)
     }
+    window.courtDetailPhoto.render(detailDialog.querySelector('.detail-photo'), photo.n, paletteImages.get(photo.n))
     detailDialog.showModal()
     detailDialog.scrollTop = 0
   }
@@ -225,8 +226,6 @@
   }
   const fingerprint = $('fingerprint'), preview = $('palette-preview')
   const paletteSprite = document.createElement('canvas')
-  paletteSprite.width = sprites.width
-  paletteSprite.height = sprites.height
   paletteSprite.setAttribute('aria-hidden','true')
   const spriteContext = paletteSprite.getContext('2d')
   const paletteImages = new Map()
@@ -272,19 +271,25 @@
       displayPaletteImage(paletteImages.get(name))
       return
     }
-    const sprite = sprites.cell(name)
-    function draw(image) {
+    const tier = source === 'fingerprint' ? sprites.palette : sprites
+    const sprite = tier.cell(name)
+    function draw(image, {width,height}) {
       if (paletteRequest !== request || paletteImages.has(name)) return
-      const {width,height} = sprites
+      if (paletteSprite.width !== width || paletteSprite.height !== height) {
+        paletteSprite.width = width
+        paletteSprite.height = height
+      }
       spriteContext.clearRect(0,0,width,height)
       spriteContext.drawImage(image,sprite.column*width,sprite.row*height,width,height,0,0,width,height)
       displayPaletteImage(paletteSprite)
     }
-    const sheet = sprite && sprites.ready(sprite.page)
-    if (sheet) draw(sheet)
+    const sheet = sprite && tier.ready(sprite.page)
+    if (sheet) draw(sheet,tier)
     else {
-      preview.hidden = true
-      if (sprite) sprites.load(sprite.page,'high').then(draw).catch(()=>{})
+      const fallback = sprite && sprites.ready(sprite.page)
+      if (fallback) draw(fallback,sprites)
+      else preview.hidden = true
+      if (sprite) tier.load(sprite.page,'high').then(image=>draw(image,tier)).catch(()=>{})
     }
     schedulePaletteDetail(sprite ? 120 : 0)
   }
@@ -335,7 +340,7 @@
   window.addEventListener('scroll', hidePalettePreview, {passive:true})
   window.addEventListener('blur', hidePalettePreview)
   function warmPalette() {
-    sprites.warm(fingerprintRows.map(row=>row.photo.n))
+    sprites.palette.warm(fingerprintRows.map(row=>row.photo.n))
   }
   if ('IntersectionObserver' in window) {
     const paletteObserver = new IntersectionObserver(entries=>{

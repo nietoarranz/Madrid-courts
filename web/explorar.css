@@ -139,10 +139,12 @@ button, a, select { -webkit-tap-highlight-color: transparent }
 .detail-photo {
   grid-area: photo;
   display: block;
-  width: auto;
+  width: calc(var(--detail-photo-ratio, 1.333) * var(--detail-photo-height));
   height: auto;
+  aspect-ratio: var(--detail-photo-ratio, 1.333);
+  --detail-photo-height: calc(var(--detail-height) - 2 * var(--detail-padding));
   max-width: calc(var(--detail-width) - 2 * var(--detail-padding) - var(--detail-gap) - var(--detail-column));
-  max-height: calc(var(--detail-height) - 2 * var(--detail-padding));
+  max-height: var(--detail-photo-height);
   object-fit: contain;
   align-self: center;
 }
@@ -204,8 +206,8 @@ button, a, select { -webkit-tap-highlight-color: transparent }
   .detail-heading h2 { font-size: 52px }
   .detail-close { min-height: 44px }
   .detail-photo {
+    --detail-photo-height: 60dvh;
     max-width: 100%;
-    max-height: 60dvh;
     justify-self: center;
   }
   .detail-metadata { margin-top: 24px }

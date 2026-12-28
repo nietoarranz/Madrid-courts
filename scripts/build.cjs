@@ -14,7 +14,7 @@ for (const name of fs.readdirSync(source)) {
 for (const name of ['favicon.ico', 'favicon.svg', 'favicon-16x16.png', 'favicon-32x32.png', 'favicon-48x48.png', 'apple-touch-icon.png', 'icon-192.png', 'icon-512.png', 'maskable-icon-192.png', 'maskable-icon-512.png', 'site.webmanifest']) {
   fs.copyFileSync(path.join(source, name), path.join(dest, name))
 }
-for (const name of ['vendor', 'fonts', 'hd', 'mini', 'hover-sprites', 'vistas', 'entorno', 'original-webp', 'map-tiles', 'intro']) {
+for (const name of ['vendor', 'fonts', 'hd', 'mini', 'hover-sprites', 'palette-sprites', 'vistas', 'entorno', 'original-webp', 'map-tiles', 'intro']) {
   fs.cpSync(path.join(source, name), path.join(dest, name), {recursive: true})
 }
 fs.copyFileSync(path.join(source, 'social-preview.png'), path.join(dest, 'social-preview.png'))

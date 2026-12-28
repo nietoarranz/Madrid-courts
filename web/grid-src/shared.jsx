@@ -64,7 +64,7 @@ export function filterOptions() {
 export function PhotoDetails({ selected, onClose, mapHref, onLocate }) {
   useLanguage()
   const dialog = useRef(null)
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (selected && !dialog.current.open) {
       dialog.current.showModal()
       dialog.current.scrollTop = 0
@@ -80,13 +80,17 @@ export function PhotoDetails({ selected, onClose, mapHref, onLocate }) {
         dialog.current.close()
       }
     }}>
-    {selected && <CourtEntry key={selected.n} photo={selected} mapHref={mapHref}
+    {selected && <CourtEntry key={selected.photo.n} photo={selected.photo} preview={selected.image} mapHref={mapHref}
       close={() => dialog.current.close()} onLocate={onLocate} />}
   </dialog>
 }
 
-function CourtEntry({ photo, close, mapHref, onLocate }) {
+function CourtEntry({ photo, preview, close, mapHref, onLocate }) {
   const [copyStatus, setCopyStatus] = useState('')
+  const image = useRef(null)
+  useLayoutEffect(() => {
+    window.courtDetailPhoto.render(image.current, photo.n, preview)
+  }, [photo.n, preview])
   const sports = photo.sp.map(window.courtsCopy.label)
   const coordinates = photo.coord?.split(',').map(value => value.trim()).join(', ')
   const googleMapsQuery = new URLSearchParams({
@@ -107,7 +111,7 @@ function CourtEntry({ photo, close, mapHref, onLocate }) {
       <h2 id="detail-title">{photo.number}</h2>
       <button className="detail-close" type="button" onClick={close}>{t('close')}</button>
     </header>
-    <img className="detail-photo" src={'hd/' + photo.n + '.webp'}
+    <img ref={image} className="detail-photo"
       alt={[t('aerial'), ...sports].join(' · ')} />
     <dl className="detail-metadata">
       <div>

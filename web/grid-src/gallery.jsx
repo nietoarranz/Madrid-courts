@@ -30,7 +30,12 @@ const GridPhoto = memo(function GridPhoto({photo, visible, previewsReady, label,
   const sheet = cell && previews.ready(cell.page)
   const percentage = index => index * 100 / (previews.columns - 1) + '%'
   return <button className="grid-photo" type="button" aria-label={label}
-    tabIndex={visible ? 0 : -1} onClick={() => onSelect(photo)}>
+    tabIndex={visible ? 0 : -1}
+    onPointerEnter={event => {
+      if (event.pointerType === 'mouse') window.courtDetailPhoto.hint(photo.n)
+    }}
+    onPointerLeave={() => window.courtDetailPhoto.hint()}
+    onClick={event => onSelect({photo, image: event.currentTarget.querySelector('img')})}>
     {sheet && <span className="grid-photo-preview" aria-hidden="true" style={{
       backgroundImage: 'url(' + previews.url(cell.page) + ')',
       backgroundSize: (previews.columns * 100) + '%',
@@ -53,7 +58,10 @@ function Gallery() {
   const [neighborhood, setNeighborhood] = useState(() => query.get('neighborhood') || '')
   const [locations, setLocations] = useState(null)
   const [geoError, setGeoError] = useState(false)
-  const [selected, setSelected] = useState(() => window.pistasGalleryPhotos.find(p => p.n === query.get('court')) || null)
+  const [selected, setSelected] = useState(() => {
+    const photo = window.pistasGalleryPhotos.find(p => p.n === query.get('court'))
+    return photo ? {photo} : null
+  })
   useEffect(() => {
     if (!district && !neighborhood) return
     let cancelled = false
@@ -128,7 +136,7 @@ function Gallery() {
 
   const filters = new URLSearchParams(Object.entries({sport,color,district,neighborhood,primary:primaryOnly ? '1' : ''}).filter(([,v])=>v)).toString()
   const mapQuery = new URLSearchParams(filters)
-  if (selected) mapQuery.set('court', selected.n)
+  if (selected) mapQuery.set('court', selected.photo.n)
   return <>
     <PageNav active="grid" filters={filters} />
     <main ref={gridRef} tabIndex={0} aria-label={t('gallery')}

@@ -3,12 +3,13 @@ import Foundation
 
 let root = URL(fileURLWithPath: FileManager.default.currentDirectoryPath)
 let source = root.appendingPathComponent("web/mini")
-let output = root.appendingPathComponent("web/hover-sprites")
+let palette = CommandLine.arguments.contains("--palette")
+let output = root.appendingPathComponent(palette ? "web/palette-sprites" : "web/hover-sprites")
 let fm = FileManager.default
 try fm.createDirectory(at: output, withIntermediateDirectories: true)
 let files = try fm.contentsOfDirectory(at: source, includingPropertiesForKeys: nil)
     .filter { $0.pathExtension == "webp" }.sorted { $0.lastPathComponent < $1.lastPathComponent }
-let side = 16, cellWidth = 48, cellHeight = 36
+let side = 16, cellWidth = palette ? 96 : 48, cellHeight = palette ? 72 : 36
 let pageSize = side * side
 var index = [String: Int]()
 let temp = fm.temporaryDirectory.appendingPathComponent(UUID().uuidString + ".png")
@@ -18,7 +19,7 @@ for start in stride(from: 0, to: files.count, by: pageSize) {
     let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
         bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
         bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-    ctx.interpolationQuality = .low
+    ctx.interpolationQuality = palette ? .high : .low
     for i in start..<min(start + pageSize, files.count) {
         let local = i - start
         let file = files[i]
@@ -35,7 +36,7 @@ for start in stride(from: 0, to: files.count, by: pageSize) {
     try bitmap.representation(using: .png, properties: [:])!.write(to: temp)
     let process = Process()
     process.executableURL = URL(fileURLWithPath: "/usr/bin/env")
-    process.arguments = ["cwebp", "-quiet", "-q", "42", "-alpha_q", "55", temp.path,
+    process.arguments = ["cwebp", "-quiet", "-q", palette ? "58" : "42", "-alpha_q", "55", temp.path,
         "-o", output.appendingPathComponent("\(start/pageSize).webp").path]
     try process.run()
     process.waitUntilExit()
@@ -45,4 +46,9 @@ let data = try JSONSerialization.data(withJSONObject: index, options: [.sortedKe
 var js = Data("window.courtHoverSprites = ".utf8)
 js.append(data)
 js.append(Data(";\n".utf8))
-try js.write(to: root.appendingPathComponent("web/hover-sprites.js"))
+let indexFile = root.appendingPathComponent("web/hover-sprites.js")
+if palette {
+    guard try Data(contentsOf: indexFile) == js else { fatalError("Regenerate the hover sheets before the palette sheets.") }
+} else {
+    try js.write(to: indexFile)
+}

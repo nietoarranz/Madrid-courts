@@ -273,11 +273,11 @@ export function installMapImagery(map, photos, open, filtered, getHighlightedCou
         ? contains(event.point, record.corners.map(corner => map.project(corner)))
         : d < 14
       if (hit && d < distance) {
-        best = record.photo
+        best = record
         distance = d
       }
     }
-    if (best) open(best)
+    if (best) open({photo: best.photo, image: images.get(best.high) || images.get(best.medium)})
   }
 
   function startDrag() { dragging = true }

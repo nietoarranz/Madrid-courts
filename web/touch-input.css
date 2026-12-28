@@ -1,0 +1,6 @@
+* { -webkit-tap-highlight-color: transparent }
+
+.touch-input :focus { outline: none !important }
+.touch-input :is(.mapboxgl-ctrl-attrib-button, .mapboxgl-ctrl-group button):focus {
+  box-shadow: none;
+}

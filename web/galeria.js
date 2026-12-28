@@ -76,7 +76,7 @@ function appendPage(){
  sport.className='sport'
  sport.textContent=p.sp.map(courtsCopy.label).join(' · ')
  btn.append(image,caption,sport)
- btn.onclick=()=>openCard(p)
+ btn.onclick=()=>openCard(p,image)
  grid.append(btn)
  }
  more.hidden=limit>=result.length
@@ -96,7 +96,7 @@ function displayFields(id,entries){
   list.append(row)
  }
 }
-function openCard(p){
+function openCard(p,preview){
  const attrs=catalog.attributes(p,publicSettings)
  const address=[attrs['addr:street'],attrs['addr:housenumber'],attrs['addr:postcode'],attrs['addr:city']].filter(Boolean).join(', ')
  const fields=[
@@ -117,7 +117,8 @@ function openCard(p){
 
  document.getElementById('locate').onclick=()=>{detail.close();showMap(p)}
  heading.textContent=(attrs.name||archiveText('Court'))+' / '+p.number
- photo.src=download.href='hd/'+p.n+'.webp'
+ download.href=window.courtDetailPhoto.hd(p.n)
+ window.courtDetailPhoto.render(photo,p.n,preview)
  photo.alt=window.courtsI18n.t('aerial')+' · '+p.sp.map(courtsCopy.label).join(', ')+' '+p.number
  download.download='Madrid-'+p.number+'.webp'
  area.setAttribute('href',(p.t.endsWith('.webp')?'vistas/':'entorno/')+p.t)

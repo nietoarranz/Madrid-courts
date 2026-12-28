@@ -23,3 +23,5 @@ GitHub Pages is configured for `madridcourts.nietoarranz.com`. Create a DNS CNAM
 The site includes the images and browser data required for deployment. Original JPEGs and large working datasets remain outside version control. The map's north-up image overlays use WebP conversions of the original JPEGs. Source credits and methodology are in `web/atlas-data/README.md` and on the site.
 
 The gallery bundle is checked in under `web/vendor/`. Its source and rebuild instructions are in `web/grid-src/README.md`.
+
+After changing the thumbnails, regenerate the shared preview sheets from the repository root on macOS with `swift scripts/build-hover-sprites.swift` followed by `swift scripts/build-hover-sprites.swift --palette`. The generator requires `cwebp`.
